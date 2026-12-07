@@ -238,11 +238,12 @@ describe("fonaments", () => {
 });
 
 import { GRAMMAR } from "../content/grammar";
+import { PUNCT } from "../content/punctuation";
 describe("gramàtica a fons", () => {
   it("lliçons coherents i ids únics", () => {
-    const ids = new Set([...BASICS, ...GRAMMAR].map((b) => b.id));
-    expect(ids.size).toBe(BASICS.length + GRAMMAR.length);
-    for (const b of GRAMMAR) {
+    const ids = new Set([...BASICS, ...GRAMMAR, ...PUNCT].map((b) => b.id));
+    expect(ids.size).toBe(BASICS.length + GRAMMAR.length + PUNCT.length);
+    for (const b of [...GRAMMAR, ...PUNCT]) {
       expect(b.items.length).toBeGreaterThanOrEqual(25);
       expect(b.dictation.length).toBeGreaterThanOrEqual(6);
       for (const it of b.items) {

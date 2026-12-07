@@ -34,3 +34,8 @@ Metodologia completa: document «Método Parla C1 · Metodología y hoja de ruta
 3. Sincronització entre dispositius amb compte.
 4. Banc Àrea 2 ampliat i etiquetat per tema.
 5. Correcció automàtica de l'oral a partir del dictat.
+
+## v6.7 — Gramàtica a fons: puntuació des de zero (prioritat)
+- Nou curs P1–P9 (`src/content/punctuation.ts`): frase i punt → coma (llistes/vocatius, incisos, connectors/subordinades) → punt i coma i dos punts → ?, ! i punts suspensius → cometes, parèntesis, guions i ratlles → majúscules i xifres → mètode de revisió PUNTS.
+- Nou mode d'exercici `exact` (puntuació i majúscules comptades): «Puntua…», «Posa el signe…».
+- Pantalla «Gramàtica a fons» amb dos blocs (Puntuació, Pronoms febles); pendents: accents i formes verbals.

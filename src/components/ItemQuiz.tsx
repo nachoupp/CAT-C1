@@ -54,7 +54,7 @@ export function ItemQuiz({ items, live = true, title, onFinish, rules = [] }: { 
         ) : (
           <form onSubmit={(e) => { e.preventDefault(); submit(given); }} className="space-y-2">
             <input id={`item-${k}`} aria-label="La teva resposta" autoComplete="off" autoCapitalize="none" spellCheck={false} disabled={checked}
-              value={given} onChange={(e) => setGiven(e.target.value)} placeholder="Escriu la paraula o la frase sencera…"
+              value={given} onChange={(e) => setGiven(e.target.value)} placeholder={it.exact ? "Escriu la frase amb la puntuació correcta…" : "Escriu la paraula o la frase sencera…"}
               className={`w-full rounded-xl px-4 py-3.5 text-[17px] ${checked ? (last?.ok ? "bg-good/15 text-good" : "bg-bad/10 text-bad") : "bg-bg"}`} />
             {!checked && <Btn type="submit" block disabled={!given.trim()}>Comprova</Btn>}
           </form>

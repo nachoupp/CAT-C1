@@ -120,7 +120,10 @@ export function isCorrect(given: string, answers: string[]): boolean {
  * - gap: «Passarem ___ (per + el) centre.» → «pel» o «Passarem pel centre».
  * - fix: «Lo que vull és aprovar.» → «el» o «El que vull és aprovar».
  */
-export function isCorrectItem(given: string, item: { type: string; q: string; answers: string[] }): boolean {
+export const normExact = (s: string) => s.replace(/[’`´]/g, "'").replace(/\s+/g, " ").replace(/\s+([,.;:!?])/g, "$1").trim();
+
+export function isCorrectItem(given: string, item: { type: string; q: string; answers: string[]; exact?: boolean }): boolean {
+  if (item.exact) return item.answers.some((a) => normExact(a) === normExact(given));
   if (isCorrect(given, item.answers)) return true;
   const g = normAnswer(given);
   if (item.type === "gap" && item.q.includes("___")) {

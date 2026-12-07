@@ -27,6 +27,7 @@ import Tutor from "./features/tutor/Tutor";
 import Scan from "./features/write/Scan";
 import { ListeningRun, Dictation } from "./features/practice/Listen";
 import { GRAMMAR } from "./content/grammar";
+import { PUNCT } from "./content/punctuation";
 import { BasicLesson, GrammarCourse } from "./features/basics/Basics";
 import type { StepKey } from "./lib/types";
 import Account, { NewPassword } from "./features/account/Account";
@@ -41,7 +42,7 @@ const TABS = [
 
 const STEP_KEYS: StepKey[] = ["descobreix", "practica", "escriu", "parla", "examen"];
 
-const GRAMMAR_IDS = GRAMMAR.map((g) => g.id);
+const GRAMMAR_IDS = [...GRAMMAR, ...PUNCT].map((g) => g.id);
 
 function tabOf(route: string): string {
   if (/^(unit|checkpoint)-/.test(route) || route === "repas") return route === "repas" ? "quadern" : "ruta";

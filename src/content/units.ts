@@ -13,7 +13,8 @@ import { U4, U5, U6 } from "./units-b";
 export type StepKey = "descobreix" | "practica" | "escriu" | "parla" | "examen";
 
 export interface ChoiceItem { type: "choice"; q: string; options: string[]; answer: string; e: string }
-export interface TypedItem { type: "gap" | "fix" | "transform"; q: string; answers: string[]; e: string }
+/** exact: la resposta es compara amb la puntuació i les majúscules (exercicis de puntuació). */
+export interface TypedItem { type: "gap" | "fix" | "transform"; q: string; answers: string[]; e: string; exact?: boolean }
 export type PracticeItem = ChoiceItem | TypedItem;
 
 export interface UnitContent {

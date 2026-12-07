@@ -5,6 +5,7 @@ import { ItemQuiz } from "../../components/ItemQuiz";
 import { DictationRunner } from "../practice/Listen";
 import { BASICS, type Basic } from "../../content/basics";
 import { GRAMMAR } from "../../content/grammar";
+import { PUNCT } from "../../content/punctuation";
 import { useStore, setState, award, getState } from "../../lib/store";
 import type { AppState } from "../../lib/types";
 import { isoDate } from "../../lib/dates";
@@ -65,9 +66,10 @@ type Tab = "apren" | "practica" | "dictat";
 
 /** Una lliçó de Fonaments: explicació i vocabulari amb àudio → pràctica → dictat. */
 export function BasicLesson({ id }: { id: string }) {
-  const isG = GRAMMAR.some((x) => x.id === id);
-  const LIST = isG ? GRAMMAR : BASICS;
-  const pre = isG ? "G" : "F";
+  const isP = PUNCT.some((x) => x.id === id);
+  const isG = isP || GRAMMAR.some((x) => x.id === id);
+  const LIST = isP ? PUNCT : isG ? GRAMMAR : BASICS;
+  const pre = isP ? "P" : isG ? "G" : "F";
   const i = LIST.findIndex((b) => b.id === id);
   const b = LIST[i];
   const [tab, setTab] = useState<Tab>("apren");
@@ -140,22 +142,31 @@ export function BasicLesson({ id }: { id: string }) {
   );
 }
 
-/** Llista de «Gramàtica a fons». */
+/** Llista de «Gramàtica a fons»: puntuació (prioritat) i pronoms febles. */
 export function GrammarCourse() {
   const s = useStore((x) => x);
-  const done = GRAMMAR.filter((b) => basicDone(s, b.id)).length;
+  const blocks: { title: string; intro?: string; pre: string; list: Basic[] }[] = [
+    { title: "Puntuació des de zero", intro: "Nou lliçons progressives: de la frase i el punt fins a revisar un text sencer.", pre: "P", list: PUNCT },
+    { title: "Pronoms febles", pre: "G", list: GRAMMAR },
+  ];
   return (
-    <Page title="Gramàtica a fons" subtitle="Explicació de professor, molts exemples i exercicis. Pronoms febles ara; puntuació, accents i formes verbals vindran després." back={{ to: "practica", label: "Practica" }}>
-      <Section title={`Pronoms febles · ${done}/${GRAMMAR.length} fetes`}>
-        <div className="space-y-2">
-          {GRAMMAR.map((b) => (
-            <button key={b.id} onClick={() => go(`fon-${b.id}`)} className="w-full rounded-2xl bg-card px-4 py-3 text-left">
-              <div className="flex items-center justify-between"><span className="font-semibold">G{b.n} · {b.title}</span>{basicDone(s, b.id) && <Pill tone="good">Feta</Pill>}</div>
-              <div className="mt-0.5 text-[13px] text-muted">{b.goal}</div>
-            </button>
-          ))}
-        </div>
-      </Section>
+    <Page title="Gramàtica a fons" subtitle="Explicació de professor, molts exemples i exercicis. Accents i formes verbals vindran després." back={{ to: "practica", label: "Practica" }}>
+      {blocks.map((bl) => {
+        const done = bl.list.filter((b) => basicDone(s, b.id)).length;
+        return (
+          <Section key={bl.title} title={`${bl.title} · ${done}/${bl.list.length} fetes`}>
+            {bl.intro && <p className="mb-2 text-[14px] text-muted">{bl.intro}</p>}
+            <div className="space-y-2">
+              {bl.list.map((b) => (
+                <button key={b.id} onClick={() => go(`fon-${b.id}`)} className="w-full rounded-2xl bg-card px-4 py-3 text-left">
+                  <div className="flex items-center justify-between"><span className="font-semibold">{bl.pre}{b.n} · {b.title}</span>{basicDone(s, b.id) && <Pill tone="good">Feta</Pill>}</div>
+                  <div className="mt-0.5 text-[13px] text-muted">{b.goal}</div>
+                </button>
+              ))}
+            </div>
+          </Section>
+        );
+      })}
     </Page>
   );
 }
