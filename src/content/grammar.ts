@@ -263,22 +263,22 @@ const GRAMMAR_PRON2: Basic[] = [
     dictation: ["Me'l dones, si us plau?", "Les claus? Te les porto demà.", "Li ho vaig explicar ahir.", "El llibre, l'hi he donat aquest matí.", "M'ho has de dir tot.", "De cafè, n'hi dono dos."]
   },
   {
-    id: "g6", n: 6, title: "Pronoms darrere del verb: guionet i apòstrof", goal: "Escriure bé dóna'm, explica-li-ho, vull veure-la, pren-ne dos, ves-hi.",
+    id: "g6", n: 6, title: "Pronoms darrere del verb: guionet i apòstrof", goal: "Escriure bé dona'm, explica-li-ho, vull veure-la, pren-ne dos, ves-hi.",
     cards: [
       { title: "Quan van darrere", html: `<p>Els pronoms es posen <b>darrere del verb</b> (enclisi) i s'uneixen amb <b>guionet</b> en tres casos:</p><ul><li><b>Infinitiu</b>: <i>Vull veure-la. Cal dir-ho.</i></li><li><b>Gerundi</b>: <i>Veient-la. Dient-ho.</i></li><li><b>Imperatiu afirmatiu</b>: <i>Mira-la. Digue-m'ho.</i></li></ul><p>Amb la <b>negació</b> o amb el <b>subjuntiu</b> van davant: <i>No la miris. Que me'l donin.</i></p>` },
       { title: "Les formes: després de vocal i de consonant", html: `<table><tr><th>Pronom</th><th>Després de vocal</th><th>Després de consonant</th></tr><tr><td>jo</td><td><b>'m</b> · mira'm</td><td><b>-me</b> · digues-me</td></tr><tr><td>tu</td><td><b>'t</b> · mira't</td><td><b>-te</b> · pren-te</td></tr><tr><td>ell</td><td><b>'l</b> · mira'l</td><td><b>-lo</b> · dir-lo</td></tr><tr><td>ella</td><td><b>-la</b> · mira-la</td><td><b>-la</b> · dir-la</td></tr><tr><td>ells</td><td><b>'ls</b> · mira'ls</td><td><b>-los</b> · dir-los</td></tr><tr><td>elles</td><td><b>-les</b></td><td><b>-les</b></td></tr><tr><td>nosaltres</td><td><b>'ns</b> · mira'ns</td><td><b>-nos</b> · digues-nos</td></tr><tr><td>això</td><td><b>-ho</b> · mira-ho</td><td><b>-ho</b> · dir-ho</td></tr><tr><td>en</td><td><b>'n</b> · parla'n</td><td><b>-ne</b> · pren-ne</td></tr><tr><td>hi</td><td><b>-hi</b> · porta-hi</td><td><b>-hi</b> · ves-hi</td></tr></table>` },
-      { title: "Dos pronoms darrere", html: `<p>L'ordre és el mateix (indirecte + directe), tot amb guionets i apòstrof:</p><ul><li><i>Dóna-<b>me'l</b>.</i> (em + el) · <i>Digue-<b>m'ho</b>.</i> (em + ho)</li><li><i>Explica-<b>li-ho</b>.</i> (li + ho) · <i>Porta-<b>n'hi</b> dos.</i> (li + en)</li><li><i>Vull dir-<b>te'l</b>.</i> (et + el)</li></ul><p>L'<b>accent del verb no canvia</b> en afegir pronoms: <i>escolta → escolta'm</i>.</p>` },
+      { title: "Dos pronoms darrere", html: `<p>L'ordre és el mateix (indirecte + directe), tot amb guionets i apòstrof:</p><ul><li><i>Dona-<b>me'l</b>.</i> (em + el) · <i>Digue-<b>m'ho</b>.</i> (em + ho)</li><li><i>Explica-<b>li-ho</b>.</i> (li + ho) · <i>Porta-<b>n'hi</b> dos.</i> (li + en)</li><li><i>Vull dir-<b>te'l</b>.</i> (et + el)</li></ul><p>L'<b>accent del verb no canvia</b> en afegir pronoms: <i>escolta → escolta'm</i>.</p>` },
       { title: "Davant o darrere?", html: `<p>Amb una <b>perífrasi</b> (voler, poder, deure, haver de, anar a + infinitiu), tens dues possibilitats, totes dues bones:</p><ul><li><i><b>La</b> vull veure</i> = <i>Vull veure<b>-la</b></i></li><li><i><b>M'ho</b> pots explicar?</i> = <i>Pots explicar-<b>m'ho</b>?</i></li><li><i><b>L'hi</b> he de dir</i> = <i>He de dir-<b>l'hi</b></i></li></ul><p>No es posen dues vegades: ❌ <s>La vull veure-la</s>.</p>` },
       { title: "Errors típics", html: `<ul><li>❌ <s>Digues-me ho</s> → ✅ <b>Digues-m'ho</b> (me + ho s'apostrofa: m'ho).</li><li>❌ <s>Mira-el</s> → ✅ <b>Mira'l</b>.</li><li>❌ <s>Dir-ho li</s> → ✅ <b>Dir-li-ho</b>.</li><li>❌ <s>No ho diguis-me</s> → ✅ <b>No me'l diguis</b> (amb negació, davant).</li><li>❌ <s>Vull-ho dir</s> → ✅ <b>Ho vull dir</b> / <b>Vull dir-ho</b> (el pronom s'uneix a l'infinitiu o va davant del primer verb).</li></ul>` }
     ],
     vocab: [
-      { ca: "digues", es: "di (tú)" }, { ca: "dóna", es: "da (tú)" }, { ca: "mira", es: "mira" }, { ca: "escolta", es: "escucha" }, { ca: "porta", es: "lleva, trae" },
+      { ca: "digues", es: "di (tú)" }, { ca: "dona", es: "da (tú)" }, { ca: "mira", es: "mira" }, { ca: "escolta", es: "escucha" }, { ca: "porta", es: "lleva, trae" },
       { ca: "pren", es: "toma" }, { ca: "ves", es: "ve" }, { ca: "explica", es: "explica" }, { ca: "envia", es: "envía" }, { ca: "torna", es: "devuelve, vuelve" }, { ca: "deixa", es: "deja" }, { ca: "obre", es: "abre" }
     ],
     items: [
       c("«Mira el cotxe.» Substitueix el cotxe:", ["Mira'l.", "Mira-el.", "Mirael."], "Mira'l.", "Després de vocal: 'l."),
       c("«Digues-me això» → amb ho:", ["Digues-m'ho.", "Digues-me ho.", "Digue-m'ho."], "Digues-m'ho.", "Digues acaba en consonant: -me + ho = m'ho."),
-      c("«Dóna'm el llibre» → amb el:", ["Dóna-me'l.", "Dóna'm el.", "Dóna-m'el."], "Dóna-me'l.", "Em + el = me'l, darrere: -me'l."),
+      c("«Dona'm el llibre» → amb el:", ["Dona-me'l.", "Dona'm el.", "Dona-m'el."], "Dona-me'l.", "Em + el = me'l, darrere: -me'l."),
       c("«Explica això a la Marta» → amb pronoms:", ["Explica-li-ho.", "Explica-ho-li.", "Explica'ls-ho."], "Explica-li-ho.", "Indirecte + directe: li-ho."),
       c("«Vull veure la Marta» → amb la:", ["Vull veure-la.", "Vull veure'la.", "Vull-la veure."], "Vull veure-la.", "Darrere d'infinitiu, guionet."),
       c("«Cal dir això» → amb ho:", ["Cal dir-ho.", "Cal dir'ho.", "Cal dirho."], "Cal dir-ho.", "Infinitiu + ho: guionet."),
@@ -304,12 +304,12 @@ const GRAMMAR_PRON2: Basic[] = [
       f("Corregeix: «Vull-ho dir.»", ["Ho vull dir"], "Davant del primer verb o enganxat a l'infinitiu."),
       f("Corregeix: «No ho diguis-me.»", ["No m'ho diguis"], "Amb negació, davant."),
       t("Substitueix per un pronom, darrere del verb: «Cal dir la veritat.»", ["Cal dir-la"], "Directe femení."),
-      t("Substitueix per un pronom: «Dóna'm el llibre.» → amb el", ["Dóna-me'l"], "Em + el = me'l."),
+      t("Substitueix per un pronom: «Dona'm el llibre.» → amb el", ["Dona-me'l"], "Em + el = me'l."),
       t("Passa a imperatiu amb pronoms: «Has d'explicar-ho a la Marta.»", ["Explica-li-ho"], "Imperatiu + li + ho."),
       t("Substitueix per un pronom: «Vull comprar dos.» (de pans)", ["Vull comprar-ne dos"], "Comprar + en: -ne."),
       t("Substitueix per un pronom: «Escolta el que et dic.»", ["Escolta-ho"], "Una oració o idea: ho.")
     ],
-    dictation: ["Digues-m'ho tot, si us plau.", "Explica-li-ho abans de marxar.", "Vull veure-la demà.", "Dóna-me'l, que ja el porto.", "Pren-ne dos, que n'hi ha prou.", "No me'l diguis, que ja ho sé."]
+    dictation: ["Digues-m'ho tot, si us plau.", "Explica-li-ho abans de marxar.", "Vull veure-la demà.", "Dona-me'l, que ja el porto.", "Pren-ne dos, que n'hi ha prou.", "No me'l diguis, que ja ho sé."]
   }
 ];
 

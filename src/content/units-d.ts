@@ -65,7 +65,7 @@ Sense més assumptes a tractar, s'aixeca la sessió a les 21.40 h.`,
     { ca: "Vós sabeu que aquest tràmit no és senzill.", note: "Vós: tractament molt solemne; verb en segona persona del plural (poc habitual avui)." },
     { ca: "Es prega que guardin silenci durant l'acte.", note: "Avís impersonal + subjuntiu (que guardin)." },
     { ca: "S'acorda ajornar la reunió fins a la setmana vinent.", note: "Acta: s'acorda + infinitiu." },
-    { ca: "El president dóna la paraula al secretari.", note: "Acta: present d'indicatiu i tercera persona." }
+    { ca: "El president dona la paraula al secretari.", note: "Acta: present d'indicatiu i tercera persona." }
   ],
   practice: [
     { type: "choice", q: "Vostè ___ omplir el formulari abans de dilluns.", options: ["ha d'", "has d'", "heu d'"], answer: "ha d'", e: "Vostè porta el verb en tercera persona: vostè ha d'omplir." },
@@ -84,7 +84,7 @@ Sense més assumptes a tractar, s'aixeca la sessió a les 21.40 h.`,
     { type: "choice", q: "L'últim punt habitual d'un ordre del dia és:", options: ["Precs i preguntes", "Lectura de l'acta", "Signatura"], answer: "Precs i preguntes", e: "Hi tenen cabuda les intervencions lliures." },
     { type: "choice", q: "«Lectura i aprovació, ___ escau, de l'acta anterior.»", options: ["si", "sí", "sinó"], answer: "si", e: "Si escau = si és pertinent: sense accent." },
     { type: "choice", q: "Amb «vosaltres» el verb és «podeu». Amb «vostès» és:", options: ["poden", "podeu", "pots"], answer: "poden", e: "Vostès → tercera persona del plural." },
-    { type: "choice", q: "La convocatòria dóna dues hores perquè:", options: ["hi ha primera i segona convocatòria", "es fa dues vegades", "és opcional"], answer: "hi ha primera i segona convocatòria", e: "En segona convocatòria la reunió es fa amb els assistents que hi hagi." },
+    { type: "choice", q: "La convocatòria dona dues hores perquè:", options: ["hi ha primera i segona convocatòria", "es fa dues vegades", "és opcional"], answer: "hi ha primera i segona convocatòria", e: "En segona convocatòria la reunió es fa amb els assistents que hi hagi." },
     { type: "choice", q: "Acta: quina frase és correcta?", options: ["S'aproven els comptes per majoria.", "S'aprova els comptes per majoria.", "Se aproven els comptes per majoria."], answer: "S'aproven els comptes per majoria.", e: "Passiva reflexa: els comptes (plural) → s'aproven." },
     { type: "choice", q: "Quin verb porta «delegar»?", options: ["delegar el vot en una altra persona", "delegar el vot a una altra persona", "delegar el vot de una altra persona"], answer: "delegar el vot en una altra persona", e: "Delegar alguna cosa en algú." },
     { type: "choice", q: "«Us agrairíem que ___ l'assistència.»", options: ["confirmessiu", "confirmeu", "confirmareu"], answer: "confirmessiu", e: "Condicional + que + imperfet de subjuntiu." },

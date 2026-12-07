@@ -39,3 +39,7 @@ Metodologia completa: document «Método Parla C1 · Metodología y hoja de ruta
 - Nou curs P1–P9 (`src/content/punctuation.ts`): frase i punt → coma (llistes/vocatius, incisos, connectors/subordinades) → punt i coma i dos punts → ?, ! i punts suspensius → cometes, parèntesis, guions i ratlles → majúscules i xifres → mètode de revisió PUNTS.
 - Nou mode d'exercici `exact` (puntuació i majúscules comptades): «Puntua…», «Posa el signe…».
 - Pantalla «Gramàtica a fons» amb dos blocs (Puntuació, Pronoms febles); pendents: accents i formes verbals.
+
+## v6.8 — Gramàtica a fons: accents des de zero (A1–A8)
+- `src/content/accents.ts`: síl·labes i tònica → agudes → planes → esdrúixoles/monosíl·labs/canvis (plurals, adverbis en -ment) → accent obert i tancat → dièresi → 15 diacrítics (IEC 2016; dona i adeu sense accent) → mètode TONA.
+- Correcció: «dóna» → «dona» a G6 i U10 (normativa 2017).

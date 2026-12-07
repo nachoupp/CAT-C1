@@ -6,6 +6,7 @@ import { DictationRunner } from "../practice/Listen";
 import { BASICS, type Basic } from "../../content/basics";
 import { GRAMMAR } from "../../content/grammar";
 import { PUNCT } from "../../content/punctuation";
+import { ACCENTS } from "../../content/accents";
 import { useStore, setState, award, getState } from "../../lib/store";
 import type { AppState } from "../../lib/types";
 import { isoDate } from "../../lib/dates";
@@ -67,9 +68,10 @@ type Tab = "apren" | "practica" | "dictat";
 /** Una lliçó de Fonaments: explicació i vocabulari amb àudio → pràctica → dictat. */
 export function BasicLesson({ id }: { id: string }) {
   const isP = PUNCT.some((x) => x.id === id);
-  const isG = isP || GRAMMAR.some((x) => x.id === id);
-  const LIST = isP ? PUNCT : isG ? GRAMMAR : BASICS;
-  const pre = isP ? "P" : isG ? "G" : "F";
+  const isA = ACCENTS.some((x) => x.id === id);
+  const isG = isP || isA || GRAMMAR.some((x) => x.id === id);
+  const LIST = isP ? PUNCT : isA ? ACCENTS : isG ? GRAMMAR : BASICS;
+  const pre = isP ? "P" : isA ? "A" : isG ? "G" : "F";
   const i = LIST.findIndex((b) => b.id === id);
   const b = LIST[i];
   const [tab, setTab] = useState<Tab>("apren");
@@ -147,10 +149,11 @@ export function GrammarCourse() {
   const s = useStore((x) => x);
   const blocks: { title: string; intro?: string; pre: string; list: Basic[] }[] = [
     { title: "Puntuació des de zero", intro: "Nou lliçons progressives: de la frase i el punt fins a revisar un text sencer.", pre: "P", list: PUNCT },
+    { title: "Accents des de zero", intro: "Vuit lliçons: síl·labes, agudes, planes, esdrúixoles, accent obert i tancat, dièresi i diacrítics.", pre: "A", list: ACCENTS },
     { title: "Pronoms febles", pre: "G", list: GRAMMAR },
   ];
   return (
-    <Page title="Gramàtica a fons" subtitle="Explicació de professor, molts exemples i exercicis. Accents i formes verbals vindran després." back={{ to: "practica", label: "Practica" }}>
+    <Page title="Gramàtica a fons" subtitle="Explicació de professor, molts exemples i exercicis. Formes verbals vindran després." back={{ to: "practica", label: "Practica" }}>
       {blocks.map((bl) => {
         const done = bl.list.filter((b) => basicDone(s, b.id)).length;
         return (
