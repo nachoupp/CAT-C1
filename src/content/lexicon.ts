@@ -231,4 +231,232 @@ const L5: Basic = {
 };
 
 /** Lèxic temàtic de base (A1). */
-export const LEX: Basic[] = [L1, L2, L3, L4, L5];
+
+
+const L6: Basic = {
+  id: "l6", n: 6, title: "La roba, el temps i les estacions", goal: "Descriure què et poses, el temps que fa i les estacions de l'any.",
+  cards: [
+    { title: "La roba", html: `<ul><li><b>la camisa</b> · <b>la samarreta</b> · <b>el jersei</b> · <b>el pantaló</b> (o els pantalons) · <b>la faldilla</b> · <b>el vestit</b></li><li><b>l'abric</b> · <b>el jaqueta</b> no: <b>la jaqueta</b> · <b>la bufanda</b> · <b>els guants</b> · <b>el barret</b></li><li><b>les sabates</b> · <b>les sabatilles</b> · <b>les botes</b> · <b>els mitjons</b> (no <s>calcetines</s>)</li></ul>` },
+    { title: "Verbs de la roba", html: `<ul><li><b>posar-se</b> una peça: <i>Em poso el jersei.</i></li><li><b>treure's</b>: <i>Em trec l'abric.</i></li><li><b>portar</b>: <i>Porta una camisa blava.</i></li><li><b>anar vestit de</b>: <i>Va vestida de negre.</i></li></ul>` },
+    { title: "Les estacions", html: `<table><tr><th>Estació</th><th>Temps habitual</th></tr><tr><td>la primavera</td><td>fa bon temps, plou</td></tr><tr><td>l'estiu</td><td>fa calor, fa sol</td></tr><tr><td>la tardor</td><td>fa vent, plou</td></tr><tr><td>l'hivern</td><td>fa fred, neva</td></tr></table>` },
+    { title: "Fer temps", html: `<ul><li><i>Fa calor / fa fred / fa sol / fa vent / fa bon temps / fa mal temps.</i></li><li><i>Plou. Neva. Està ennuvolat. Hi ha boira.</i></li><li><i>Quin temps fa avui? Fa 25 graus.</i></li></ul>` },
+    { title: "Errors típics", html: `<ul><li>❌ <s>calcetines</s> · ✅ <b>mitjons</b></li><li>❌ <s>bufanda</s> en castellà és <i>bufanda</i>: ✅ <b>bufanda</b></li><li>❌ <s>hace calor</s> calcat · ✅ <b>fa calor</b></li><li>❌ <s>Estic calor</s> · ✅ <b>Tinc calor</b> / <b>Fa calor</b></li></ul>` }
+  ],
+  vocab: [
+    { ca: "la camisa", es: "la camisa" }, { ca: "la samarreta", es: "la camiseta" }, { ca: "el jersei", es: "el jersey" }, { ca: "la faldilla", es: "la falda" }, { ca: "l'abric", es: "el abrigo" }, { ca: "els mitjons", es: "los calcetines" },
+    { ca: "les sabates", es: "los zapatos" }, { ca: "la bufanda", es: "la bufanda" }, { ca: "posar-se", es: "ponerse" }, { ca: "treure's", es: "quitarse" }, { ca: "fa calor", es: "hace calor" }, { ca: "plou", es: "llueve" }
+  ],
+  items: [
+    c("«Calcetines» en català:", ["mitjons", "calcetins", "mitges"], "mitjons", "mitjons."),
+    c("«Falda» en català:", ["faldilla", "falda", "faldeta"], "faldilla", "faldilla."),
+    c("«Camiseta» en català:", ["samarreta", "camiseta", "camisola"], "samarreta", "samarreta."),
+    c("«Zapatos» en català:", ["sabates", "zapats", "sabatos"], "sabates", "sabates."),
+    c("«Abrigo» en català:", ["abric", "abrigo", "abrics"], "abric", "abric."),
+    c("«Ponerse» en català:", ["posar-se", "ponerse", "possar-se"], "posar-se", "posar-se."),
+    c("«Quitarse» en català:", ["treure's", "traure's", "quitar-se"], "treure's", "treure's."),
+    c("A l'estiu ___ calor.", ["fa", "està", "hi ha"], "fa", "fa calor."),
+    c("A l'hivern ___ fred.", ["fa", "és", "està"], "fa", "fa fred."),
+    c("Avui ___ . (llueve)", ["plou", "fa pluja", "està plovent bé"], "plou", "plou."),
+    c("Tinc ___ . (calor)", ["calor", "calent", "calenta"], "calor", "tinc calor."),
+    c("Quina frase és correcta?", ["Em poso el jersei.", "Me poso el jersei.", "Em ponso el jersei."], "Em poso el jersei.", "em poso."),
+    c("Quina frase és correcta?", ["Fa fred avui.", "Està fred avui.", "Fa de fred avui."], "Fa fred avui.", "fa fred."),
+    c("Quina frase és correcta?", ["Va vestida de negre.", "Va vestida en negre.", "Va vestida amb negre."], "Va vestida de negre.", "vestit de."),
+    c("Estació en què neva:", ["l'hivern", "l'estiu", "la primavera"], "l'hivern", "Hivern."),
+    c("Estació de les flors:", ["la primavera", "la tardor", "l'estiu"], "la primavera", "Primavera."),
+    c("Quina frase és correcta?", ["El pantaló és nou.", "Els pantaló són nous.", "El pantalons és nou."], "El pantaló és nou.", "concordança."),
+    c("Per al fred et poses:", ["una bufanda", "un banyador", "unes sandàlies"], "una bufanda", "Roba d'hivern."),
+    g("Em ___ l'abric quan fa fred. (posar)", ["poso"], "em poso."),
+    g("Em ___ el jersei quan entro. (treure)", ["trec"], "em trec."),
+    g("A l'estiu ___ calor. (fer)", ["fa"], "fa calor."),
+    g("Avui ___ molt. (ploure)", ["plou"], "plou."),
+    g("A l'hivern ___ (nevar) molt a la muntanya.", ["neva"], "neva."),
+    g("Porto ___ mitjons blancs.", ["uns"], "uns mitjons."),
+    f("Corregeix: «Em vaig posar els calcetines.»", ["Em vaig posar els mitjons"], "mitjons."),
+    f("Corregeix: «Està calor a l'estiu.»", ["Fa calor a l'estiu"], "fa calor."),
+    f("Corregeix: «Estic molt calor.»", ["Tinc molta calor"], "tinc calor."),
+    t("Passa al plural: «El jersei és blau.»", ["Els jerseis són blaus"], "Plural."),
+    t("Passa a la negació: «Fa fred.»", ["No fa fred"], "no fa fred.")
+  ],
+  dictation: ["Avui fa fred i em poso l'abric.", "A l'estiu fa molta calor.", "Porto uns mitjons blancs.", "La faldilla és nova.", "A l'hivern neva a la muntanya.", "La primavera és la meva estació preferida."]
+};
+
+const L7: Basic = {
+  id: "l7", n: 7, title: "Oficis i professions", goal: "Dir a què et dediques i entendre els noms d'oficis en masculí i femení.",
+  cards: [
+    { title: "Oficis comuns", html: `<ul><li><b>el mestre / la mestra</b> · <b>el professor / la professora</b></li><li><b>el metge / la metgessa</b> · <b>l'infermer / la infermera</b></li><li><b>el cambrer / la cambrera</b> · <b>el cuiner / la cuinera</b></li><li><b>l'advocat / l'advocada</b> · <b>el jutge / la jutgessa</b></li><li><b>el pagès / la pagesa</b> · <b>el pescador / la pescadora</b></li></ul>` },
+    { title: "Com es forma el femení", html: `<ul><li>Gènere regular: <b>-o → -a</b> (mestre → mestra, advocat → advocada).</li><li><b>-e → -essa</b>: <i>metge → metgessa, alcalde → alcaldessa</i>.</li><li><b>-or → -ora</b>: <i>pescador → pescadora</i>.</li><li>Invariables: <i>l'artista, el periodista / la periodista, el guia / la guia</i>.</li></ul>` },
+    { title: "Dir a què et dediques", html: `<ul><li><i>Sóc mestra.</i> (sense article: <s>Sóc una mestra</s>)</li><li><i>Treballo d'infermer / de cambrera.</i></li><li><i>Treballo a un hospital / en una escola.</i></li><li><i>Em dedico a l'ensenyament.</i></li></ul>` },
+    { title: "El món laboral", html: `<ul><li><b>la feina</b> / <b>el treball</b> · <b>l'empresa</b> · <b>el sou</b> (o el salari)</li><li><b>el contracte</b> · <b>l'horari</b> · <b>les vacances</b></li><li><b>buscar feina</b> · <b>una entrevista de feina</b> · <b>el currículum</b></li></ul>` },
+    { title: "Errors típics", html: `<ul><li>❌ <s>Sóc una mestra</s> · ✅ <b>Sóc mestra</b></li><li>❌ <s>la metge</s> (si és dona) · ✅ <b>la metgessa</b> (també s'accepta <i>la metge</i> en l'ús, però millor <i>metgessa</i>)</li><li>❌ <s>treball de camarero</s> · ✅ <b>treballo de cambrer</b></li><li>❌ <s>sueldo</s> · ✅ <b>sou</b></li></ul>` }
+  ],
+  vocab: [
+    { ca: "el mestre", es: "el maestro" }, { ca: "el metge", es: "el médico" }, { ca: "l'infermer", es: "el enfermero" }, { ca: "el cambrer", es: "el camarero" }, { ca: "el cuiner", es: "el cocinero" }, { ca: "l'advocat", es: "el abogado" },
+    { ca: "el pagès", es: "el campesino" }, { ca: "el pescador", es: "el pescador" }, { ca: "la feina", es: "el trabajo" }, { ca: "el sou", es: "el sueldo" }, { ca: "l'empresa", es: "la empresa" }, { ca: "el currículum", es: "el currículum" }
+  ],
+  items: [
+    c("«Camarero» en català:", ["cambrer", "camarer", "cambrer\u00e0"], "cambrer", "cambrer."),
+    c("«Médica» en català:", ["metgessa", "metga", "doctora"], "metgessa", "metgessa."),
+    c("«Enfermera» en català:", ["infermera", "enfermera", "infermira"], "infermera", "infermera."),
+    c("«Sueldo» en català:", ["sou", "sueldo", "salari de baix"], "sou", "sou."),
+    c("«Trabajo» en català:", ["feina", "treball", "tots dos"], "tots dos", "feina i treball."),
+    c("Femení de «pescador»:", ["pescadora", "pescadessa", "pescadera"], "pescadora", "-or → -ora."),
+    c("Femení de «alcalde»:", ["alcaldessa", "alcalda", "alcaldera"], "alcaldessa", "-e → -essa."),
+    c("Femení de «advocat»:", ["advocada", "advocata", "advocatessa"], "advocada", "advocada."),
+    c("Femení de «periodista»:", ["la periodista", "la periodisa", "la periodista-a"], "la periodista", "invariable."),
+    c("Quina frase és correcta?", ["Sóc mestra.", "Sóc una mestra.", "Sóc la mestra de professió."], "Sóc mestra.", "sense article."),
+    c("Quina frase és correcta?", ["Treballo de cambrer.", "Treballo com a cambrer, a.", "Treballo en cambrer."], "Treballo de cambrer.", "treballar de."),
+    c("Quina frase és correcta?", ["Treballo en una escola.", "Treballo a una escola.", "Les dues són vàlides."], "Les dues són vàlides.", "a/en."),
+    c("Vull enviar la meva feina a l'empresa:", ["el currículum", "l'horari", "el contracte"], "el currículum", "currículum."),
+    c("Una persona que arregla coses:", ["manyà", "mestre", "jutge"], "manyà", "manyà."),
+    c("La persona que cuina:", ["el cuiner", "el cambrer", "el pagès"], "el cuiner", "Cuiner."),
+    c("Un lloc on treballa un metge:", ["l'hospital", "l'escola", "el mercat"], "l'hospital", "Hospital."),
+    g("La meva mare és ___ . (infermer)", ["infermera"], "femení."),
+    g("Ella és ___ . (metge)", ["metgessa"], "metgessa."),
+    g("Sóc ___ . (mestre, femení)", ["mestra"], "mestra."),
+    g("Treballo ___ cambrer. (de)", ["de"], "de."),
+    g("Busco ___ . (feina)", ["feina"], "feina."),
+    g("El meu ___ és de 1.500 euros. (sou)", ["sou"], "sou."),
+    f("Corregeix: «Sóc una infermera.»", ["Sóc infermera"], "sense article."),
+    f("Corregeix: «El meu sueldo és baix.»", ["El meu sou és baix"], "sou."),
+    f("Corregeix: «Treballo de camarero.»", ["Treballo de cambrer"], "cambrer."),
+    t("Passa al femení: «El cuiner és bo.»", ["La cuinera és bona"], "femení."),
+    t("Passa al plural: «El metge és simpàtic.»", ["Els metges són simpàtics"], "plural.")
+  ],
+  dictation: ["Sóc mestra en una escola d'Eivissa.", "La meva germana és infermera.", "Treballa de cambrer a l'estiu.", "El sou és bo i l'horari també.", "Busco feina a la ciutat.", "El currículum és a la taula."]
+};
+
+const L8: Basic = {
+  id: "l8", n: 8, title: "Animals i natura", goal: "Anomenar animals domèstics, de la fauna de les Illes i elements de la natura.",
+  cards: [
+    { title: "Animals domèstics", html: `<ul><li><b>el gos</b> · <b>el gat</b> · <b>el cavall</b> · <b>l'ovella</b> · <b>la vaca</b> · <b>el porc</b> · <b>la gallina</b> · <b>el conill</b></li></ul>` },
+    { title: "Fauna de les Illes", html: `<ul><li><b>el gavià</b> · <b>la sargantana</b> (a Eivissa i Formentera: <i>sargantana pitiüsa</i>) · <b>el ca eivissenc</b> · <b>el moix</b> (a Mallorca, el gat)</li><li><b>el peix</b> · <b>la tortuga</b> · <b>el calamar</b> · <b>el pop</b></li></ul>` },
+    { title: "La natura", html: `<ul><li><b>l'arbre</b> · <b>la flor</b> · <b>l'herba</b> · <b>la muntanya</b> · <b>el riu</b> · <b>la platja</b> · <b>el mar</b> · <b>el bosc</b></li><li><b>el pi</b> · <b>l'ametller</b> · <b>l'olivera</b> · <b>la figuera</b></li></ul>` },
+    { title: "Plurals i articles", html: `<ul><li><b>un gos → gossos</b> (-s → -ssos) · <b>un peix → peixos</b> (-x → -xos)</li><li><b>una vaca → vaques</b> (c → qu davant e)</li><li><b>un arbre → arbres</b> · <b>l'ovella → les ovelles</b></li></ul>` },
+    { title: "Errors típics", html: `<ul><li>❌ <s>gossos</s> és correcte; ❌ <s>gosos</s> · ✅ <b>gossos</b></li><li>❌ <s>vacas</s> · ✅ <b>vaques</b></li><li>❌ <s>un aranya</s> · ✅ <b>una aranya</b></li><li>❌ <s>l'ocell</s> és correcte; ❌ <s>el pájaro</s> · ✅ <b>l'ocell</b></li></ul>` }
+  ],
+  vocab: [
+    { ca: "el gos", es: "el perro" }, { ca: "el gat", es: "el gato" }, { ca: "l'ocell", es: "el pájaro" }, { ca: "el peix", es: "el pez" }, { ca: "la vaca", es: "la vaca" }, { ca: "l'ovella", es: "la oveja" },
+    { ca: "la gallina", es: "la gallina" }, { ca: "l'arbre", es: "el árbol" }, { ca: "la flor", es: "la flor" }, { ca: "el bosc", es: "el bosque" }, { ca: "el riu", es: "el río" }, { ca: "l'olivera", es: "el olivo" }
+  ],
+  items: [
+    c("«Pájaro» en català:", ["ocell", "pàjar", "ocells"], "ocell", "ocell."),
+    c("«Perro» en català:", ["gos", "gat", "pèl"], "gos", "gos."),
+    c("«Oveja» en català:", ["ovella", "ovelle", "oveya"], "ovella", "ovella."),
+    c("«Bosque» en català:", ["bosc", "bosque", "boscs"], "bosc", "bosc."),
+    c("Plural de «gos»:", ["gossos", "gosos", "goses"], "gossos", "gossos."),
+    c("Plural de «peix»:", ["peixos", "peixes", "peixs"], "peixos", "peixos."),
+    c("Plural de «vaca»:", ["vaques", "vacas", "vaces"], "vaques", "vaques."),
+    c("Plural de «arbre»:", ["arbres", "arbors", "arbresos"], "arbres", "arbres."),
+    c("Plural de «flor»:", ["flors", "flores", "florts"], "flors", "flors."),
+    c("Quina frase és correcta?", ["Una aranya.", "Un aranya.", "Una aranya gran, a."], "Una aranya.", "femení."),
+    c("Quina frase és correcta?", ["Tinc un gat i dos gossos.", "Tinc un gat i dos gosos.", "Tinc un gat i dos goses."], "Tinc un gat i dos gossos.", "gossos."),
+    c("Quina frase és correcta?", ["El pi és un arbre.", "El pi és una arbre.", "La pi és un arbre."], "El pi és un arbre.", "arbre és masculí."),
+    c("Animal que vola:", ["l'ocell", "la vaca", "el peix"], "l'ocell", "ocell."),
+    c("Animal que viu a l'aigua:", ["el peix", "el gat", "la gallina"], "el peix", "peix."),
+    c("Arbre de l'oli:", ["l'olivera", "l'ametller", "el pi"], "l'olivera", "olivera."),
+    c("El ca eivissenc és:", ["un gos", "un gat", "un ocell"], "un gos", "Gos de caça."),
+    g("Tinc dos ___ . (gos)", ["gossos"], "gossos."),
+    g("Hi ha moltes ___ al camp. (vaca)", ["vaques"], "vaques."),
+    g("Els ___ nien als arbres. (ocell)", ["ocells"], "ocells."),
+    g("El ___ és a l'aigua. (peix)", ["peix"], "peix."),
+    g("La ___ fa ous. (gallina)", ["gallina"], "gallina."),
+    g("Les ___ són blanques. (ovella)", ["ovelles"], "ovelles."),
+    f("Corregeix: «Tinc dos gosos.»", ["Tinc dos gossos"], "gossos."),
+    f("Corregeix: «Hi ha moltes vacas.»", ["Hi ha moltes vaques"], "vaques."),
+    f("Corregeix: «Un aranya gran.»", ["Una aranya gran"], "una aranya."),
+    t("Passa al plural: «El peix neda.»", ["Els peixos neden"], "plural."),
+    t("Passa al plural: «L'ocell canta.»", ["Els ocells canten"], "plural.")
+  ],
+  dictation: ["Tinc un gat i dos gossos.", "Les ovelles són al camp.", "El peix viu a l'aigua.", "L'ocell canta al matí.", "A Eivissa hi ha moltes oliveres.", "La flor és vermella."]
+};
+
+const L9: Basic = {
+  id: "l9", n: 9, title: "El transport i els viatges", goal: "Moure't per la ciutat i viatjar: comprar bitllets, preguntar horaris i descriure un trajecte.",
+  cards: [
+    { title: "Mitjans de transport", html: `<ul><li><b>el cotxe</b> · <b>l'autobús</b> · <b>el tren</b> · <b>l'avió</b> · <b>el vaixell</b> · <b>la bicicleta</b> · <b>la moto</b> · <b>el taxi</b></li><li><i>Vaig <b>en</b> cotxe / <b>en</b> autobús / <b>en</b> avió / <b>amb</b> bicicleta / <b>a</b> peu.</i></li></ul>` },
+    { title: "Al port, a l'aeroport i a l'estació", html: `<ul><li><b>el bitllet</b> (no <s>el billet</s>) · <b>el bitllet d'anada i tornada</b> · <b>l'andana</b> · <b>l'horari</b></li><li><b>la maleta</b> · <b>l'equipatge</b> · <b>la targeta d'embarcament</b> · <b>el control de seguretat</b></li><li><b>el retard</b> · <b>la sortida</b> · <b>l'arribada</b></li></ul>` },
+    { title: "Preguntar i demanar", html: `<ul><li><i>A quina hora surt el pròxim tren?</i></li><li><i>Quant costa un bitllet d'anada i tornada?</i></li><li><i>Em pot dir com puc arribar a l'aeroport?</i></li><li><i>Aquest autobús va al centre?</i></li></ul>` },
+    { title: "Direccions", html: `<ul><li><b>seguiu recte</b> · <b>gireu a la dreta / a l'esquerra</b> · <b>a la primera cruïlla</b> · <b>al final del carrer</b></li><li><b>aquí</b> · <b>allà</b> · <b>a prop</b> · <b>lluny</b></li></ul>` },
+    { title: "Errors típics", html: `<ul><li>❌ <s>el billet</s> · ✅ <b>el bitllet</b></li><li>❌ <s>agafar l'autobús</s> és correcte; ❌ <s>coger</s> · ✅ <b>agafar</b></li><li>❌ <s>Vaig a avió</s> · ✅ <b>Vaig en avió</b></li><li>❌ <s>Gireu a la derecha</s> · ✅ <b>Gireu a la dreta</b></li></ul>` }
+  ],
+  vocab: [
+    { ca: "el bitllet", es: "el billete" }, { ca: "l'andana", es: "el andén" }, { ca: "la maleta", es: "la maleta" }, { ca: "l'equipatge", es: "el equipaje" }, { ca: "el retard", es: "el retraso" }, { ca: "la sortida", es: "la salida" },
+    { ca: "l'arribada", es: "la llegada" }, { ca: "agafar", es: "coger" }, { ca: "a peu", es: "a pie" }, { ca: "la dreta", es: "la derecha" }, { ca: "l'esquerra", es: "la izquierda" }, { ca: "recte", es: "recto" }
+  ],
+  items: [
+    c("«Billete» en català:", ["bitllet", "billet", "bitlet"], "bitllet", "bitllet."),
+    c("«Andén» en català:", ["andana", "anden", "andèn"], "andana", "andana."),
+    c("«Equipaje» en català:", ["equipatge", "equipaje", "equipatje"], "equipatge", "equipatge."),
+    c("«Retraso» en català:", ["retard", "retras", "retràs"], "retard", "retard."),
+    c("«Coger el autobús»:", ["agafar l'autobús", "coger l'autobús", "prendre l'autobús, de"], "agafar l'autobús", "agafar."),
+    c("«A pie» en català:", ["a peu", "a pie", "en peu"], "a peu", "a peu."),
+    c("«A la derecha» en català:", ["a la dreta", "a la derecha", "a la dreça"], "a la dreta", "dreta."),
+    c("«Seguid recto»:", ["Seguiu recte", "Seguiu dret, a", "Seguiu rectes"], "Seguiu recte", "recte."),
+    c("Vaig a Madrid ___ avió.", ["en", "a", "amb"], "en", "en avió."),
+    c("Vaig a la feina ___ bicicleta.", ["amb", "en", "a"], "amb", "amb bicicleta."),
+    c("Vaig a l'escola ___ peu.", ["a", "en", "amb"], "a", "a peu."),
+    c("Quina frase és correcta?", ["A quina hora surt el tren?", "A què hora surt el tren?", "A quina hora surta el tren?"], "A quina hora surt el tren?", "quina hora."),
+    c("Quina frase és correcta?", ["Quant costa el bitllet?", "Quant costa el billet?", "Quant val el bitlet?"], "Quant costa el bitllet?", "bitllet."),
+    c("Per anar al port:", ["Gireu a l'esquerra.", "Gireu a la izquierda.", "Gireu a l'esquirra."], "Gireu a l'esquerra.", "esquerra."),
+    c("Una persona que viatja amb avió té:", ["una targeta d'embarcament", "una carta", "un llapis"], "una targeta d'embarcament", "Embarcament."),
+    c("Si l'avió no surt a l'hora, té:", ["retard", "andana", "equipatge"], "retard", "Retard."),
+    g("Necessito un ___ d'anada i tornada. (bitllet)", ["bitllet"], "bitllet."),
+    g("Vaig a Palma ___ vaixell. (en)", ["en"], "en vaixell."),
+    g("Gireu a la ___ . (derecha)", ["dreta"], "dreta."),
+    g("Seguiu ___ fins al final del carrer.", ["recte"], "recte."),
+    g("L'avió té ___ de mitja hora. (retard)", ["un retard"], "retard."),
+    g("Prenc l'autobús que ___ al centre. (anar)", ["va"], "va."),
+    f("Corregeix: «Necessito un billet per a Madrid.»", ["Necessito un bitllet per a Madrid"], "bitllet."),
+    f("Corregeix: «Vaig a Madrid a avió.»", ["Vaig a Madrid en avió"], "en avió."),
+    f("Corregeix: «Gireu a la derecha.»", ["Gireu a la dreta"], "dreta."),
+    t("Passa a plural: «El bitllet és car.»", ["Els bitllets són cars"], "plural."),
+    t("Fes-ho educat: «On és l'estació?»", ["Em pot dir on és l'estació?", "Em podria dir on és l'estació?"], "Cortesia.")
+  ],
+  dictation: ["A quina hora surt el pròxim tren?", "Necessito un bitllet d'anada i tornada.", "Vaig a Palma en vaixell.", "Seguiu recte i gireu a la dreta.", "L'avió té un retard de mitja hora.", "La maleta és a l'andana."]
+};
+
+const L10: Basic = {
+  id: "l10", n: 10, title: "Festes, tradicions i calendari", goal: "Parlar de festes i tradicions de les Illes i dir la data i els mesos correctament.",
+  cards: [
+    { title: "Mesos i dies", html: `<ul><li>Mesos: <b>gener, febrer, març, abril, maig, juny, juliol, agost, setembre, octubre, novembre, desembre</b></li><li>Dies: <b>dilluns, dimarts, dimecres, dijous, divendres, dissabte, diumenge</b></li><li>La data: <i>Avui és <b>dijous 12 de novembre de 2026</b>.</i></li></ul>` },
+    { title: "Festes de les Illes", html: `<ul><li><b>Nadal</b> · <b>Cap d'Any</b> · <b>Reis</b> · <b>Sant Antoni</b> (17 de gener, amb foc i dimonis) · <b>Carnaval</b> · <b>Setmana Santa</b></li><li><b>Sant Joan</b> (23 de juny) · <b>la Mare de Déu d'agost</b> · <b>la Diada</b></li><li>Pitiüses: <b>el Dia de les Illes Balears</b> (1 de març) · <b>la Festa de l'Estudiant</b> no hi és; ✅ <b>festes patronals</b> del poble</li></ul>` },
+    { title: "Tradicions", html: `<ul><li><b>els dimonis</b> · <b>el ball pagès</b> (Eivissa) · <b>les xeremies</b> · <b>el flabiol</b> · <b>els gegants</b></li><li><b>Sant Antoni</b> amb <i>sa foguera</i> i <i>els dimonis</i></li><li>Menjars: <b>el flaó</b> (Eivissa) · <b>l'ensaïmada</b> (Mallorca) · <b>la sobrassada</b></li></ul>` },
+    { title: "Parlar de la data", html: `<ul><li><i>Quin dia és avui?</i> · <i>A quants som?</i> → <i>Som a 12 de novembre.</i></li><li><i>El dia 5 de maig</i> · <i>el cinc de maig</i></li><li><i>Aquest cap de setmana</i> · <i>la setmana que ve</i> · <i>fa dos dies</i> · <i>d'aquí a tres dies</i></li></ul>` },
+    { title: "Errors típics", html: `<ul><li>❌ <s>Estem a 12</s> · ✅ <b>Som a 12 de novembre.</b></li><li>❌ <s>el día</s> · ✅ <b>el dia</b></li><li>❌ <s>Les festes de Navidad</s> · ✅ <b>Les festes de Nadal</b></li><li>❌ <s>Joan es dissabte</s> · ✅ <b>És dissabte</b> / <b>El dissabte</b></li></ul>` }
+  ],
+  vocab: [
+    { ca: "el gener", es: "enero" }, { ca: "el març", es: "marzo" }, { ca: "el maig", es: "mayo" }, { ca: "el juny", es: "junio" }, { ca: "el dilluns", es: "el lunes" }, { ca: "el dijous", es: "el jueves" },
+    { ca: "el diumenge", es: "el domingo" }, { ca: "Nadal", es: "Navidad" }, { ca: "Cap d'Any", es: "Año Nuevo" }, { ca: "el flaó", es: "pastel de queso ibicenco" }, { ca: "els dimonis", es: "los diablos" }, { ca: "la foguera", es: "la hoguera" }
+  ],
+  items: [
+    c("«Marzo» en català:", ["març", "mars", "marc"], "març", "març."),
+    c("«Mayo» en català:", ["maig", "mayo", "mai"], "maig", "maig."),
+    c("«Jueves» en català:", ["dijous", "dejous", "jueves"], "dijous", "dijous."),
+    c("«Navidad» en català:", ["Nadal", "Navidad", "Natal"], "Nadal", "Nadal."),
+    c("«Año Nuevo» en català:", ["Cap d'Any", "Any Nou, de", "Cap de Any"], "Cap d'Any", "Cap d'Any."),
+    c("Dia 5 de maig:", ["el cinc de maig", "el cinc de mayo", "el cinq de maig"], "el cinc de maig", "cinc."),
+    c("A quants som?", ["Som a 12 de novembre.", "Estem a 12 de novembre.", "Som 12 de novembre."], "Som a 12 de novembre.", "Som a."),
+    c("Quin dia ve després de dimarts?", ["dimecres", "dijous", "dilluns"], "dimecres", "dimecres."),
+    c("Quina és la primera setmana de l'any?", ["la de Cap d'Any", "la de Sant Joan", "la d'agost"], "la de Cap d'Any", "Cap d'Any."),
+    c("Sant Antoni és el dia:", ["17 de gener", "17 de juny", "17 de març"], "17 de gener", "17 de gener."),
+    c("Menjar típic d'Eivissa:", ["el flaó", "l'ensaïmada", "la paella"], "el flaó", "flaó."),
+    c("Menjar típic de Mallorca:", ["l'ensaïmada", "el flaó", "la crema catalana"], "l'ensaïmada", "ensaïmada."),
+    c("Quina frase és correcta?", ["Aquest cap de setmana vindré.", "Este cap de setmana vindré.", "Aquest fin de setmana vindré."], "Aquest cap de setmana vindré.", "aquest cap de setmana."),
+    c("Quina frase és correcta?", ["Fa dos dies que no el veig.", "Fa dos dies que no el vegi.", "Fa dos díes que no el veig."], "Fa dos dies que no el veig.", "fa + temps."),
+    c("Quina frase és correcta?", ["D'aquí a tres dies, tornaré.", "En tres dies, tornaré.", "Al cap de tres dies tornaré."], "D'aquí a tres dies, tornaré.", "futur."),
+    g("El 1 de març és el Dia de les Illes ___ .", ["Balears"], "Balears."),
+    g("___ a 12 de novembre. (nosaltres)", ["Som"], "Som a."),
+    g("El ___ és després del dimarts. (dia)", ["dimecres"], "dimecres."),
+    g("A Sant Antoni hi ha ___ i foc. (dimonis)", ["dimonis"], "dimonis."),
+    g("Vaig a casa dels pares per ___ . (Nadal)", ["Nadal"], "Nadal."),
+    g("Mengem ___ d'Eivissa. (flaó)", ["flaó"], "flaó."),
+    f("Corregeix: «Estem a 12 de novembre.»", ["Som a 12 de novembre"], "Som a."),
+    f("Corregeix: «Les festes de Navidad.»", ["Les festes de Nadal"], "Nadal."),
+    f("Corregeix: «El día 5 de mayo.»", ["El dia 5 de maig"], "dia / maig."),
+    t("Escriu en lletra: «5 de maig»", ["El cinc de maig", "Cinc de maig"], "cinc."),
+    t("Passa al plural: «La festa és al poble.»", ["Les festes són al poble"], "plural.")
+  ],
+  dictation: ["Avui és dijous 12 de novembre.", "A quants som? Som a 12.", "A Eivissa mengem flaó per Pasqua.", "Sant Antoni és el 17 de gener.", "El dilluns tornaré al treball.", "Aquest cap de setmana hi ha festes al poble."]
+};
+
+export const LEX: Basic[] = [L1, L2, L3, L4, L5, L6, L7, L8, L9, L10];

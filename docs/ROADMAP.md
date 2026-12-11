@@ -57,3 +57,6 @@ Metodologia completa: document «Método Parla C1 · Metodología y hoja de ruta
 
 ## v6.12 — Expressió E1–E5
 - Connectors, text argumentatiu, per/per a i règim verbal, relatius, registre formal i calcs freqüents. B1 (E1, E3) i B2 (E2, E4, E5).
+
+## v6.13 — Lèxic A1 L6–L10
+- Roba i estacions, oficis, animals i natura, transport i viatges, festes i calendari.
