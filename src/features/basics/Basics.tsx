@@ -7,6 +7,7 @@ import { BASICS, type Basic } from "../../content/basics";
 import { GRAMMAR } from "../../content/grammar";
 import { PUNCT } from "../../content/punctuation";
 import { ACCENTS } from "../../content/accents";
+import { LEX } from "../../content/lexicon";
 import { useStore, setState, award, getState } from "../../lib/store";
 import type { AppState } from "../../lib/types";
 import { isoDate } from "../../lib/dates";
@@ -69,9 +70,10 @@ type Tab = "apren" | "practica" | "dictat";
 export function BasicLesson({ id }: { id: string }) {
   const isP = PUNCT.some((x) => x.id === id);
   const isA = ACCENTS.some((x) => x.id === id);
+  const isL = LEX.some((x) => x.id === id);
   const isG = isP || isA || GRAMMAR.some((x) => x.id === id);
-  const LIST = isP ? PUNCT : isA ? ACCENTS : isG ? GRAMMAR : BASICS;
-  const pre = isP ? "P" : isA ? "A" : isG ? "G" : "F";
+  const LIST = isP ? PUNCT : isA ? ACCENTS : isL ? LEX : isG ? GRAMMAR : BASICS;
+  const pre = isP ? "P" : isA ? "A" : isL ? "L" : isG ? "G" : "F";
   const i = LIST.findIndex((b) => b.id === id);
   const b = LIST[i];
   const [tab, setTab] = useState<Tab>("apren");
@@ -89,7 +91,7 @@ export function BasicLesson({ id }: { id: string }) {
   }
 
   return (
-    <Page title={`${pre}${b.n} · ${b.title}`} subtitle={b.goal} back={isG ? { to: "gramatica", label: "Gramàtica" } : { to: "ruta", label: "Ruta" }}>
+    <Page title={`${pre}${b.n} · ${b.title}`} subtitle={b.goal} back={isL ? { to: "nivells", label: "Nivells" } : isG ? { to: "gramatica", label: "Gramàtica" } : { to: "ruta", label: "Ruta" }}>
       <Segmented value={tab} onChange={(v) => setTab(v as Tab)} options={[{ value: "apren", label: "1 · Aprèn" }, { value: "practica", label: "2 · Practica" }, { value: "dictat", label: "3 · Dictat" }]} />
       {done && <div className="mt-3"><Pill tone="good">Lliçó feta</Pill></div>}
 
@@ -137,7 +139,7 @@ export function BasicLesson({ id }: { id: string }) {
         <div className="mt-4 space-y-4">
           <DictationRunner key={b.id} sentences={b.dictation} shuffle={false} />
           {next ? <Btn block variant="soft" onClick={() => { setTab("apren"); setScore(null); go(`fon-${next.id}`); }}>Següent lliçó: {pre}{next.n} · {next.title} ›</Btn>
-            : <Btn block variant="soft" onClick={() => go(isG ? "gramatica" : "ruta")}>{isG ? "Has acabat aquest bloc: torna a Gramàtica ›" : "Has acabat els Fonaments: torna a la ruta ›"}</Btn>}
+            : <Btn block variant="soft" onClick={() => go(isL ? "nivells" : isG ? "gramatica" : "ruta")}>{isL ? "Has acabat aquest bloc: torna als Nivells ›" : isG ? "Has acabat aquest bloc: torna a Gramàtica ›" : "Has acabat els Fonaments: torna a la ruta ›"}</Btn>}
         </div>
       )}
     </Page>

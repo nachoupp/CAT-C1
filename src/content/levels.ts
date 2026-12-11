@@ -27,9 +27,10 @@ export const LEVELS: LevelDef[] = [
     lessons: [
       L("f1", "F1 · Els nombres"), L("f2", "F2 · Ordinals, dies, mesos i hores"), L("f3", "F3 · Colors i descripció"), L("f4", "F4 · Persones, família i feines"), L("f5", "F5 · Verbs bàsics I"),
       L("f6", "F6 · Verbs bàsics II"), L("f7", "F7 · Articles, possessius i demostratius"), L("f8", "F8 · Accents I: la regla"), L("f9", "F9 · Accents II: per temes"), L("f10", "F10 · Lletres i sons"),
+      L("l1", "L1 · L'escola i l'institut"), L("l2", "L2 · La casa"), L("l3", "L3 · La ciutat"), L("l4", "L4 · Menjar i botigues"), L("l5", "L5 · El cos humà i la salut"),
     ],
     units: [],
-    soon: ["Lèxic temàtic: escola, casa, ciutat, menjar, cos, roba, oficis, animals, transport, festes", "Escoltes i lectures A1", "Recursos de base enllaçats"],
+    soon: ["Més lèxic temàtic: roba i estacions, oficis, animals, transport, festes", "Escoltes i lectures A1", "Recursos de base enllaçats"],
   },
   {
     code: "A2", title: "Defensar-se a diari", goal: "Converses quotidianes, notes i correus curts, i ordre bàsic de la frase.",

@@ -47,3 +47,6 @@ Metodologia completa: document «Método Parla C1 · Metodología y hoja de ruta
 ## v6.9 — Del A1 al C1 (fase 1 del pla v8)
 - `src/content/levels.ts`: mapa de nivells A1–C1 (reutilitza Fonaments, Gramàtica a fons i Unitats) + prova de nivell de 30 preguntes.
 - Pantalla «Del A1 al C1» (ruta `nivells`) i `prova-nivell`; el nivell d'inici es desa a `lessons["nivell-inici"]`. Sense bloquejos.
+
+## v6.10 — A1: lèxic temàtic (L1–L5)
+- `src/content/lexicon.ts`: L1 escola, L2 casa, L3 ciutat, L4 menjar i botigues, L5 cos i salut. Apareixen a A1 del mapa de nivells. Pendent: roba i estacions, oficis, animals, transport, festes.
