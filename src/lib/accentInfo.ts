@@ -14,7 +14,7 @@ const DIACRITICS: Record<string, string> = {
 
 const VOWELS = "aeiouàèéíòóúïü";
 const isV = (c: string | undefined) => !!c && VOWELS.includes(c);
-const GRAVE = "àèò", ACUTE = "éíóú";
+const GRAVE = "àèò";
 
 const PAIRS: Record<string, string> = {
   é: "e tancada, com a després, només, també, accés (≠ è: cafè, perquè, interès)",
