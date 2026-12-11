@@ -30,6 +30,7 @@ import { GRAMMAR } from "./content/grammar";
 import Levels, { PlacementTest } from "./features/levels/Levels";
 import { PUNCT } from "./content/punctuation";
 import { VERBS } from "./content/verbs";
+import { EXPRESSION } from "./content/expression";
 import { ACCENTS } from "./content/accents";
 import { BasicLesson, GrammarCourse } from "./features/basics/Basics";
 import type { StepKey } from "./lib/types";
@@ -45,7 +46,7 @@ const TABS = [
 
 const STEP_KEYS: StepKey[] = ["descobreix", "practica", "escriu", "parla", "examen"];
 
-const GRAMMAR_IDS = [...GRAMMAR, ...PUNCT, ...ACCENTS, ...VERBS].map((g) => g.id);
+const GRAMMAR_IDS = [...GRAMMAR, ...PUNCT, ...ACCENTS, ...VERBS, ...EXPRESSION].map((g) => g.id);
 
 function tabOf(route: string): string {
   if (/^(unit|checkpoint)-/.test(route) || route === "repas") return route === "repas" ? "quadern" : "ruta";

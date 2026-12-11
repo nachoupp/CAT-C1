@@ -54,3 +54,6 @@ Metodologia completa: document «Método Parla C1 · Metodología y hoja de ruta
 ## v6.11 — Formes verbals V1–V10
 - Present regular i irregular, perfet i participis, imperfet i plusquamperfet, futur i condicional, imperatiu, subjuntiu present i imperfet, gerundi i perífrasis, formes de les Illes (aquesta darrera pendent de revisió amb font normativa balear).
 - Repartides al mapa de nivells: A2 (V1–V2), B1 (V3–V6, V9), B2 (V7, V8, V10).
+
+## v6.12 — Expressió E1–E5
+- Connectors, text argumentatiu, per/per a i règim verbal, relatius, registre formal i calcs freqüents. B1 (E1, E3) i B2 (E2, E4, E5).

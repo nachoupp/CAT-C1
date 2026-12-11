@@ -9,6 +9,7 @@ import { PUNCT } from "../../content/punctuation";
 import { ACCENTS } from "../../content/accents";
 import { LEX } from "../../content/lexicon";
 import { VERBS } from "../../content/verbs";
+import { EXPRESSION } from "../../content/expression";
 import { useStore, setState, award, getState } from "../../lib/store";
 import type { AppState } from "../../lib/types";
 import { isoDate } from "../../lib/dates";
@@ -73,9 +74,10 @@ export function BasicLesson({ id }: { id: string }) {
   const isA = ACCENTS.some((x) => x.id === id);
   const isL = LEX.some((x) => x.id === id);
   const isV = VERBS.some((x) => x.id === id);
-  const isG = isV || isP || isA || GRAMMAR.some((x) => x.id === id);
-  const LIST = isV ? VERBS : isP ? PUNCT : isA ? ACCENTS : isL ? LEX : isG ? GRAMMAR : BASICS;
-  const pre = isV ? "V" : isP ? "P" : isA ? "A" : isL ? "L" : isG ? "G" : "F";
+  const isE = EXPRESSION.some((x) => x.id === id);
+  const isG = isE || isV || isP || isA || GRAMMAR.some((x) => x.id === id);
+  const LIST = isE ? EXPRESSION : isV ? VERBS : isP ? PUNCT : isA ? ACCENTS : isL ? LEX : isG ? GRAMMAR : BASICS;
+  const pre = isE ? "E" : isV ? "V" : isP ? "P" : isA ? "A" : isL ? "L" : isG ? "G" : "F";
   const i = LIST.findIndex((b) => b.id === id);
   const b = LIST[i];
   const [tab, setTab] = useState<Tab>("apren");
@@ -155,6 +157,7 @@ export function GrammarCourse() {
     { title: "Puntuació des de zero", intro: "Nou lliçons progressives: de la frase i el punt fins a revisar un text sencer.", pre: "P", list: PUNCT },
     { title: "Accents des de zero", intro: "Vuit lliçons: síl·labes, agudes, planes, esdrúixoles, accent obert i tancat, dièresi i diacrítics.", pre: "A", list: ACCENTS },
     { title: "Pronoms febles", pre: "G", list: GRAMMAR },
+    { title: "Expressió escrita B1–B2", intro: "Connectors, text argumentatiu, per i per a, relatius i registre formal.", pre: "E", list: EXPRESSION },
     { title: "Formes verbals", intro: "Deu lliçons: present, perfet, imperfet, futur, imperatiu, subjuntiu, gerundi i formes de les Illes.", pre: "V", list: VERBS },
   ];
   return (
