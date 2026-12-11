@@ -56,6 +56,11 @@ export default function Route() {
         <div className="mt-3 text-[13.5px] text-muted">Objectiu: {WEEK_GOAL} sessions per setmana · {st.thisWeek}/{WEEK_GOAL} fetes · ratxa de {st.weeks} {st.weeks === 1 ? "setmana" : "setmanes"}</div>
       </Card>
 
+      <button onClick={() => go("nivells")} className="mt-4 flex w-full items-center justify-between rounded-2xl bg-card px-4 py-3.5 text-left">
+        <span><span className="block font-semibold">Del A1 al C1</span><span className="block text-[13.5px] text-muted">Mapa de nivells i prova de nivell</span></span>
+        <span className="text-muted">›</span>
+      </button>
+
       {nb && (
         <div className="mt-4 overflow-hidden rounded-2xl bg-gradient-to-br from-accent to-sist p-5 text-white">
           <div className="text-[13px] font-semibold uppercase tracking-wider opacity-85">Sessió d'avui · Fonaments {nb.n} de {BASICS.length}</div>

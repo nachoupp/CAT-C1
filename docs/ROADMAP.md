@@ -43,3 +43,7 @@ Metodologia completa: document «Método Parla C1 · Metodología y hoja de ruta
 ## v6.8 — Gramàtica a fons: accents des de zero (A1–A8)
 - `src/content/accents.ts`: síl·labes i tònica → agudes → planes → esdrúixoles/monosíl·labs/canvis (plurals, adverbis en -ment) → accent obert i tancat → dièresi → 15 diacrítics (IEC 2016; dona i adeu sense accent) → mètode TONA.
 - Correcció: «dóna» → «dona» a G6 i U10 (normativa 2017).
+
+## v6.9 — Del A1 al C1 (fase 1 del pla v8)
+- `src/content/levels.ts`: mapa de nivells A1–C1 (reutilitza Fonaments, Gramàtica a fons i Unitats) + prova de nivell de 30 preguntes.
+- Pantalla «Del A1 al C1» (ruta `nivells`) i `prova-nivell`; el nivell d'inici es desa a `lessons["nivell-inici"]`. Sense bloquejos.

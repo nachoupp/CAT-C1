@@ -254,3 +254,20 @@ describe("gramàtica a fons", () => {
     }
   });
 });
+
+import { LEVELS, PLACEMENT, placeLevel } from "../content/levels";
+describe("mapa de nivells", () => {
+  it("lliçons i unitats existents, prova de 6 per nivell", () => {
+    const ids = new Set([...BASICS, ...GRAMMAR, ...PUNCT, ...ACCENTS].map((b) => b.id));
+    for (const l of LEVELS) {
+      for (const x of l.lessons) expect(ids.has(x.id)).toBe(true);
+      expect(PLACEMENT.filter((p) => p.level === l.code).length).toBe(6);
+    }
+    for (const p of PLACEMENT) if (p.item.type === "choice") expect(p.item.options).toContain(p.item.answer);
+  });
+  it("placeLevel", () => {
+    expect(placeLevel({ A1: 6, A2: 5, B1: 3, B2: 1, C1: 0 })).toBe("B1");
+    expect(placeLevel({ A1: 2, A2: 0, B1: 0, B2: 0, C1: 0 })).toBe("A1");
+    expect(placeLevel({ A1: 6, A2: 6, B1: 6, B2: 6, C1: 6 })).toBe("C1");
+  });
+});

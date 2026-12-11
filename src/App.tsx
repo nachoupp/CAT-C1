@@ -27,6 +27,7 @@ import Tutor from "./features/tutor/Tutor";
 import Scan from "./features/write/Scan";
 import { ListeningRun, Dictation } from "./features/practice/Listen";
 import { GRAMMAR } from "./content/grammar";
+import Levels, { PlacementTest } from "./features/levels/Levels";
 import { PUNCT } from "./content/punctuation";
 import { ACCENTS } from "./content/accents";
 import { BasicLesson, GrammarCourse } from "./features/basics/Basics";
@@ -49,6 +50,7 @@ function tabOf(route: string): string {
   if (/^(unit|checkpoint)-/.test(route) || route === "repas") return route === "repas" ? "quadern" : "ruta";
   if (/^(exam|official)-/.test(route)) return "examens";
   if (route.startsWith("lesson-")) return "quadern";
+  if (route === "nivells" || route === "prova-nivell") return "ruta";
   if (route.startsWith("fon-")) return GRAMMAR_IDS.some((g) => route === `fon-${g}`) ? "practica" : "ruta";
   if (route.startsWith("parla") || route.startsWith("audio-") || route === "dictat" || route === "audios") return "practica";
   if (["calendari", "compte", "nova-contrasenya"].includes(route)) return "perfil";
@@ -83,6 +85,8 @@ function screen(route: string): ReactNode {
     case "joc-barbarismes": return <BarbGame />;
     case "connectors": return <Connectors />;
     case "gramatica": return <GrammarCourse />;
+    case "nivells": return <Levels />;
+    case "prova-nivell": return <PlacementTest />;
     case "audios": return <Audios />;
     case "dictat": return <Dictation />;
     case "escriu": return <Write />;
