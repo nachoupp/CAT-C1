@@ -37,27 +37,30 @@ export const LEVELS: LevelDef[] = [
     lessons: [
       L("p1", "P1 · La frase i el punt"), L("p2", "P2 · La coma: llistes i vocatius"), L("a1", "A1 · Síl·labes i síl·laba tònica"), L("a2", "A2 · Les agudes"), L("a3", "A3 · Les planes"),
       L("g1", "G1 · Pronoms febles: el mapa"), L("g2", "G2 · Complement directe"),
+      L("v1", "V1 · Present: verbs regulars"), L("v2", "V2 · Present: verbs irregulars"),
     ],
     units: [],
-    soon: ["Present irregular, passat perifràstic, futur", "Lèxic de salut, viatges, feina i oci", "Escoltes i lectures A2"],
+    soon: ["Lèxic de salut, viatges, feina i oci", "Escoltes i lectures A2"],
   },
   {
     code: "B1", title: "Narrar i opinar", goal: "Explicar experiències, descriure i donar la teva opinió amb frases ben puntuades i accentuades.",
     lessons: [
       L("p3", "P3 · Incisos i relatives"), L("p4", "P4 · Connectors i subordinades"), L("p5", "P5 · Punt i coma i dos punts"), L("p6", "P6 · ?, ! i punts suspensius"),
       L("a4", "A4 · Esdrúixoles i canvis"), L("a5", "A5 · Accent obert i tancat"), L("g3", "G3 · Complement indirecte"), L("g4", "G4 · Hi i en"),
+      L("v3", "V3 · Perfet i participis"), L("v4", "V4 · Imperfet i plusquamperfet"), L("v5", "V5 · Futur i condicional"), L("v6", "V6 · Imperatiu"), L("v9", "V9 · Gerundi i perífrasis"),
     ],
     units: [],
-    soon: ["Formes verbals: perfet, imperfet, pretèrit, condicional, imperatiu", "Subordinades i connectors bàsics", "Lectures i escoltes B1"],
+    soon: ["Subordinades i connectors bàsics", "Lectures i escoltes B1"],
   },
   {
     code: "B2", title: "Argumentar", goal: "Textos argumentatius, debats, registre formal i pronoms combinats.",
     lessons: [
       L("p7", "P7 · Cometes, parèntesis i ratlles"), L("p8", "P8 · Majúscules i xifres"), L("p9", "P9 · Mètode PUNTS"),
       L("a6", "A6 · Dièresi"), L("a7", "A7 · Diacrítics"), L("a8", "A8 · Mètode TONA"), L("g5", "G5 · Combinacions de pronoms"), L("g6", "G6 · Enclisi i guionets"),
+      L("v7", "V7 · Subjuntiu present"), L("v8", "V8 · Subjuntiu imperfet i hipòtesis"), L("v10", "V10 · Formes de les Illes"),
     ],
     units: [U(1, "Qui soc"), U(2, "L'habitatge"), U(3, "Feina i formació"), U(4, "Medi ambient"), U(5, "Salut i serveis"), U(6, "Fase 1")],
-    soon: ["Subjuntiu present i imperfet, temps compostos", "Textos argumentatius amb connectors", "Escoltes i lectures B2"],
+    soon: ["Textos argumentatius amb connectors", "Escoltes i lectures B2"],
   },
   {
     code: "C1", title: "Examen GOIB C1", goal: "Les quatre àrees de l'examen: comprensió, correcció, escriptura i oral.",
