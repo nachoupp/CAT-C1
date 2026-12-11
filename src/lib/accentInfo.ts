@@ -16,6 +16,13 @@ const VOWELS = "aeiouàèéíòóúïü";
 const isV = (c: string | undefined) => !!c && VOWELS.includes(c);
 const GRAVE = "àèò", ACUTE = "éíóú";
 
+const PAIRS: Record<string, string> = {
+  é: "e tancada, com a després, només, també, accés (≠ è: cafè, perquè, interès)",
+  è: "e oberta, com a cafè, perquè, interès, què (≠ é: també, després)",
+  ó: "o tancada, com a cançó, balcó, estació (≠ ò: això, mòbil)",
+  ò: "o oberta, com a això, mòbil, pròxim (≠ ó: cançó, balcó)"
+};
+
 export interface AccentInfo { word: string; accented: string; kind: string; why: string; quality: string; extra?: string }
 
 /** Nuclis sil·làbics: [índex del caràcter] de cada vocal que forma síl·laba. */
@@ -60,6 +67,7 @@ export function explainAccent(raw: string): AccentInfo | null {
   const ai = word.indexOf(m[0]);
   const ac = m[0];
   const quality = ac === "à" ? "accent greu: la a sempre és oberta" : GRAVE.includes(ac) ? `accent greu (obert): ${ac} és ${ac === "è" ? "e oberta" : "o oberta"}` : ac === "é" || ac === "ó" ? `accent agut (tancat): ${ac} és ${ac === "é" ? "e tancada" : "o tancada"}` : `accent agut: ${ac} (i, u només porten accent agut)`;
+  const pair = PAIRS[ac];
   const nu = nuclei(word);
   const after = nu.filter((i) => i > ai).length;
   const total = nu.length;
@@ -72,12 +80,12 @@ export function explainAccent(raw: string): AccentInfo | null {
   const end = endingRule(word);
   const dies = /[ïü]/.test(word) ? "Té dièresi, que indica hiat o u sonora." : undefined;
   if (after === 0) {
-    return { word: raw, accented: word, kind: "aguda (la tònica és l'última síl·laba)", why: end ? `Les agudes porten accent quan acaben en vocal, -as, -es, -is, -os, -us, -en o -in; «${word}» acaba en -${end}.` : `Aguda acabada en consonant: normalment no s'accentua (hi ha excepcions).`, quality, extra: dies };
+    return { word: raw, accented: word, kind: "aguda (la tònica és l'última síl·laba)", why: end ? `Les agudes porten accent quan acaben en vocal, -as, -es, -is, -os, -us, -en o -in; «${word}» acaba en -${end}.` : `Aguda acabada en consonant: normalment no s'accentua (hi ha excepcions).`, quality, extra: [pair, dies].filter(Boolean).join(" · ") || undefined };
   }
   if (after === 1) {
-    return { word: raw, accented: word, kind: "plana (la tònica és la penúltima síl·laba)", why: `Les planes porten accent quan NO acaben en vocal, -as, -es, -is, -os, -us, -en ni -in; «${word}» acaba en -${plainOf(word).replace(/^.*?([^aeiou]+)$/, "$1") || word.slice(-1)}.`, quality, extra: dies };
+    return { word: raw, accented: word, kind: "plana (la tònica és la penúltima síl·laba)", why: `Les planes porten accent quan NO acaben en vocal, -as, -es, -is, -os, -us, -en ni -in; «${word}» acaba en -${plainOf(word).replace(/^.*?([^aeiou]+)$/, "$1") || word.slice(-1)}.`, quality, extra: [pair, dies].filter(Boolean).join(" · ") || undefined };
   }
-  return { word: raw, accented: word, kind: "esdrúixola (la tònica és l'antepenúltima síl·laba)", why: "Les esdrúixoles sempre porten accent gràfic.", quality, extra: dies };
+  return { word: raw, accented: word, kind: "esdrúixola (la tònica és l'antepenúltima síl·laba)", why: "Les esdrúixoles sempre porten accent gràfic.", quality, extra: [pair, dies].filter(Boolean).join(" · ") || undefined };
 }
 
 /** Totes les paraules amb accent d'un text, sense repetir. */

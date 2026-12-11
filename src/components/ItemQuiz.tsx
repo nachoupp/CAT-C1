@@ -66,7 +66,7 @@ export function ItemQuiz({ items, live = true, title, onFinish, rules = [] }: { 
             <div>{it.e}</div>
           </div>
         )}
-        {checked && <AccentWhy text={correctText(it)} />}
+        {checked && <AccentWhy text={[it.q, correctText(it)].join(" ")} />}
         {checked && it.type === "choice" && <WhyNot key={k} item={it} rules={rules} />}
         {checked && it.type !== "choice" && last && !last.ok && last.given.trim() && <WhyYours key={k} q={it.q} given={last.given} right={correctText(it)} kind={LABEL[it.type]} />}
       </Card>
@@ -107,14 +107,26 @@ export function RulesBar({ rules, open, setOpen, highlight }: { rules: TeachRule
 }
 
 /** Per què porta accent cada paraula accentuada de la resposta correcta (anàlisi determinista). */
-export function AccentWhy({ text }: { text: string }) {
-  const notes = accentNotes(text);
+export function AccentWhy({ text, title = "Per què porten accent les paraules d'aquest exercici?" }: { text: string; title?: string }) {
+  const notes = accentNotes(text, 16);
   if (!notes.length) return null;
   return (
     <div className="mt-3 rounded-xl border border-line px-3.5 py-3 text-[14.5px]">
-      <div className="mb-1.5 text-[12.5px] font-semibold uppercase tracking-wider text-muted">Per què porta accent?</div>
+      <div className="mb-1.5 text-[12.5px] font-semibold uppercase tracking-wider text-muted">{title}</div>
       <ul className="space-y-2">{notes.map((n) => <li key={n.accented}><AccentLine n={n} /></li>)}</ul>
     </div>
+  );
+}
+
+/** Glossari d'accents de tot un text (fitxes de lliçó, dictats): cada paraula amb accent amb la seva anàlisi. */
+export function AccentGlossary({ text, label = "Accents d'aquesta fitxa" }: { text: string; label?: string }) {
+  const notes = accentNotes(text.replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/g, " "), 40);
+  if (!notes.length) return null;
+  return (
+    <details className="mt-2 rounded-xl border border-line px-3.5 py-2.5 text-[14px]">
+      <summary className="cursor-pointer font-medium text-accent">{label} · {notes.length} {notes.length === 1 ? "paraula" : "paraules"}</summary>
+      <ul className="mt-2 space-y-2">{notes.map((n) => <li key={n.accented}><AccentLine n={n} /></li>)}</ul>
+    </details>
   );
 }
 
@@ -141,7 +153,7 @@ const TIPUS: Record<string, string> = {
   castellanisme: "Calc del castellà",
   ortografia: "Error d'ortografia o accent"
 };
-type WhyEntry = { tipus?: string; explicacio?: string; exemple?: string };
+type WhyEntry = { tipus?: string; fenomen?: string; regla?: string; forma?: string; castella?: string; explicacio?: string; exemple?: string };
 /** Dades d'accentuació calculades (fiables) perquè el professor IA no s'inventi la regla. */
 const accentFacts = (opts: string[]) => {
   const ns = accentNotes(opts.join(" "), 10);
@@ -149,6 +161,19 @@ const accentFacts = (opts: string[]) => {
 };
 const whyCache = new Map<string, Record<string, WhyEntry | string>>();
 const asEntry = (v: WhyEntry | string | undefined): WhyEntry | undefined => (typeof v === "string" ? { explicacio: v } : v);
+
+/** Fitxa tècnica d'una opció: fenomen, regla, forma normativa i equivalent castellà. */
+function WhyDetail({ e }: { e: WhyEntry }) {
+  return (
+    <div className="mt-0.5 space-y-0.5">
+      {e.fenomen && <div><span className="font-semibold">Fenomen:</span> {e.fenomen}</div>}
+      {e.regla && <div><span className="font-semibold">Norma:</span> {e.regla}</div>}
+      {e.forma && <div><span className="font-semibold">Forma normativa:</span> {e.forma}</div>}
+      {e.castella && <div><span className="font-semibold">En castellà:</span> {e.castella}</div>}
+      {e.explicacio && <div>{e.explicacio}</div>}
+    </div>
+  );
+}
 
 /** Per què no són correctes les altres opcions: explicació automàtica i, de seguida, la del professor IA (amb el tipus d'error i un exemple on sí que s'usa). */
 function WhyNot({ item, rules }: { item: Extract<PracticeItem, { type: "choice" }>; rules: TeachRule[] }) {
@@ -163,8 +188,9 @@ function WhyNot({ item, rules }: { item: Extract<PracticeItem, { type: "choice" 
     try {
       const r = await askJSON<Record<string, WhyEntry | string>>(`Ets un filòleg i professor de català (nivell C1, examen del GOIB) que explica amb precisió tècnica, però en llenguatge clar, a una alumna hispanoparlant d'Eivissa. Per a cada opció incorrecta CLASSIFICA l'error amb el terme lingüístic exacte: barbarisme (forma o paraula no normativa), hispanisme/castellanisme (lèxic, sintàctic o fonètic: digues de quina paraula o estructura castellana prové), solecisme (construcció gramatical errònia), error ortogràfic (digues la regla: síl·laba tònica, aguda/plana/esdrúixola, accent obert/tancat, diacrític, dièresi, apostrofació), o bé que la forma existeix però s'usa en UNA ALTRA ESTRUCTURA o en UN ALTRE TEMPS VERBAL. Escriu SEMPRE la forma normativa correcta i la paraula castellana equivalent quan és un calc. Accepta com a normatives les formes balears (jo cant, mos, etc.) i no les marquis com a errors. Mai no diguis només «no és correcta en català»: digues QUIN fenomen és.
 Exercici: «${item.q}». Opcions: ${item.options.map((o) => `«${o}»`).join(", ")}. Correcta: «${item.answer}».
-Per a CADA opció (també la correcta) respon amb: "tipus" (un de: barbarisme, hispanisme, solecisme, interferencia, no_existeix, altra_estructura, altre_temps, altre_sentit, registre, castellanisme, ortografia; a la correcta posa "correcta"), "explicacio" (2-3 frases en català clar amb terminologia tècnica: nom del fenomen, la regla o norma (IEC/GOIB) i la forma correcta; a la correcta, la regla que la justifica), "exemple" (només per a les incorrectes que existeixen: una frase curta on SÍ que s'usa bé; si no existeix, buit).
-${accentFacts(item.options)}Respon NOMÉS amb JSON on cada clau és l'opció exacta: {${item.options.map((o) => JSON.stringify(o) + ':{"tipus":"","explicacio":"","exemple":""}').join(",")}}`);
+REGLES: no escriguis mai frases buides com «no és correcta en català». Si l'opció és una variant gràfica de la correcta (accent, apòstrof, lletra), el fenomen és ortogràfic: digues la regla (aguda/plana/esdrúixola, accent obert o tancat, diacrític) i per què aquella grafia no és vàlida. Si és un calc, digues el mot o l'estructura castellana d'origen (p. ex. «cuarto»). Si existeix però en una altra estructura, dona-hi un exemple correcte.
+Per a CADA opció (també la correcta) respon amb: "tipus" (un de: barbarisme, hispanisme, solecisme, interferencia, no_existeix, altra_estructura, altre_temps, altre_sentit, registre, castellanisme, ortografia; a la correcta posa "correcta"), "fenomen" (el nom tècnic en una frase breu, p. ex. «Castellanisme lèxic (cuarto)» o «Barbarisme ortogràfic: accent obert on no pertoca»), "regla" (la norma IEC/GOIB concreta en una frase), "forma" (la forma normativa; a la correcta, buit), "castella" (l'equivalent castellà o el mot del qual és calc; si no hi ha, buit), "explicacio" (1-2 frases addicionals, sense repetir els camps anteriors), "exemple" (només per a incorrectes que existeixen: una frase curta on SÍ que s'usa bé; si no, buit).
+${accentFacts(item.options)}Respon NOMÉS amb JSON on cada clau és l'opció exacta: {${item.options.map((o) => JSON.stringify(o) + ':{"tipus":"","fenomen":"","regla":"","forma":"","castella":"","explicacio":"","exemple":""}').join(",")}}`);
       whyCache.set(key, r); setAi(r);
     } catch (e) { setErr(e instanceof AiError ? e.message : "No s'ha pogut consultar el professor."); }
     finally { setBusy(false); }
@@ -180,12 +206,12 @@ ${accentFacts(item.options)}Respon NOMÉS amb JSON on cada clau és l'opció exa
             <li key={o}>
               <span className="font-semibold text-bad">✗ {o}</span>
               {e?.tipus && TIPUS[e.tipus] && <span className="ml-2 rounded-full bg-bad/10 px-2 py-0.5 text-[11.5px] font-semibold text-bad">{TIPUS[e.tipus]}</span>}
-              <div>{e?.explicacio ?? auto[o]?.replace(`«${o}»: `, "") ?? (busy ? "El professor ho està mirant…" : "No és la forma adequada en aquesta frase.")}</div>
+              {e ? <WhyDetail e={e} /> : <div>{auto[o]?.replace(`«${o}»: `, "") ?? (busy ? "El professor ho està mirant…" : "No és la forma adequada en aquesta frase.")}</div>}
               {e?.exemple && <div className="mt-0.5 border-l-2 border-accent/40 pl-2.5 text-[13.5px] text-muted">Així sí: {e.exemple}</div>}
             </li>
           );
         })}
-        {asEntry(ai?.[item.answer])?.explicacio && <li><span className="font-semibold text-good">✓ {item.answer}</span><div>{asEntry(ai?.[item.answer])!.explicacio}</div></li>}
+        {asEntry(ai?.[item.answer]) && <li><span className="font-semibold text-good">✓ {item.answer}</span><WhyDetail e={asEntry(ai?.[item.answer])!} /></li>}
       </ul>
       {err && <div className="mt-1.5 text-[13px] text-muted">{err} <button onClick={ask} disabled={busy} className="font-semibold text-accent">Reintenta</button></div>}
     </div>
@@ -209,7 +235,7 @@ function WhyYours({ q, given, right, kind }: { q: string; given: string; right: 
 Exercici (${kind}): «${q}»
 Resposta de l'alumna: «${given}»
 Resposta correcta: «${right}»
-Respon NOMÉS amb JSON: {"tipus":"un de: barbarisme, hispanisme, solecisme, interferencia, no_existeix, altra_estructura, altre_temps, altre_sentit, registre, castellanisme, ortografia","explicacio":"1-2 frases en castellà: per què la seva resposta no encaixa aquí i què és realment (si existeix, en quina estructura o temps s'usa)","exemple":"una frase curta en català on la seva resposta SÍ que és correcta (buit si no existeix)"}`, { timeoutMs: 40000 })
+Respon NOMÉS amb JSON: {"tipus":"un de: barbarisme, hispanisme, solecisme, interferencia, no_existeix, altra_estructura, altre_temps, altre_sentit, registre, castellanisme, ortografia","fenomen":"nom tècnic de l'error en català (p. ex. castellanisme lèxic, barbarisme ortogràfic…)","regla":"la norma IEC/GOIB concreta","forma":"la forma normativa","castella":"mot o estructura castellana d'origen, si n'hi ha","explicacio":"1-2 frases en castellà: per què la seva resposta no encaixa aquí i què és realment (si existeix, en quina estructura o temps s'usa)","exemple":"una frase curta en català on la seva resposta SÍ que és correcta (buit si no existeix)"}`, { timeoutMs: 40000 })
       .then((r) => { yoursCache.set(key, r); if (alive) setE(r); })
       .catch((x) => { if (alive) setErr(x instanceof AiError ? x.message : "No s'ha pogut consultar el professor."); })
       .finally(() => { if (alive) setBusy(false); });
@@ -221,7 +247,7 @@ Respon NOMÉS amb JSON: {"tipus":"un de: barbarisme, hispanisme, solecisme, inte
       <div><span className="font-semibold text-bad">✗ {given}</span>
         {e?.tipus && TIPUS[e.tipus] && <span className="ml-2 rounded-full bg-bad/10 px-2 py-0.5 text-[11.5px] font-semibold text-bad">{TIPUS[e.tipus]}</span>}</div>
       {busy && <div className="text-muted">El professor ho està mirant…</div>}
-      {e?.explicacio && <div>{e.explicacio}</div>}
+      {e && <WhyDetail e={e} />}
       {e?.exemple && <div className="mt-0.5 border-l-2 border-accent/40 pl-2.5 text-[13.5px] text-muted">Així sí: {e.exemple}</div>}
       {err && <div className="mt-1 text-[13px] text-muted">{err} <button onClick={() => setN((x) => x + 1)} className="font-semibold text-accent">Reintenta</button></div>}
     </div>

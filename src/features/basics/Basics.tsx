@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Page, Section, Card, Btn, Pill, Segmented, Note } from "../../components/ui";
 import { AudioPlayer } from "../../components/AudioPlayer";
-import { ItemQuiz, AccentLine } from "../../components/ItemQuiz";
+import { ItemQuiz, AccentLine, AccentGlossary } from "../../components/ItemQuiz";
 import { DictationRunner } from "../practice/Listen";
 import { BASICS, type Basic } from "../../content/basics";
 import { GRAMMAR } from "../../content/grammar";
@@ -106,6 +106,7 @@ export function BasicLesson({ id }: { id: string }) {
             <Section key={c.title} title={c.title}>
               {/* Contingut propi de l'app */}
               <Card className="prose-lesson p-4 text-[16.5px] leading-relaxed"><div dangerouslySetInnerHTML={{ __html: c.html }} /></Card>
+              <AccentGlossary text={c.html} />
             </Section>
           ))}
           <Section title={`Vocabulari · ${b.vocab.length} paraules`}>
@@ -151,6 +152,7 @@ export function BasicLesson({ id }: { id: string }) {
       {tab === "dictat" && (
         <div className="mt-4 space-y-4">
           <DictationRunner key={b.id} sentences={b.dictation} shuffle={false} />
+          <AccentGlossary text={b.dictation.join(". ")} label="Accents de les frases del dictat" />
           {next ? <Btn block variant="soft" onClick={() => { setTab("apren"); setScore(null); go(`fon-${next.id}`); }}>Següent lliçó: {pre}{next.n} · {next.title} ›</Btn>
             : <Btn block variant="soft" onClick={() => go(isL ? "nivells" : isG ? "gramatica" : "ruta")}>{isL ? "Has acabat aquest bloc: torna als Nivells ›" : isG ? "Has acabat aquest bloc: torna a Gramàtica ›" : "Has acabat els Fonaments: torna a la ruta ›"}</Btn>}
         </div>
