@@ -4,6 +4,7 @@ import { isCorrectItem } from "../lib/errors";
 import type { PracticeItem } from "../content/units";
 import { ruleFor, whyNot, type TeachRule } from "../content/rules";
 import { askJSON, AiError } from "../lib/ai";
+import { accentNotes, type AccentInfo } from "../lib/accentInfo";
 
 export interface ItemResult { item: PracticeItem; given: string; ok: boolean }
 
@@ -65,6 +66,7 @@ export function ItemQuiz({ items, live = true, title, onFinish, rules = [] }: { 
             <div>{it.e}</div>
           </div>
         )}
+        {checked && <AccentWhy text={correctText(it)} />}
         {checked && it.type === "choice" && <WhyNot key={k} item={it} rules={rules} />}
         {checked && it.type !== "choice" && last && !last.ok && last.given.trim() && <WhyYours key={k} q={it.q} given={last.given} right={correctText(it)} kind={LABEL[it.type]} />}
       </Card>
@@ -104,7 +106,33 @@ export function RulesBar({ rules, open, setOpen, highlight }: { rules: TeachRule
   );
 }
 
+/** Per què porta accent cada paraula accentuada de la resposta correcta (anàlisi determinista). */
+export function AccentWhy({ text }: { text: string }) {
+  const notes = accentNotes(text);
+  if (!notes.length) return null;
+  return (
+    <div className="mt-3 rounded-xl border border-line px-3.5 py-3 text-[14.5px]">
+      <div className="mb-1.5 text-[12.5px] font-semibold uppercase tracking-wider text-muted">Per què porta accent?</div>
+      <ul className="space-y-2">{notes.map((n) => <li key={n.accented}><AccentLine n={n} /></li>)}</ul>
+    </div>
+  );
+}
+
+export function AccentLine({ n }: { n: AccentInfo }) {
+  return (
+    <div>
+      <span className="font-semibold">{n.accented}</span> <span className="text-muted">· {n.kind}</span>
+      <div>{n.why}</div>
+      <div className="text-[13.5px] text-muted">{n.quality}{n.extra ? ` · ${n.extra}` : ""}</div>
+    </div>
+  );
+}
+
 const TIPUS: Record<string, string> = {
+  barbarisme: "Barbarisme (forma no normativa)",
+  solecisme: "Solecisme (error de construcció)",
+  hispanisme: "Hispanisme (calc del castellà)",
+  interferencia: "Interferència fonètica o ortogràfica",
   no_existeix: "No existeix en català",
   altra_estructura: "Existeix, però va amb una altra estructura",
   altre_temps: "Temps o forma verbal diferent",
@@ -114,6 +142,11 @@ const TIPUS: Record<string, string> = {
   ortografia: "Error d'ortografia o accent"
 };
 type WhyEntry = { tipus?: string; explicacio?: string; exemple?: string };
+/** Dades d'accentuació calculades (fiables) perquè el professor IA no s'inventi la regla. */
+const accentFacts = (opts: string[]) => {
+  const ns = accentNotes(opts.join(" "), 10);
+  return ns.length ? `Dades d'accentuació verificades: ${ns.map((n) => `«${n.accented}»: ${n.kind}; ${n.why} ${n.quality}`).join(" | ")}.\n` : "";
+};
 const whyCache = new Map<string, Record<string, WhyEntry | string>>();
 const asEntry = (v: WhyEntry | string | undefined): WhyEntry | undefined => (typeof v === "string" ? { explicacio: v } : v);
 
@@ -128,10 +161,10 @@ function WhyNot({ item, rules }: { item: Extract<PracticeItem, { type: "choice" 
   const ask = async () => {
     setBusy(true); setErr(null);
     try {
-      const r = await askJSON<Record<string, WhyEntry | string>>(`Ets un professor de català (nivell C1, examen del GOIB) que explica amb paciència a una alumna hispanoparlant. Ella no sap si una opció incorrecta és incorrecta perquè NO EXISTEIX, perquè s'usa en UNA ALTRA ESTRUCTURA gramatical o perquè està en UN ALTRE TEMPS VERBAL: aclareix-ho sempre.
+      const r = await askJSON<Record<string, WhyEntry | string>>(`Ets un filòleg i professor de català (nivell C1, examen del GOIB) que explica amb precisió tècnica, però en llenguatge clar, a una alumna hispanoparlant d'Eivissa. Per a cada opció incorrecta CLASSIFICA l'error amb el terme lingüístic exacte: barbarisme (forma o paraula no normativa), hispanisme/castellanisme (lèxic, sintàctic o fonètic: digues de quina paraula o estructura castellana prové), solecisme (construcció gramatical errònia), error ortogràfic (digues la regla: síl·laba tònica, aguda/plana/esdrúixola, accent obert/tancat, diacrític, dièresi, apostrofació), o bé que la forma existeix però s'usa en UNA ALTRA ESTRUCTURA o en UN ALTRE TEMPS VERBAL. Escriu SEMPRE la forma normativa correcta i la paraula castellana equivalent quan és un calc. Accepta com a normatives les formes balears (jo cant, mos, etc.) i no les marquis com a errors. Mai no diguis només «no és correcta en català»: digues QUIN fenomen és.
 Exercici: «${item.q}». Opcions: ${item.options.map((o) => `«${o}»`).join(", ")}. Correcta: «${item.answer}».
-Per a CADA opció (també la correcta) respon amb: "tipus" (un de: no_existeix, altra_estructura, altre_temps, altre_sentit, registre, castellanisme, ortografia; a la correcta posa "correcta"), "explicacio" (1-2 frases en català clar: per què encaixa o no en aquesta frase, nomenant l'estructura o el temps), "exemple" (només per a les incorrectes que existeixen: una frase curta on SÍ que s'usa bé; si no existeix, buit).
-Respon NOMÉS amb JSON on cada clau és l'opció exacta: {${item.options.map((o) => JSON.stringify(o) + ':{"tipus":"","explicacio":"","exemple":""}').join(",")}}`);
+Per a CADA opció (també la correcta) respon amb: "tipus" (un de: barbarisme, hispanisme, solecisme, interferencia, no_existeix, altra_estructura, altre_temps, altre_sentit, registre, castellanisme, ortografia; a la correcta posa "correcta"), "explicacio" (2-3 frases en català clar amb terminologia tècnica: nom del fenomen, la regla o norma (IEC/GOIB) i la forma correcta; a la correcta, la regla que la justifica), "exemple" (només per a les incorrectes que existeixen: una frase curta on SÍ que s'usa bé; si no existeix, buit).
+${accentFacts(item.options)}Respon NOMÉS amb JSON on cada clau és l'opció exacta: {${item.options.map((o) => JSON.stringify(o) + ':{"tipus":"","explicacio":"","exemple":""}').join(",")}}`);
       whyCache.set(key, r); setAi(r);
     } catch (e) { setErr(e instanceof AiError ? e.message : "No s'ha pogut consultar el professor."); }
     finally { setBusy(false); }
@@ -172,11 +205,11 @@ function WhyYours({ q, given, right, kind }: { q: string; given: string; right: 
     if (yoursCache.has(key)) return;
     let alive = true;
     setBusy(true); setErr(null);
-    askJSON<WhyEntry>(`Ets un professor de català (nivell C1, GOIB) que explica amb paciència a una alumna hispanoparlant. Ella no sap si el que ha escrit és incorrecte perquè NO EXISTEIX en català, perquè s'usa en UNA ALTRA ESTRUCTURA o perquè està en UN ALTRE TEMPS VERBAL: aclareix-ho sempre.
+    askJSON<WhyEntry>(`Ets un filòleg i professor de català (nivell C1, GOIB) que explica amb precisió tècnica a una alumna hispanoparlant d'Eivissa. Classifica l'error amb el terme exacte (barbarisme, hispanisme/castellanisme lèxic o sintàctic, solecisme, error ortogràfic amb la regla d'accentuació, forma d'un altre temps o estructura) i dona sempre la forma normativa. Accepta les formes balears normatives.
 Exercici (${kind}): «${q}»
 Resposta de l'alumna: «${given}»
 Resposta correcta: «${right}»
-Respon NOMÉS amb JSON: {"tipus":"un de: no_existeix, altra_estructura, altre_temps, altre_sentit, registre, castellanisme, ortografia","explicacio":"1-2 frases en castellà: per què la seva resposta no encaixa aquí i què és realment (si existeix, en quina estructura o temps s'usa)","exemple":"una frase curta en català on la seva resposta SÍ que és correcta (buit si no existeix)"}`, { timeoutMs: 40000 })
+Respon NOMÉS amb JSON: {"tipus":"un de: barbarisme, hispanisme, solecisme, interferencia, no_existeix, altra_estructura, altre_temps, altre_sentit, registre, castellanisme, ortografia","explicacio":"1-2 frases en castellà: per què la seva resposta no encaixa aquí i què és realment (si existeix, en quina estructura o temps s'usa)","exemple":"una frase curta en català on la seva resposta SÍ que és correcta (buit si no existeix)"}`, { timeoutMs: 40000 })
       .then((r) => { yoursCache.set(key, r); if (alive) setE(r); })
       .catch((x) => { if (alive) setErr(x instanceof AiError ? x.message : "No s'ha pogut consultar el professor."); })
       .finally(() => { if (alive) setBusy(false); });

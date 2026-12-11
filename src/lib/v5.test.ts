@@ -274,3 +274,18 @@ describe("mapa de nivells", () => {
     expect(placeLevel({ A1: 6, A2: 6, B1: 6, B2: 6, C1: 6 })).toBe("C1");
   });
 });
+
+import { explainAccent } from "./accentInfo";
+describe("anàlisi d'accents", () => {
+  it("classifica i explica", () => {
+    expect(explainAccent("després")?.kind).toMatch(/aguda/);
+    expect(explainAccent("després")?.why).toMatch(/-es/);
+    expect(explainAccent("fàcil")?.kind).toMatch(/plana/);
+    expect(explainAccent("telèfon")?.kind).toMatch(/plana/);
+    expect(explainAccent("història")?.kind).toMatch(/esdrúixola/);
+    expect(explainAccent("té")?.kind).toMatch(/diacrític/);
+    expect(explainAccent("cafè")?.quality).toMatch(/obert/);
+    expect(explainAccent("també")?.quality).toMatch(/tancat/);
+    expect(explainAccent("quart")).toBeNull();
+  });
+});

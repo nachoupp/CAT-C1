@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Page, Section, Card, Btn, Pill, Segmented, Note } from "../../components/ui";
 import { AudioPlayer } from "../../components/AudioPlayer";
-import { ItemQuiz } from "../../components/ItemQuiz";
+import { ItemQuiz, AccentLine } from "../../components/ItemQuiz";
 import { DictationRunner } from "../practice/Listen";
 import { BASICS, type Basic } from "../../content/basics";
 import { GRAMMAR } from "../../content/grammar";
@@ -9,6 +9,7 @@ import { PUNCT } from "../../content/punctuation";
 import { ACCENTS } from "../../content/accents";
 import { LEX } from "../../content/lexicon";
 import { VERBS } from "../../content/verbs";
+import { accentNotes } from "../../lib/accentInfo";
 import { EXPRESSION } from "../../content/expression";
 import { useStore, setState, award, getState } from "../../lib/store";
 import type { AppState } from "../../lib/types";
@@ -111,10 +112,18 @@ export function BasicLesson({ id }: { id: string }) {
             <Card className="mb-2 p-3"><AudioPlayer text={b.vocab.map((v) => v.ca).join(". ")} label="Escolta tota la llista i repeteix" /></Card>
             <Card className="divide-y divide-line">
               {b.vocab.map((v) => (
-                <button key={v.ca} onClick={() => void playText(v.ca)} className="flex w-full items-center gap-3 px-4 py-2.5 text-left active:bg-bg">
-                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-accent/10 text-[12px] text-accent">▶</span>
-                  <span className="min-w-0 flex-1"><span className="block text-[16px] font-semibold">{v.ca}</span><span className="text-[13px] text-muted">{v.es}{v.note ? ` · ${v.note}` : ""}</span></span>
-                </button>
+                <div key={v.ca}>
+                  <button onClick={() => void playText(v.ca)} className="flex w-full items-center gap-3 px-4 py-2.5 text-left active:bg-bg">
+                    <span className="grid size-8 shrink-0 place-items-center rounded-full bg-accent/10 text-[12px] text-accent">▶</span>
+                    <span className="min-w-0 flex-1"><span className="block text-[16px] font-semibold">{v.ca}</span><span className="text-[13px] text-muted">{v.es}{v.note ? ` · ${v.note}` : ""}</span></span>
+                  </button>
+                  {accentNotes(v.ca).length > 0 && (
+                    <details className="px-4 pb-2.5 pl-[3.75rem] text-[13.5px]">
+                      <summary className="cursor-pointer font-medium text-accent">Per què porta accent?</summary>
+                      <div className="mt-1 space-y-2">{accentNotes(v.ca).map((n) => <AccentLine key={n.accented} n={n} />)}</div>
+                    </details>
+                  )}
+                </div>
               ))}
             </Card>
           </Section>
