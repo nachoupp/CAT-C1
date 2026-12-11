@@ -74,7 +74,8 @@ export default function Account() {
       const code = (err as { code?: string; status?: number } | null)?.code ?? "";
       const status = (err as { status?: number } | null)?.status;
       setMsg(
-        /invalid login/i.test(m) ? "El correu o la contrasenya no són correctes."
+        /failed to fetch|networkerror|load failed|network request failed/i.test(m) ? "No s'ha pogut connectar amb el servidor de comptes. Revisa la connexió o desactiva el bloquejador d'anuncis per a aquesta web. Si passa a tots els dispositius, el projecte gratuït de Supabase potser està en pausa (es pausa després d'una setmana sense activitat): entra a supabase.com i prem «Restore project»."
+        : /invalid login/i.test(m) ? "El correu o la contrasenya no són correctes."
         : /already registered/i.test(m) ? "Aquest correu ja té compte. Entra-hi o recupera la contrasenya."
         : /rate limit|too many|over_email|security purposes/i.test(m + code) || status === 429 ? "Massa correus en poc temps (el límit gratuït de Supabase és baix). Espera uns 10-60 minuts i torna-ho a provar, sense insistir."
         : /not confirmed/i.test(m) ? "Aquest correu encara no està confirmat: obre l'enllaç del correu de confirmació."
