@@ -7,7 +7,7 @@ import { TapText } from "../../components/TapText";
 import { ReadSentences } from "../../components/ReadAloud";
 import { LISTENINGS, DICTATIONS } from "../../content/listening";
 import { BASICS } from "../../content/basics";
-import { useStore, setState, award } from "../../lib/store";
+import { useStore, setState, award, getState } from "../../lib/store";
 import { addError } from "../../lib/notebook";
 import { isoDate } from "../../lib/dates";
 import { diffWords, dictationScore, type Tok } from "../../lib/dictation";
@@ -66,6 +66,7 @@ export function ListeningRun({ id }: { id: string }) {
 /** Dictat reutilitzable: escolta una frase, escriu-la i compara paraula per paraula. */
 export function DictationRunner({ sentences, shuffle = true, onDone }: { sentences: string[]; shuffle?: boolean; onDone?: (avg: number) => void }) {
   const order = useMemo(() => (shuffle ? [...sentences].sort(() => Math.random() - 0.5) : sentences), [sentences, shuffle]);
+  const [auto, setAuto] = useState(() => !!getState().settings.autoplay);
   const [k, setK] = useState(0);
   const [given, setGiven] = useState("");
   const [res, setRes] = useState<Tok[] | null>(null);
@@ -99,7 +100,8 @@ export function DictationRunner({ sentences, shuffle = true, onDone }: { sentenc
   return (
     <Card className="space-y-3 p-4">
       <div className="text-[13px] text-muted">Frase {k + 1}{!shuffle ? ` de ${order.length}` : ""}{total.n ? ` · mitjana ${Math.round(total.sum / total.n)}%` : ""}</div>
-      <AudioPlayer key={k} text={target} label="Dictat" autoPlay={k > 0} onPrev={k > 0 ? () => { setK((x) => x - 1); setGiven(""); setRes(null); } : undefined} onNext={shuffle || k + 1 < order.length ? next : undefined} />
+      <label className="flex items-center gap-2 text-[13.5px]"><input type="checkbox" checked={auto} onChange={(e) => { setAuto(e.target.checked); setState((s) => ({ ...s, settings: { ...s.settings, autoplay: e.target.checked } })); }} /> Reproducció automàtica de cada frase</label>
+      <AudioPlayer key={`${k}-${auto}`} text={target} label="Dictat" autoPlay={auto || k > 0} onPrev={k > 0 ? () => { setK((x) => x - 1); setGiven(""); setRes(null); } : undefined} onNext={shuffle || k + 1 < order.length ? next : undefined} />
       <textarea value={given} onChange={(e) => setGiven(e.target.value)} disabled={!!res} rows={3} autoCapitalize="sentences" spellCheck={false}
         placeholder="Escriu aquí el que sents…" className="w-full rounded-xl border border-line bg-bg p-3 text-[17px]" />
       {!res ? <Btn block onClick={check} disabled={!given.trim()}>Comprova</Btn> : (

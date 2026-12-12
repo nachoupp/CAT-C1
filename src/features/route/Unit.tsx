@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { SpeakButton } from "../../components/SpeakButton";
 import { Page, Section, Card, Btn, List, Row, Pill, Icon, Note, Bar, Check, type IconTone } from "../../components/ui";
 import { ItemQuiz, ResultsList, type ItemResult } from "../../components/ItemQuiz";
 import { LiveEditor } from "../../components/LiveEditor";
@@ -12,7 +13,6 @@ import { isoDate } from "../../lib/dates";
 import { TapText } from "../../components/TapText";
 import { ReadSentences } from "../../components/ReadAloud";
 import { countWords, fmtClock, shuffle } from "../../lib/text";
-import { playText } from "../../lib/audio";
 import { AudioPlayer } from "../../components/AudioPlayer";
 import { OralCoach } from "../speak/OralCoach";
 import { askJSON, AiError } from "../../lib/ai";
@@ -187,7 +187,7 @@ Respon NOMÉS amb JSON: [{"ca":"frase","note":"explicació"}]`);
         {all.map((x, i) => (
           <div key={i} className="flex items-start gap-3 px-4 py-3">
             <div className="min-w-0 flex-1"><div className="text-[16.5px] font-medium">{x.ca}</div><div className="text-[13.5px] text-muted">{x.note}</div></div>
-            <button aria-label={`Escolta: ${x.ca}`} className="grid size-8 flex-none place-items-center rounded-full bg-accent/10 text-accent" onClick={() => void playText(x.ca)}>▶</button>
+            <SpeakButton text={x.ca} />
           </div>
         ))}
       </List>

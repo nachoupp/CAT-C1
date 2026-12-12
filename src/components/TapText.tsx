@@ -1,6 +1,6 @@
+import { SpeakButton } from "./SpeakButton";
 import { useEffect, useState, type ReactNode } from "react";
 import { askJSON, AiError } from "../lib/ai";
-import { playText } from "../lib/audio";
 import { useStore, setState } from "../lib/store";
 import { addWord, hasWord } from "../lib/vocab";
 import { isoDate } from "../lib/dates";
@@ -64,7 +64,7 @@ export function GlossSheet({ w, ctx, onClose, anchor }: { w: string; ctx: string
           <span className="text-[20px] font-bold">{g?.lema && g.lema.toLowerCase() !== w.toLowerCase() ? `${w} → ${g.lema}` : w}
             {g?.categoria && <i className="ml-2 text-[13px] font-normal text-muted">{g.categoria}</i>}</span>
           <span className="flex gap-2">
-            <button onClick={() => void playText(g?.lema ?? w)} aria-label="Escolta" className="grid size-9 place-items-center rounded-full bg-accent/10 text-accent">▶</button>
+            <SpeakButton text={g?.lema ?? w} label="Escolta" size="size-9" />
             <button onClick={onClose} aria-label="Tanca" className="grid size-9 place-items-center rounded-full bg-bg">✕</button>
           </span>
         </span>

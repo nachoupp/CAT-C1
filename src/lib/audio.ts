@@ -11,6 +11,14 @@ const cache = new Map<string, string>();
 let neuralOff = false;
 let current: HTMLAudioElement | null = null;
 
+/** Estat de la reproducció (per mostrar «carregant» i «sonant» als botons ▶). */
+export type AudioStatus = { text: string; phase: "loading" | "playing" } | null;
+let status: AudioStatus = null;
+const subs = new Set<() => void>();
+const setStatus = (s: AudioStatus) => { status = s; subs.forEach((f) => f()); };
+export const audioStatus = (): AudioStatus => status;
+export const subscribeAudio = (f: () => void) => { subs.add(f); return () => { subs.delete(f); }; };
+
 export const VOICES = [
   { id: "joana", label: "Joana" },
   { id: "enric", label: "Enric" },
@@ -74,28 +82,36 @@ export async function neuralUrl(text: string, rate = 1): Promise<string | null> 
 }
 
 export function stopAll(): void {
-  current?.pause(); current = null; stopSpeaking();
+  current?.pause(); current = null; stopSpeaking(); setStatus(null);
 }
 
 /** Reprodueix un text. Retorna quina veu s'ha fet servir. */
 export async function playText(text: string): Promise<"neural" | "device" | "none"> {
   stopAll();
+  setStatus({ text, phase: "loading" });
   const url = await neuralUrl(text);
+  if (status?.text !== text) return "none"; // l'usuari ha aturat o n'ha triat un altre mentre carregava
   if (url) {
-    current = new Audio(url);
-    current.playbackRate = getState().settings.rate ?? 1;
-    await current.play().catch(() => undefined);
+    const a = new Audio(url);
+    current = a;
+    a.playbackRate = getState().settings.rate ?? 1;
+    const end = () => { if (current === a) { current = null; setStatus(null); } };
+    a.onended = end; a.onpause = end; a.onerror = end;
+    await a.play().then(() => { if (current === a) setStatus({ text, phase: "playing" }); }).catch(end);
     return "neural";
   }
-  if (!neuralOff) { toast("La veu no ha respost. Torna-ho a provar."); return "none"; }
-  return deviceSpeak(text) ? "device" : "none";
+  if (!neuralOff) { setStatus(null); toast("La veu no ha respost. Torna-ho a provar."); return "none"; }
+  const ok = deviceSpeak(text);
+  if (ok) { setStatus({ text, phase: "playing" }); setTimeout(() => { if (status?.text === text) setStatus(null); }, Math.max(2500, text.length * 75)); } else setStatus(null);
+  return ok ? "device" : "none";
 }
 
 /** Diu un text i espera que acabi (per a converses). Si la veu neuronal falla, ho avisa en lloc de canviar de veu. */
 export async function speakAndWait(text: string): Promise<void> {
   stopAll();
+  setStatus({ text, phase: "loading" });
   const url = await neuralUrl(text);
-  if (url) {
+  if (url && status?.text === text) {
     const a = new Audio(url);
     current = a;
     a.playbackRate = getState().settings.rate ?? 1;
@@ -103,10 +119,13 @@ export async function speakAndWait(text: string): Promise<void> {
       a.onended = () => done();
       a.onpause = () => done();
       a.onerror = () => done();
-      a.play().catch(() => done());
+      a.play().then(() => { if (current === a) setStatus({ text, phase: "playing" }); }).catch(() => done());
     });
+    if (current === a) { current = null; setStatus(null); }
     return;
   }
+  if (url) return; // aturat mentre carregava
+  setStatus(null);
   if (!neuralOff) { toast("La veu no ha respost. Pots llegir la resposta al text."); return; }
   if (deviceSpeak(text)) await sleep(Math.max(2000, text.length * 70));
 }

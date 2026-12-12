@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Page, Section, Card, Btn, Pill, Segmented, Note } from "../../components/ui";
 import { AudioPlayer } from "../../components/AudioPlayer";
 import { ItemQuiz, AccentLine, AccentGlossary } from "../../components/ItemQuiz";
+import { useAudioPhase } from "../../components/SpeakButton";
 import { DictationRunner } from "../practice/Listen";
 import { BASICS, type Basic } from "../../content/basics";
 import { GRAMMAR } from "../../content/grammar";
@@ -14,7 +15,7 @@ import { EXPRESSION } from "../../content/expression";
 import { useStore, setState, award, getState } from "../../lib/store";
 import type { AppState } from "../../lib/types";
 import { isoDate } from "../../lib/dates";
-import { playText } from "../../lib/audio";
+import { playText, speakAndWait, stopAll } from "../../lib/audio";
 import { go } from "../../lib/router";
 
 export const basicDone = (s: AppState, id: string) => !!s.lessons[`fon-${id}`];
@@ -84,6 +85,21 @@ export function BasicLesson({ id }: { id: string }) {
   const [tab, setTab] = useState<Tab>("apren");
   const [score, setScore] = useState<number | null>(null);
   const [run, setRun] = useState(0);
+  const [auto, setAuto] = useState(false);
+  const autoRef = useRef(false);
+  useEffect(() => () => { autoRef.current = false; stopAll(); }, []);
+  const runAuto = async () => {
+    if (autoRef.current) { autoRef.current = false; setAuto(false); stopAll(); return; }
+    if (!b) return;
+    autoRef.current = true; setAuto(true);
+    for (const v of b.vocab) {
+      if (!autoRef.current) break;
+      await speakAndWait(v.ca);
+      if (!autoRef.current) break;
+      await new Promise((r) => setTimeout(r, 900));
+    }
+    autoRef.current = false; setAuto(false);
+  };
   const done = useStore((s) => (b ? basicDone(s, b.id) : false));
   if (!b) return <Page title="No trobada" back={{ to: "ruta", label: "Ruta" }}><Note>Aquesta lliçó no existeix.</Note></Page>;
   const next = LIST[i + 1];
@@ -110,12 +126,15 @@ export function BasicLesson({ id }: { id: string }) {
             </Section>
           ))}
           <Section title={`Vocabulari · ${b.vocab.length} paraules`}>
-            <Card className="mb-2 p-3"><AudioPlayer text={b.vocab.map((v) => v.ca).join(". ")} label="Escolta tota la llista i repeteix" /></Card>
+            <Card className="mb-2 space-y-2 p-3">
+              <Btn block variant={auto ? "soft" : "primary"} onClick={() => void runAuto()}>{auto ? "■ Atura la reproducció automàtica" : "▶ Reproducció automàtica: paraula per paraula"}</Btn>
+              <AudioPlayer text={b.vocab.map((v) => v.ca).join(". ")} label="O escolta tota la llista seguida" />
+            </Card>
             <Card className="divide-y divide-line">
               {b.vocab.map((v) => (
                 <div key={v.ca}>
                   <button onClick={() => void playText(v.ca)} className="flex w-full items-center gap-3 px-4 py-2.5 text-left active:bg-bg">
-                    <span className="grid size-8 shrink-0 place-items-center rounded-full bg-accent/10 text-[12px] text-accent">▶</span>
+                    <VocabIcon text={v.ca} />
                     <span className="min-w-0 flex-1"><span className="block text-[16px] font-semibold">{v.ca}</span><span className="text-[13px] text-muted">{v.es}{v.note ? ` · ${v.note}` : ""}</span></span>
                   </button>
                   {accentNotes(v.ca).length > 0 && (
@@ -191,4 +210,9 @@ export function GrammarCourse() {
       })}
     </Page>
   );
+}
+
+function VocabIcon({ text }: { text: string }) {
+  const phase = useAudioPhase(text);
+  return <span className={`grid size-8 shrink-0 place-items-center rounded-full text-[12px] ${phase === "idle" ? "bg-accent/10 text-accent" : "bg-accent text-white"} ${phase === "loading" ? "animate-pulse" : ""}`}>{phase === "idle" ? "▶" : phase === "loading" ? "…" : "■"}</span>;
 }
