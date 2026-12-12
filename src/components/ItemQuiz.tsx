@@ -119,13 +119,33 @@ export function AccentWhy({ text, title = "Per què porten accent les paraules d
 }
 
 /** Glossari d'accents de tot un text (fitxes de lliçó, dictats): cada paraula amb accent amb la seva anàlisi. */
+const glossCache = new Map<string, string>();
 export function AccentGlossary({ text, label = "Accents d'aquesta fitxa" }: { text: string; label?: string }) {
   const notes = accentNotes(text.replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/g, " "), 40);
+  const key = notes.map((n) => n.accented).join(",");
+  const [ai, setAi] = useState<string | null>(glossCache.get(key) ?? null);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
   if (!notes.length) return null;
+  const ask = async () => {
+    setBusy(true); setErr(null);
+    try {
+      const facts = notes.slice(0, 20).map((n) => `«${n.accented}»: ${n.kind}; ${n.why} ${n.quality}`).join(" | ");
+      const r = await askJSON<{ text: string }>(`Ets un professor de català (C1, GOIB) que ensenya accents a una alumna hispanoparlant d'Eivissa. Dades verificades (no les contradiguis): ${facts}.
+Per a cada paraula escriu 1-2 frases en català clar: per què porta aquest accent (regla), per què la vocal és oberta o tancada i un truc per recordar-ho (una paraula de la mateixa família o un parell mínim). Respon NOMÉS amb JSON {"text":"una línia per paraula, separades per salts de línia, format «paraula — explicació»"}`, { timeoutMs: 45000 });
+      glossCache.set(key, r.text); setAi(r.text);
+    } catch (e) { setErr(e instanceof AiError ? e.message : "No s'ha pogut consultar el professor."); }
+    finally { setBusy(false); }
+  };
   return (
     <details className="mt-2 rounded-xl border border-line px-3.5 py-2.5 text-[14px]">
       <summary className="cursor-pointer font-medium text-accent">{label} · {notes.length} {notes.length === 1 ? "paraula" : "paraules"}</summary>
       <ul className="mt-2 space-y-2">{notes.map((n) => <li key={n.accented}><AccentLine n={n} /></li>)}</ul>
+      <div className="mt-3 border-t border-line pt-2.5">
+        {ai ? <div className="whitespace-pre-line"><div className="mb-1 text-[12.5px] font-semibold uppercase tracking-wider text-muted">El professor ho explica</div>{ai}</div>
+          : <button onClick={ask} disabled={busy} className="font-semibold text-accent">{busy ? "El professor ho està preparant…" : "Explica-ho amb el professor IA"}</button>}
+        {err && <div className="mt-1 text-[13px] text-muted">{err}</div>}
+      </div>
     </details>
   );
 }
