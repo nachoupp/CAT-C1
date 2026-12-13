@@ -69,11 +69,11 @@ export function ItemQuiz({ items, live = true, title, onFinish, rules = [] }: { 
             <div>{it.e}</div>
           </div>
         )}
+        {checked && <div className="mt-3"><Btn block onClick={() => advance()}>Continua</Btn></div>}
         {checked && <AccentWhy text={[it.q, correctText(it)].join(" ")} />}
         {checked && it.type === "choice" && <WhyNot key={k} item={it} rules={rules} />}
         {checked && it.type !== "choice" && last && !last.ok && last.given.trim() && <WhyYours key={k} q={it.q} given={last.given} right={correctText(it)} kind={LABEL[it.type]} />}
       </Card>
-      {checked && <div className="mt-4"><Btn block onClick={() => advance()}>Continua</Btn></div>}
     </div>
   );
 }

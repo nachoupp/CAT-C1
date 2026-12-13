@@ -68,3 +68,5 @@ Metodologia completa: document «Método Parla C1 · Metodología y hoja de ruta
 ## v6.14 — Dies i mesos (L11), recursos de base, opcions barrejades, barbarismes B1–B5, unitats 16–18
 
 ## v6.15 — Lèxic A2–B1 (L12–L16): salut, viatges, feina, oci i cultura, medi ambient i tecnologia
+
+## v6.16 — Botó «Continua» just sota la resposta (sense haver de baixar)
