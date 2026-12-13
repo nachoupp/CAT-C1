@@ -242,9 +242,9 @@ import { PUNCT } from "../content/punctuation";
 import { ACCENTS } from "../content/accents";
 describe("gramàtica a fons", () => {
   it("lliçons coherents i ids únics", () => {
-    const ids = new Set([...BASICS, ...GRAMMAR, ...PUNCT, ...ACCENTS, ...LEX, ...VERBS, ...EXPRESSION, ...READINGS].map((b) => b.id));
-    expect(ids.size).toBe(BASICS.length + GRAMMAR.length + PUNCT.length + ACCENTS.length + LEX.length + VERBS.length + EXPRESSION.length + READINGS.length);
-    for (const b of [...GRAMMAR, ...PUNCT, ...ACCENTS, ...LEX, ...VERBS, ...EXPRESSION, ...READINGS]) {
+    const ids = new Set([...BASICS, ...GRAMMAR, ...PUNCT, ...ACCENTS, ...LEX, ...VERBS, ...EXPRESSION, ...READINGS, ...BARBARISMES].map((b) => b.id));
+    expect(ids.size).toBe(BASICS.length + GRAMMAR.length + PUNCT.length + ACCENTS.length + LEX.length + VERBS.length + EXPRESSION.length + READINGS.length + BARBARISMES.length);
+    for (const b of [...GRAMMAR, ...PUNCT, ...ACCENTS, ...LEX, ...VERBS, ...EXPRESSION, ...READINGS, ...BARBARISMES]) {
       expect(b.items.length).toBeGreaterThanOrEqual(25);
       expect(b.dictation.length).toBeGreaterThanOrEqual(6);
       for (const it of b.items) {
@@ -260,9 +260,10 @@ import { LEX } from "../content/lexicon";
 import { VERBS } from "../content/verbs";
 import { EXPRESSION } from "../content/expression";
 import { READINGS } from "../content/readings";
+import { BARBARISMES } from "../content/barbarismes";
 describe("mapa de nivells", () => {
   it("lliçons i unitats existents, prova de 6 per nivell", () => {
-    const ids = new Set([...BASICS, ...GRAMMAR, ...PUNCT, ...ACCENTS, ...LEX, ...VERBS, ...EXPRESSION, ...READINGS].map((b) => b.id));
+    const ids = new Set([...BASICS, ...GRAMMAR, ...PUNCT, ...ACCENTS, ...LEX, ...VERBS, ...EXPRESSION, ...READINGS, ...BARBARISMES].map((b) => b.id));
     for (const l of LEVELS) {
       for (const x of l.lessons) expect(ids.has(x.id)).toBe(true);
       expect(PLACEMENT.filter((p) => p.level === l.code).length).toBe(6);

@@ -13,6 +13,7 @@ import { VERBS } from "../../content/verbs";
 import { accentNotes } from "../../lib/accentInfo";
 import { EXPRESSION } from "../../content/expression";
 import { READINGS } from "../../content/readings";
+import { BARBARISMES } from "../../content/barbarismes";
 import { useStore, setState, award, getState } from "../../lib/store";
 import type { AppState } from "../../lib/types";
 import { isoDate } from "../../lib/dates";
@@ -78,10 +79,11 @@ export function BasicLesson({ id }: { id: string }) {
   const isL = LEX.some((x) => x.id === id);
   const isV = VERBS.some((x) => x.id === id);
   const isE = EXPRESSION.some((x) => x.id === id);
+  const isB = BARBARISMES.some((x) => x.id === id);
   const isR = READINGS.some((x) => x.id === id);
-  const isG = isE || isV || isP || isA || GRAMMAR.some((x) => x.id === id);
-  const LIST = isR ? READINGS : isE ? EXPRESSION : isV ? VERBS : isP ? PUNCT : isA ? ACCENTS : isL ? LEX : isG ? GRAMMAR : BASICS;
-  const pre = isR ? "R" : isE ? "E" : isV ? "V" : isP ? "P" : isA ? "A" : isL ? "L" : isG ? "G" : "F";
+  const isG = isB || isE || isV || isP || isA || GRAMMAR.some((x) => x.id === id);
+  const LIST = isB ? BARBARISMES : isR ? READINGS : isE ? EXPRESSION : isV ? VERBS : isP ? PUNCT : isA ? ACCENTS : isL ? LEX : isG ? GRAMMAR : BASICS;
+  const pre = isB ? "B" : isR ? "R" : isE ? "E" : isV ? "V" : isP ? "P" : isA ? "A" : isL ? "L" : isG ? "G" : "F";
   const i = LIST.findIndex((b) => b.id === id);
   const b = LIST[i];
   const [tab, setTab] = useState<Tab>("apren");
@@ -190,6 +192,7 @@ export function GrammarCourse() {
     { title: "Puntuació des de zero", intro: "Nou lliçons progressives: de la frase i el punt fins a revisar un text sencer.", pre: "P", list: PUNCT },
     { title: "Accents des de zero", intro: "Vuit lliçons: síl·labes, agudes, planes, esdrúixoles, accent obert i tancat, dièresi i diacrítics.", pre: "A", list: ACCENTS },
     { title: "Pronoms febles", pre: "G", list: GRAMMAR },
+    { title: "Barbarismes i frases fetes", intro: "Adverbis, verbs, locucions, falsos amics i frases fetes: del calc a la forma normativa.", pre: "B", list: BARBARISMES },
     { title: "Expressió escrita B1–B2", intro: "Connectors, text argumentatiu, per i per a, relatius i registre formal.", pre: "E", list: EXPRESSION },
     { title: "Formes verbals", intro: "Deu lliçons: present, perfet, imperfet, futur, imperatiu, subjuntiu, gerundi i formes de les Illes.", pre: "V", list: VERBS },
   ];

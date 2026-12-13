@@ -50,7 +50,7 @@ export const LEVELS: LevelDef[] = [
     lessons: [
       L("p3", "P3 · Incisos i relatives"), L("p4", "P4 · Connectors i subordinades"), L("p5", "P5 · Punt i coma i dos punts"), L("p6", "P6 · ?, ! i punts suspensius"),
       L("a4", "A4 · Esdrúixoles i canvis"), L("a5", "A5 · Accent obert i tancat"), L("g3", "G3 · Complement indirecte"), L("g4", "G4 · Hi i en"),
-      L("e1", "E1 · Connectors"), L("e3", "E3 · Per i per a"), L("v3", "V3 · Perfet i participis"), L("v4", "V4 · Imperfet i plusquamperfet"), L("v5", "V5 · Futur i condicional"), L("v6", "V6 · Imperatiu"), L("v9", "V9 · Gerundi i perífrasis"),
+      L("b1", "B1 · Adverbis i connectors castellans"), L("e1", "E1 · Connectors"), L("e3", "E3 · Per i per a"), L("v3", "V3 · Perfet i participis"), L("v4", "V4 · Imperfet i plusquamperfet"), L("v5", "V5 · Futur i condicional"), L("v6", "V6 · Imperatiu"), L("v9", "V9 · Gerundi i perífrasis"),
     ],
     units: [],
     soon: ["Lectures i escoltes B1"],
@@ -60,7 +60,7 @@ export const LEVELS: LevelDef[] = [
     lessons: [
       L("p7", "P7 · Cometes, parèntesis i ratlles"), L("p8", "P8 · Majúscules i xifres"), L("p9", "P9 · Mètode PUNTS"),
       L("a6", "A6 · Dièresi"), L("a7", "A7 · Diacrítics"), L("a8", "A8 · Mètode TONA"), L("g5", "G5 · Combinacions de pronoms"), L("g6", "G6 · Enclisi i guionets"),
-      L("e2", "E2 · El text argumentatiu"), L("e4", "E4 · Els relatius"), L("e5", "E5 · Registre formal i calcs"), L("v7", "V7 · Subjuntiu present"), L("v8", "V8 · Subjuntiu imperfet i hipòtesis"), L("v10", "V10 · Formes de les Illes"),
+      L("e2", "E2 · El text argumentatiu"), L("e4", "E4 · Els relatius"), L("e5", "E5 · Registre formal i calcs"), L("b2", "B2 · Verbs: calcs"), L("b3", "B3 · Locucions i preposicions"), L("b4", "B4 · Falsos amics"), L("b5", "B5 · Frases fetes"), L("v7", "V7 · Subjuntiu present"), L("v8", "V8 · Subjuntiu imperfet i hipòtesis"), L("v10", "V10 · Formes de les Illes"),
     ],
     units: [U(1, "Qui soc"), U(2, "L'habitatge"), U(3, "Feina i formació"), U(4, "Medi ambient"), U(5, "Salut i serveis"), U(6, "Fase 1")],
     soon: ["Escoltes i lectures B2"],
@@ -69,7 +69,7 @@ export const LEVELS: LevelDef[] = [
     code: "C1", title: "Examen GOIB C1", goal: "Les quatre àrees de l'examen: comprensió, correcció, escriptura i oral.",
     lessons: [],
     units: [U(7, "Unitat 7"), U(8, "Unitat 8"), U(9, "Unitat 9"), U(10, "Unitat 10"), U(11, "Unitat 11"), U(12, "Unitat 12"), U(13, "Unitat 13"), U(14, "Unitat 14"), U(15, "Unitat 15")],
-    soon: ["Unitats 16–18", "Banc de barbarismes i frases fetes", "Més simulacres"],
+    soon: ["Unitats 16–18", "Més simulacres"],
   },
 ];
 

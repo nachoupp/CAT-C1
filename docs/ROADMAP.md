@@ -64,3 +64,5 @@ Metodologia completa: document «Método Parla C1 · Metodología y hoja de ruta
 ## v6.13 — Lectures i escoltes A1–A2
 - R1–R6: text amb àudio complet, comprensió (cert/fals, preguntes), llenguatge del text i dictat. A1: R1–R3; A2: R4–R6.
 - Botons ▶ amb estat visible i reproducció automàtica (vocabulari i dictat).
+
+## v6.14 — Dies i mesos (L11), recursos de base, opcions barrejades, barbarismes B1–B5
