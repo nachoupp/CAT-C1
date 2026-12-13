@@ -11,7 +11,7 @@ type Gap = { q: string; a: string; why: string };
 
 const pick = <T,>(arr: readonly T[], i: number, n: number): T[] => Array.from({ length: n }, (_, j) => arr[(i + 1 + j * 3) % arr.length]);
 
-function build(o: { id: string; n: number; title: string; goal: string; intro: string; pairs: Pair[]; sents: Sent[]; gaps: Gap[]; dictation: string[]; tip: string; askAs?: (p: Pair) => string }): Basic {
+function build(o: { id: string; n: number; title: string; goal: string; intro: string; pairs: Pair[]; sents: Sent[]; gaps: Gap[]; dictation: string[]; tip?: string; askAs?: (p: Pair) => string }): Basic {
   const ask = o.askAs ?? ((p: Pair) => `Com es diu en català «${p.es}»?`);
   const cas = o.pairs.map((p, i): PracticeItem => {
     const ds = pick(o.pairs.filter((x) => x.ca !== p.ca), i, 2).map((x) => x.ca);
@@ -24,7 +24,7 @@ function build(o: { id: string; n: number; title: string; goal: string; intro: s
     cards: [
       { title: "Idea clau", html: o.intro },
       { title: "La taula: castellà → català", html: `<table><tr><th>❌ Castellà o calc</th><th>✅ Forma normativa</th></tr>${o.pairs.map((p) => `<tr><td>${p.es}</td><td><b>${p.ca}</b>${p.note ? `<br><span class="muted">${p.note}</span>` : ""}</td></tr>`).join("")}</table>` },
-      { title: "Com no cometre l'error", html: o.tip }
+      { title: "Com no cometre l'error", html: o.tip ?? `<ul><li>Aprèn la forma catalana en una frase sencera, no sola.</li><li>Quan dubtis, busca la paraula al diccionari normatiu (DIEC).</li><li>Repeteix en veu alta les que més t'escapen.</li></ul>` }
     ],
     vocab: o.pairs.slice(0, 14).map((p) => ({ ca: p.ca, es: p.es })),
     items: [...cas, ...fixes, ...gaps],
