@@ -36,6 +36,11 @@ export default function Levels() {
         )}
       </Card>
 
+      <button onClick={() => go("recursos-base")} className="mt-3 w-full rounded-2xl bg-card px-4 py-3 text-left">
+        <div className="font-semibold">Recursos de base</div>
+        <div className="text-[13px] text-muted">Àudios i lectures A1, diccionaris i conjugador</div>
+      </button>
+
       <div className="mt-4 space-y-4">
         {LEVELS.map((lv) => {
           const done = lv.lessons.filter((l) => basicDone(s, l.id)).length + lv.units.filter((u) => unitPassed(s, u.id)).length;

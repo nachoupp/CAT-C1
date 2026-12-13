@@ -459,4 +459,61 @@ const L10: Basic = {
   dictation: ["Avui és dijous 12 de novembre.", "A quants som? Som a 12.", "A Eivissa mengem flaó per Pasqua.", "Sant Antoni és el 17 de gener.", "El dilluns tornaré al treball.", "Aquest cap de setmana hi ha festes al poble."]
 };
 
-export const LEX: Basic[] = [L1, L2, L3, L4, L5, L6, L7, L8, L9, L10];
+
+
+const L11: Basic = {
+  id: "l11", n: 11, title: "Els dies de la setmana i els mesos", goal: "Saber de memòria els set dies i els dotze mesos, escriure'ls bé i dir la data.",
+  cards: [
+    { title: "Els set dies de la setmana", html: `<table><tr><th>#</th><th>Català</th><th>Castellà</th></tr><tr><td>1</td><td><b>dilluns</b></td><td>lunes</td></tr><tr><td>2</td><td><b>dimarts</b></td><td>martes</td></tr><tr><td>3</td><td><b>dimecres</b></td><td>miércoles</td></tr><tr><td>4</td><td><b>dijous</b></td><td>jueves</td></tr><tr><td>5</td><td><b>divendres</b></td><td>viernes</td></tr><tr><td>6</td><td><b>dissabte</b></td><td>sábado</td></tr><tr><td>7</td><td><b>diumenge</b></td><td>domingo</td></tr></table><div class="tip">Es parteixen en tres: <b>di-</b> + mot. Els cinc primers venen dels astres (lluna, Mart, Mercuri, Júpiter, Venus). <b>Dissabte</b> porta dos s i <b>diumenge</b> no té accent. Es escriuen amb <b>minúscula</b>.</div>` },
+    { title: "Els dotze mesos", html: `<table><tr><th>#</th><th>Català</th><th>Castellà</th></tr><tr><td>1</td><td><b>gener</b></td><td>enero</td></tr><tr><td>2</td><td><b>febrer</b></td><td>febrero</td></tr><tr><td>3</td><td><b>març</b></td><td>marzo</td></tr><tr><td>4</td><td><b>abril</b></td><td>abril</td></tr><tr><td>5</td><td><b>maig</b></td><td>mayo</td></tr><tr><td>6</td><td><b>juny</b></td><td>junio</td></tr><tr><td>7</td><td><b>juliol</b></td><td>julio</td></tr><tr><td>8</td><td><b>agost</b></td><td>agosto</td></tr><tr><td>9</td><td><b>setembre</b></td><td>septiembre</td></tr><tr><td>10</td><td><b>octubre</b></td><td>octubre</td></tr><tr><td>11</td><td><b>novembre</b></td><td>noviembre</td></tr><tr><td>12</td><td><b>desembre</b></td><td>diciembre</td></tr></table><div class="tip">També amb <b>minúscula</b>. Compte amb <b>març</b> (ç) i <b>maig</b> (ig).</div>` },
+    { title: "Les estacions i les parts del dia", html: `<ul><li><b>La primavera</b> (març–juny) · <b>l'estiu</b> (juny–setembre) · <b>la tardor</b> (setembre–desembre) · <b>l'hivern</b> (desembre–març)</li><li><b>el matí</b> · <b>el migdia</b> · <b>la tarda</b> · <b>el vespre</b> · <b>la nit</b></li></ul>` },
+    { title: "Dir la data", html: `<ul><li><i>Avui és <b>dilluns</b>, <b>14 de desembre</b> de 2026.</i></li><li><i>Som a <b>14 de desembre</b>.</i> (no <s>estem a</s>)</li><li><i>El meu aniversari és <b>el 3 de maig</b>.</i></li><li><i>El dilluns</i> = tots els dilluns · <i>dilluns</i> = aquest dilluns.</li><li><i>El dia 1 de gener</i> · <i>l'1 de gener</i>.</li><li>Sempre <b>de</b> davant del mes: <i>5 <b>de</b> maig</i>.</li></ul>` },
+    { title: "Errors típics", html: `<ul><li>❌ <s>Dilluns, Dimarts</s> amb majúscula · ✅ <b>dilluns, dimarts</b></li><li>❌ <s>mars</s>, <s>marc</s> · ✅ <b>març</b></li><li>❌ <s>mayo</s> · ✅ <b>maig</b></li><li>❌ <s>sàbat</s> · ✅ <b>dissabte</b></li><li>❌ <s>Estem a 5 de maig</s> · ✅ <b>Som a 5 de maig</b></li><li>❌ <s>5 maig</s> · ✅ <b>5 de maig</b></li></ul>` }
+  ],
+  vocab: [
+    { ca: "dilluns", es: "lunes" }, { ca: "dimarts", es: "martes" }, { ca: "dimecres", es: "miércoles" }, { ca: "dijous", es: "jueves" }, { ca: "divendres", es: "viernes" }, { ca: "dissabte", es: "sábado" }, { ca: "diumenge", es: "domingo" },
+    { ca: "gener", es: "enero" }, { ca: "febrer", es: "febrero" }, { ca: "març", es: "marzo" }, { ca: "abril", es: "abril" }, { ca: "maig", es: "mayo" }, { ca: "juny", es: "junio" },
+    { ca: "juliol", es: "julio" }, { ca: "agost", es: "agosto" }, { ca: "setembre", es: "septiembre" }, { ca: "octubre", es: "octubre" }, { ca: "novembre", es: "noviembre" }, { ca: "desembre", es: "diciembre" },
+    { ca: "la primavera", es: "la primavera" }, { ca: "l'estiu", es: "el verano" }, { ca: "la tardor", es: "el otoño" }, { ca: "l'hivern", es: "el invierno" }
+  ],
+  items: [
+    c("«Lunes» en català:", ["dilluns", "dilunes", "lluns"], "dilluns", "dilluns."),
+    c("«Martes» en català:", ["dimarts", "dimartes", "martes"], "dimarts", "dimarts."),
+    c("«Miércoles» en català:", ["dimecres", "dimercres", "miercoles"], "dimecres", "dimecres."),
+    c("«Jueves» en català:", ["dijous", "dejous", "dijoves"], "dijous", "dijous."),
+    c("«Viernes» en català:", ["divendres", "divendes", "vendres"], "divendres", "divendres."),
+    c("«Sábado» en català:", ["dissabte", "disabte", "sàbat"], "dissabte", "dissabte (dos s)."),
+    c("«Domingo» en català:", ["diumenge", "diúmenge", "domenge"], "diumenge", "diumenge, sense accent."),
+    c("«Enero» en català:", ["gener", "giner", "janer"], "gener", "gener."),
+    c("«Febrero» en català:", ["febrer", "febrero", "febré"], "febrer", "febrer."),
+    c("«Marzo» en català:", ["març", "mars", "marc"], "març", "març, amb ç."),
+    c("«Mayo» en català:", ["maig", "mai", "mayo"], "maig", "maig."),
+    c("«Junio» en català:", ["juny", "juni", "junio"], "juny", "juny."),
+    c("«Julio» en català:", ["juliol", "julio", "juliol·"], "juliol", "juliol."),
+    c("«Agosto» en català:", ["agost", "agosto", "ogost"], "agost", "agost."),
+    c("«Septiembre» en català:", ["setembre", "setiembre", "septembre"], "setembre", "setembre."),
+    c("«Noviembre» en català:", ["novembre", "noviembre", "nobembre"], "novembre", "novembre."),
+    c("«Diciembre» en català:", ["desembre", "diciembre", "dezembre"], "desembre", "desembre."),
+    c("Quin és el quart dia de la setmana?", ["dijous", "dimecres", "divendres"], "dijous", "dilluns, dimarts, dimecres, dijous."),
+    c("Quin mes ve després de març?", ["abril", "maig", "febrer"], "abril", "març → abril."),
+    c("Quin mes ve abans d'agost?", ["juliol", "setembre", "juny"], "juliol", "juliol → agost."),
+    c("Quina frase és correcta?", ["Som a 5 de maig.", "Estem a 5 de maig.", "Som el 5 maig."], "Som a 5 de maig.", "Som a + data."),
+    c("Quina frase és correcta?", ["Dilluns tinc classe.", "Dilluns tinc clase.", "Dilluns tengo classe."], "Dilluns tinc classe.", "dies amb minúscula."),
+    g("El dia després de dilluns és ___ .", ["dimarts"], "dimarts."),
+    g("El dia abans de diumenge és ___ .", ["dissabte"], "dissabte."),
+    g("El primer mes de l'any és ___ .", ["gener"], "gener."),
+    g("El mes després de novembre és ___ .", ["desembre"], "desembre."),
+    g("El 5 ___ maig és el meu aniversari.", ["de"], "5 de maig."),
+    g("Avui ___ a 14 de desembre. (ser)", ["som"], "som a."),
+    f("Corregeix: «Dilluns, Dimarts i Dimecres.»", ["dilluns, dimarts i dimecres"], "Minúscula."),
+    f("Corregeix: «El meu aniversari és el 3 maig.»", ["El meu aniversari és el 3 de maig"], "de."),
+    f("Corregeix: «Estem a 14 de desembre.»", ["Som a 14 de desembre"], "Som a."),
+    f("Corregeix: «Visc a Eivissa des de mayo.»", ["Visc a Eivissa des de maig"], "maig."),
+    t("Escriu en català: «el martes de marzo»", ["el dimarts de març"], "dimarts / març."),
+    t("Ordena: dimarts, dilluns, dimecres", ["dilluns, dimarts, dimecres"], "Ordre."),
+    t("Digues la data d'avui: 14 / desembre", ["Som a 14 de desembre", "Avui és 14 de desembre"], "Data.")
+  ],
+  dictation: ["Dilluns, dimarts, dimecres, dijous, divendres.", "El dissabte i el diumenge no treballo.", "Gener, febrer, març, abril, maig, juny.", "Juliol, agost, setembre, octubre, novembre, desembre.", "Som a 14 de desembre.", "El meu aniversari és el 3 de maig."]
+};
+
+export const LEX: Basic[] = [L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11];
