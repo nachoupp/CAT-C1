@@ -4,8 +4,10 @@ import { isCorrectItem } from "../lib/errors";
 import type { PracticeItem } from "../content/units";
 import { ruleFor, whyNot, type TeachRule } from "../content/rules";
 import { askJSON, AiError } from "../lib/ai";
+import { useShuffled } from "../lib/useShuffled";
 import { accentNotes, type AccentInfo } from "../lib/accentInfo";
 
+const EMPTY: string[] = [];
 export interface ItemResult { item: PracticeItem; given: string; ok: boolean }
 
 const correctText = (it: PracticeItem) => (it.type === "choice" ? it.answer : it.answers[0]);
@@ -19,6 +21,7 @@ export function ItemQuiz({ items, live = true, title, onFinish, rules = [] }: { 
   const [given, setGiven] = useState("");
   const [checked, setChecked] = useState(false);
   const it = items[k];
+  const opts = useShuffled(it && it.type === "choice" ? it.options : EMPTY);
   if (!it) return null;
 
   const submit = (value: string) => {
@@ -47,7 +50,7 @@ export function ItemQuiz({ items, live = true, title, onFinish, rules = [] }: { 
         <div className="mb-4 text-[19px] font-semibold leading-snug text-balance">{it.q}</div>
         {it.type === "choice" ? (
           <div className="space-y-2">
-            {it.options.map((o) => {
+            {opts.map((o) => {
               const st = !checked ? "bg-bg" : o === it.answer ? "bg-good/15 text-good font-semibold" : o === given ? "bg-bad/10 text-bad" : "bg-bg opacity-60";
               return <button key={o} disabled={checked} onClick={() => submit(o)} className={`block w-full rounded-xl px-4 py-3.5 text-left ${st}`}>{o}</button>;
             })}

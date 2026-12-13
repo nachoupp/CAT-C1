@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useShuffled } from "../../lib/useShuffled";
 import { Page, Card, Btn, Bar, Pill, Segmented, List, Row } from "../../components/ui";
 import { BANK } from "../../content";
 import { setState, award } from "../../lib/store";
@@ -7,6 +8,7 @@ import { isoDate } from "../../lib/dates";
 import { shuffle, fmtClock } from "../../lib/text";
 import { fromBank, type QuizItem } from "./items";
 
+const NO_OPTS: string[] = [];
 type Len = "15" | "30";
 
 export default function ExamSim() {
@@ -53,6 +55,7 @@ function Run({ n }: { n: number }) {
   };
   useEffect(() => { if (left <= 0) finish(); });
 
+  const opts = useShuffled(items[k]?.options ?? NO_OPTS);
   const back = { to: "practica", label: "Practica" };
   if (done) {
     const ok = items.filter((it, i) => answers[i] === it.answer).length;
@@ -83,7 +86,7 @@ function Run({ n }: { n: number }) {
       <Card className="mt-4 p-4">
         <div className="mb-4 text-[19px] font-semibold leading-snug">{items[k].prompt}</div>
         <div className="space-y-2">
-          {items[k].options.map((o) => (
+          {opts.map((o) => (
             <button key={o} onClick={() => setAnswers((a) => a.map((x, i) => (i === k ? o : x)))}
               className={`block w-full rounded-xl px-4 py-3.5 text-left ${answers[k] === o ? "bg-accent/15 font-semibold text-accent" : "bg-bg"}`}>{o}</button>
           ))}

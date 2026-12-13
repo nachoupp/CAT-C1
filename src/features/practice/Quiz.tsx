@@ -6,14 +6,16 @@ import { grade, pickForSession } from "../../lib/srs";
 import { isoDate } from "../../lib/dates";
 import { askJSON, AiError } from "../../lib/ai";
 import { go } from "../../lib/router";
+import { useShuffled } from "../../lib/useShuffled";
 import { fromBank, fromGenerated, type GeneratedQ, type QuizItem } from "./items";
 
 export function QuestionCard({ item, chosen, onChoose }: { item: QuizItem; chosen: string | null; onChoose: (o: string) => void }) {
+  const opts = useShuffled(item.options);
   return (
     <Card className="p-4">
       <div className="mb-4 text-[19px] font-semibold leading-snug text-balance">{item.prompt}</div>
       <div className="space-y-2">
-        {item.options.map((o) => {
+        {opts.map((o) => {
           const state = chosen === null ? "" : o === item.answer ? "bg-good/15 text-good font-semibold" : o === chosen ? "bg-bad/10 text-bad" : "opacity-60";
           return (
             <button key={o} disabled={chosen !== null} onClick={() => onChoose(o)} className={`block w-full rounded-xl bg-bg px-4 py-3.5 text-left ${state}`}>{o}</button>
