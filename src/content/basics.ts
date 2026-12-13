@@ -13,6 +13,8 @@ export interface Basic {
   vocab: { ca: string; es: string; note?: string }[];
   items: PracticeItem[];
   dictation: string[];
+  /** Text que es pot escoltar sencer (lectures i escoltes). */
+  audio?: string;
 }
 
 const ok = "Quina és correcta?";

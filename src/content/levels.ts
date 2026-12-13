@@ -29,9 +29,10 @@ export const LEVELS: LevelDef[] = [
       L("f6", "F6 · Verbs bàsics II"), L("f7", "F7 · Articles, possessius i demostratius"), L("f8", "F8 · Accents I: la regla"), L("f9", "F9 · Accents II: per temes"), L("f10", "F10 · Lletres i sons"),
       L("l1", "L1 · L'escola i l'institut"), L("l2", "L2 · La casa"), L("l3", "L3 · La ciutat"), L("l4", "L4 · Menjar i botigues"), L("l5", "L5 · El cos humà i la salut"),
       L("l6", "L6 · Roba, temps i estacions"), L("l7", "L7 · Oficis i professions"), L("l8", "L8 · Animals i natura"), L("l9", "L9 · Transport i viatges"), L("l10", "L10 · Festes, tradicions i calendari"),
+      L("r1", "R1 · Lectura: Em presento"), L("r2", "R2 · Lectura: La meva casa"), L("r3", "R3 · Diàleg: Al mercat"),
     ],
     units: [],
-    soon: ["Escoltes i lectures A1", "Recursos de base enllaçats"],
+    soon: ["Recursos de base enllaçats"],
   },
   {
     code: "A2", title: "Defensar-se a diari", goal: "Converses quotidianes, notes i correus curts, i ordre bàsic de la frase.",
@@ -39,9 +40,10 @@ export const LEVELS: LevelDef[] = [
       L("p1", "P1 · La frase i el punt"), L("p2", "P2 · La coma: llistes i vocatius"), L("a1", "A1 · Síl·labes i síl·laba tònica"), L("a2", "A2 · Les agudes"), L("a3", "A3 · Les planes"),
       L("g1", "G1 · Pronoms febles: el mapa"), L("g2", "G2 · Complement directe"),
       L("v1", "V1 · Present: verbs regulars"), L("v2", "V2 · Present: verbs irregulars"),
+      L("r4", "R4 · Lectura: Un dia a la platja"), L("r5", "R5 · Lectura: Un correu d'invitació"), L("r6", "R6 · Lectura: Una notícia curta"),
     ],
     units: [],
-    soon: ["Lèxic de salut, viatges, feina i oci", "Escoltes i lectures A2"],
+    soon: ["Lèxic de salut, viatges, feina i oci"],
   },
   {
     code: "B1", title: "Narrar i opinar", goal: "Explicar experiències, descriure i donar la teva opinió amb frases ben puntuades i accentuades.",

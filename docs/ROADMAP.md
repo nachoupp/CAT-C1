@@ -60,3 +60,7 @@ Metodologia completa: document «Método Parla C1 · Metodología y hoja de ruta
 
 ## v6.13 — Lèxic A1 L6–L10
 - Roba i estacions, oficis, animals i natura, transport i viatges, festes i calendari.
+
+## v6.13 — Lectures i escoltes A1–A2
+- R1–R6: text amb àudio complet, comprensió (cert/fals, preguntes), llenguatge del text i dictat. A1: R1–R3; A2: R4–R6.
+- Botons ▶ amb estat visible i reproducció automàtica (vocabulari i dictat).

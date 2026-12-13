@@ -31,6 +31,7 @@ import Levels, { PlacementTest } from "./features/levels/Levels";
 import { PUNCT } from "./content/punctuation";
 import { VERBS } from "./content/verbs";
 import { EXPRESSION } from "./content/expression";
+import { READINGS } from "./content/readings";
 import { ACCENTS } from "./content/accents";
 import { BasicLesson, GrammarCourse } from "./features/basics/Basics";
 import type { StepKey } from "./lib/types";

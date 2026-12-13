@@ -12,6 +12,7 @@ import { LEX } from "../../content/lexicon";
 import { VERBS } from "../../content/verbs";
 import { accentNotes } from "../../lib/accentInfo";
 import { EXPRESSION } from "../../content/expression";
+import { READINGS } from "../../content/readings";
 import { useStore, setState, award, getState } from "../../lib/store";
 import type { AppState } from "../../lib/types";
 import { isoDate } from "../../lib/dates";
@@ -77,9 +78,10 @@ export function BasicLesson({ id }: { id: string }) {
   const isL = LEX.some((x) => x.id === id);
   const isV = VERBS.some((x) => x.id === id);
   const isE = EXPRESSION.some((x) => x.id === id);
+  const isR = READINGS.some((x) => x.id === id);
   const isG = isE || isV || isP || isA || GRAMMAR.some((x) => x.id === id);
-  const LIST = isE ? EXPRESSION : isV ? VERBS : isP ? PUNCT : isA ? ACCENTS : isL ? LEX : isG ? GRAMMAR : BASICS;
-  const pre = isE ? "E" : isV ? "V" : isP ? "P" : isA ? "A" : isL ? "L" : isG ? "G" : "F";
+  const LIST = isR ? READINGS : isE ? EXPRESSION : isV ? VERBS : isP ? PUNCT : isA ? ACCENTS : isL ? LEX : isG ? GRAMMAR : BASICS;
+  const pre = isR ? "R" : isE ? "E" : isV ? "V" : isP ? "P" : isA ? "A" : isL ? "L" : isG ? "G" : "F";
   const i = LIST.findIndex((b) => b.id === id);
   const b = LIST[i];
   const [tab, setTab] = useState<Tab>("apren");
@@ -112,12 +114,13 @@ export function BasicLesson({ id }: { id: string }) {
   }
 
   return (
-    <Page title={`${pre}${b.n} · ${b.title}`} subtitle={b.goal} back={isL ? { to: "nivells", label: "Nivells" } : isG ? { to: "gramatica", label: "Gramàtica" } : { to: "ruta", label: "Ruta" }}>
+    <Page title={`${pre}${b.n} · ${b.title}`} subtitle={b.goal} back={isL || isR ? { to: "nivells", label: "Nivells" } : isG ? { to: "gramatica", label: "Gramàtica" } : { to: "ruta", label: "Ruta" }}>
       <Segmented value={tab} onChange={(v) => setTab(v as Tab)} options={[{ value: "apren", label: "1 · Aprèn" }, { value: "practica", label: "2 · Practica" }, { value: "dictat", label: "3 · Dictat" }]} />
       {done && <div className="mt-3"><Pill tone="good">Lliçó feta</Pill></div>}
 
       {tab === "apren" && (
         <>
+          {b.audio && <Card className="mb-3 p-3"><AudioPlayer text={b.audio} label="Escolta el text complet" /></Card>}
           {b.cards.map((c) => (
             <Section key={c.title} title={c.title}>
               {/* Contingut propi de l'app */}
@@ -173,7 +176,7 @@ export function BasicLesson({ id }: { id: string }) {
           <DictationRunner key={b.id} sentences={b.dictation} shuffle={false} />
           <AccentGlossary text={b.dictation.join(". ")} label="Accents de les frases del dictat" />
           {next ? <Btn block variant="soft" onClick={() => { setTab("apren"); setScore(null); go(`fon-${next.id}`); }}>Següent lliçó: {pre}{next.n} · {next.title} ›</Btn>
-            : <Btn block variant="soft" onClick={() => go(isL ? "nivells" : isG ? "gramatica" : "ruta")}>{isL ? "Has acabat aquest bloc: torna als Nivells ›" : isG ? "Has acabat aquest bloc: torna a Gramàtica ›" : "Has acabat els Fonaments: torna a la ruta ›"}</Btn>}
+            : <Btn block variant="soft" onClick={() => go(isL || isR ? "nivells" : isG ? "gramatica" : "ruta")}>{isL || isR ? "Has acabat aquest bloc: torna als Nivells ›" : isG ? "Has acabat aquest bloc: torna a Gramàtica ›" : "Has acabat els Fonaments: torna a la ruta ›"}</Btn>}
         </div>
       )}
     </Page>
