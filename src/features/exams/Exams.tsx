@@ -38,7 +38,6 @@ export default function Exams() {
             const last = mocks.filter((x) => x.examId === m.id).at(-1);
             return <Row key={m.id} left={<Icon tone="sist">P</Icon>} title={m.title} detail={last ? `Últim intent: ${new Date(last.at).toLocaleDateString("ca-ES")}` : "4 àrees · comprensió, gramàtica, escrit i oral"} to={`exam-${m.id}`} />;
           })}
-          <Row left={<Icon tone="fg">+</Icon>} title="Examen Parla 2 i 3" detail="En preparació" right={<Pill tone="muted">Aviat</Pill>} chevron={false} />
         </List>
       </Section>
       <Section title="Simulacre ràpid">

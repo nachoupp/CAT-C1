@@ -145,6 +145,71 @@ Potser el repte no és fugir del soroll, sinó aprendre a conviure-hi de manera 
       interaction: "Amb un company/a, heu de decidir com gastar un pressupost de 5.000 euros per millorar la biblioteca del vostre barri. Proposau idees, justificau-les i arribau a un acord.",
       talk: "El teletreball: avantatges i inconvenients. Explica la teva experiència o la de persones que coneguis i dona la teva opinió (3-5 minuts)."
     }
+  },
+  {
+    id: "parla3",
+    title: "Examen Parla 3",
+    listening: [
+      {
+        title: "Exercici 1 · Notícia de ràdio: el nou carril bici",
+        script: "Bon dia. L'Ajuntament de Sant Antoni ha inaugurat aquest matí un carril bici de tres quilòmetres que uneix el centre del poble amb la platja. Les obres han durat quatre mesos i han costat uns dos-cents mil euros. L'alcalde ha assegurat que més de mil persones l'usaran cada dia i ha animat els veïns a deixar el cotxe a casa. Els comerciants, en canvi, es queixen que han desaparegut places d'aparcament i demanen una solució abans de l'estiu. L'Ajuntament ha promès obrir un aparcament dissuasiu a l'entrada del poble abans del juny.",
+        items: [
+          { type: "choice", q: "Què ha inaugurat l'Ajuntament?", options: ["Un carril bici", "Un aparcament", "Un mercat"], answer: "Un carril bici", e: "«…un carril bici de tres quilòmetres»." },
+          { type: "choice", q: "Quant han costat les obres?", options: ["Uns 200.000 euros", "Uns 20.000 euros", "Un milió d'euros"], answer: "Uns 200.000 euros", e: "«…uns dos-cents mil euros»." },
+          { type: "choice", q: "Què ha demanat l'alcalde als veïns?", options: ["Que deixin el cotxe a casa", "Que paguin més impostos", "Que comprin bicicletes"], answer: "Que deixin el cotxe a casa", e: "«…ha animat els veïns a deixar el cotxe a casa»." },
+          { type: "choice", q: "De què es queixen els comerciants?", options: ["De la pèrdua de places d'aparcament", "Del soroll", "De les obres"], answer: "De la pèrdua de places d'aparcament", e: "«…han desaparegut places d'aparcament»." },
+          { type: "choice", q: "Què ha promès l'Ajuntament?", options: ["Obrir un aparcament dissuasiu abans del juny", "Retirar el carril", "Baixar els impostos"], answer: "Obrir un aparcament dissuasiu abans del juny", e: "Última frase." }
+        ]
+      },
+      {
+        title: "Exercici 2 · Conversa: aprendre català amb 40 anys",
+        script: "— Marta, vas començar a aprendre català fa un any, oi? — Sí, i al principi em semblava impossible. — I què t'ha ajudat més? — Parlar cada dia, encara que fos cinc minuts, i llegir notícies curtes. També escoltar la ràdio mentre cuino. — I els errors? — Al principi me'n feien por, però ara els veig com una part del procés. — Algun consell per a qui comença? — No esperar a saber-ho tot per parlar, i buscar algú amb qui practicar.",
+        items: [
+          vf("La Marta va començar a aprendre català fa un any.", true, "«…fa un any, oi? — Sí»."),
+          vf("Al principi li semblava fàcil.", false, "«…em semblava impossible»."),
+          vf("Escolta la ràdio mentre cuina.", true, "Ho diu explícitament."),
+          vf("Ara els errors li fan molta por.", false, "Ara els veu com una part del procés."),
+          vf("Aconsella esperar a saber-ho tot abans de parlar.", false, "Aconsella el contrari.")
+        ]
+      }
+    ],
+    reading: [
+      {
+        title: "Exercici 3 · El turisme de qualitat",
+        text: `Durant anys, el turisme a les Illes s'ha mesurat en nombre de visitants: com més, millor. Però aquest model comença a mostrar els seus límits. Els habitatges són cada cop més cars, els serveis públics es saturen a l'estiu i els residents consideren que perden l'espai que consideraven seu.
+
+Alguns experts proposen passar d'un turisme de quantitat a un turisme de qualitat. No es tracta de rebre'n menys per rebre'n menys, sinó d'atreure visitants que s'hi estiguin més dies, gastin en el comerç local i respectin l'entorn. Això exigiria prioritzar l'oferta cultural i natural per damunt de l'oci nocturn massiu.
+
+Els defensors del model actual adverteixen que moltes famílies depenen del turisme i que un canvi brusc posaria en risc llocs de feina. Tanmateix, fins i tot ells admeten que cal planificar el creixement. El debat, doncs, no és si cal canviar, sinó a quin ritme i amb quines garanties.`,
+        items: [
+          { type: "choice", q: "Quin problema del model actual s'esmenta?", options: ["Els habitatges són cada cop més cars", "Hi ha massa pocs hotels", "Els turistes no gasten"], answer: "Els habitatges són cada cop més cars", e: "Primer paràgraf." },
+          { type: "choice", q: "Què vol dir «turisme de qualitat» segons el text?", options: ["Visitants que s'hi estiguin més dies i gastin en el comerç local", "Hotels de luxe", "Menys turistes per sistema"], answer: "Visitants que s'hi estiguin més dies i gastin en el comerç local", e: "Segon paràgraf." },
+          { type: "choice", q: "Què adverteixen els defensors del model actual?", options: ["Que molts llocs de feina estarien en risc", "Que els turistes marxarien", "Que els preus pujarien"], answer: "Que molts llocs de feina estarien en risc", e: "Tercer paràgraf." },
+          { type: "choice", q: "Què admeten fins i tot els defensors del model actual?", options: ["Que cal planificar el creixement", "Que cal prohibir el turisme", "Que cal tancar hotels"], answer: "Que cal planificar el creixement", e: "«…fins i tot ells admeten»." },
+          { type: "choice", q: "Quina és la conclusió del text?", options: ["El debat és a quin ritme i amb quines garanties canviar", "Cal tancar les fronteres", "No cal fer res"], answer: "El debat és a quin ritme i amb quines garanties canviar", e: "Última frase." }
+        ]
+      },
+      {
+        title: "Exercici 4 · Connectors: la biblioteca del barri",
+        text: `La biblioteca del barri tornarà a obrir els diumenges. (1) ___ la decisió s'havia ajornat diverses vegades, finalment l'Ajuntament ha trobat els diners necessaris. El nou horari permetrà que les famílies hi vagin amb els infants; (2) ___, els joves disposaran d'un espai tranquil per estudiar. (3) ___ el pressupost, l'Ajuntament destinarà vint mil euros a comprar llibres nous, (4) ___ la meitat seran títols en català. (5) ___, algunes associacions demanen que també s'ampliï l'horari de vespre.`,
+        items: [
+          { type: "choice", q: "(1)", options: ["Encara que", "Per tant", "Perquè"], answer: "Encara que", e: "Concessió: tot i que s'havia ajornat." },
+          { type: "choice", q: "(2)", options: ["a més", "en canvi", "malgrat això"], answer: "a més", e: "Addició." },
+          { type: "choice", q: "(3)", options: ["Pel que fa a", "A nivell", "Degut a"], answer: "Pel que fa a", e: "Introdueix un tema." },
+          { type: "choice", q: "(4)", options: ["dels quals", "que", "dels que"], answer: "dels quals", e: "Relatiu amb preposició: la meitat dels quals." },
+          { type: "choice", q: "(5)", options: ["Tanmateix", "Per exemple", "És a dir"], answer: "Tanmateix", e: "Contrast." }
+        ]
+      }
+    ],
+    writing: [
+      { id: "parla3-w1", brief: "Ets el president d'una associació de veïns. Escriu un correu a l'Ajuntament per demanar que s'instal·lin més papereres i bancs al passeig marítim, i justifica la petició.", words: 170, weight: 40 },
+      { id: "parla3-w2", brief: "Un diari digital publica la notícia «Les escoles volen limitar els mòbils a classe». Escriu un article d'opinió en què valoris la mesura, aportis dos arguments i rebatis un contraargument.", words: 250, weight: 60 }
+    ],
+    oral: {
+      reading: "Cada cop més ajuntaments promouen l'ús de la bicicleta com a mitjà de transport urbà. La mesura redueix la contaminació i millora la salut dels ciutadans, però exigeix inversions en carrils segurs i aparcaments. Convé, doncs, que els governs locals combinin les ajudes amb campanyes educatives.",
+      interaction: "Amb un company/a, heu de decidir com gastar 10.000 euros per millorar una plaça del poble. Proposau idees, justificau-les i arribau a un acord.",
+      talk: "El transport públic a les Illes: situació actual i millores possibles. Explica la teva experiència i dona la teva opinió (3-5 minuts)."
+    }
   }
 ];
 
