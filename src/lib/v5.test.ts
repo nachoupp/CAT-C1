@@ -207,7 +207,7 @@ describe("lot v6", () => {
     }
   });
   it("simulacres i escoltes coherents", () => {
-    expect(MOCKS.map((m) => m.id)).toEqual(["parla1", "parla2"]);
+    expect(MOCKS.map((m) => m.id)).toEqual(["parla1", "parla2", "parla3"]);
     for (const m of MOCKS) for (const sec of [...m.listening, ...m.reading]) for (const it of sec.items) expect(it.options).toContain(it.answer);
     for (const l of LISTENINGS) for (const it of l.items) expect(it.options).toContain(it.answer);
     expect(DICTATIONS.length).toBeGreaterThanOrEqual(20);
