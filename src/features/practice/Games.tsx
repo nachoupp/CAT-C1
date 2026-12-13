@@ -5,7 +5,7 @@ import { setState, award } from "../../lib/store";
 import { shuffle } from "../../lib/text";
 import { go } from "../../lib/router";
 
-const back = { to: "practica", label: "Practica" };
+const back = { to: "ruta", label: "Ruta" };
 
 export function MatchGame() {
   const [round, setRound] = useState(0);
@@ -64,7 +64,7 @@ export function BarbGame() {
       <Page title="Resultat" back={back}>
         <Card className="space-y-3 p-6 text-center">
           <div className="text-[48px] font-bold tabular">{ok}/10</div>
-          <div className="flex justify-center gap-2"><Btn onClick={() => { setRound(round + 1); setK(0); setOk(0); }}>Tornar a jugar</Btn><Btn variant="soft" onClick={() => go("practica")}>Sortir</Btn></div>
+          <div className="flex justify-center gap-2"><Btn onClick={() => { setRound(round + 1); setK(0); setOk(0); }}>Tornar a jugar</Btn><Btn variant="soft" onClick={() => go("ruta")}>Sortir</Btn></div>
         </Card>
       </Page>
     );

@@ -86,7 +86,7 @@ Text:
 
   const n = countWords(text);
   return (
-    <Page title="Escaneja i corregeix" subtitle="Fes una foto d'una redacció a mà, una fitxa o qualsevol text: l'app el llegeix i el profe IA el corregeix." back={{ to: "practica", label: "Practica" }}>
+    <Page title="Escaneja i corregeix" subtitle="Fes una foto d'una redacció a mà, una fitxa o qualsevol text: l'app el llegeix i el profe IA el corregeix." back={{ to: "ruta", label: "Ruta" }}>
       <input ref={cam} type="file" accept="image/*" capture="environment" className="hidden" onChange={(e) => void read(e.target.files?.[0], pages > 0)} />
       <input ref={gal} type="file" accept="image/*" className="hidden" onChange={(e) => void read(e.target.files?.[0], pages > 0)} />
 

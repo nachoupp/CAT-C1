@@ -5,13 +5,18 @@ import { dueCount, mastered } from "../../lib/srs";
 import { isoDate } from "../../lib/dates";
 
 export default function Practice() {
+  return <Page title="Practica" subtitle="Entrenes una habilitat quan vols, sense nota ni rellotge."><PracticeSections /></Page>;
+}
+
+/** Entrenament lliure per habilitats; es mostra dins de la Ruta. */
+export function PracticeSections() {
   const s = useStore((x) => x);
   const ids = BANK.map((b) => b.id);
   const today = isoDate();
   const due = dueCount(ids, s.cards, today);
   const recent = s.quizzes.slice(-5).reverse();
   return (
-    <Page title="Practica" subtitle="Entrenes una habilitat quan vols, sense nota ni rellotge. Per examinar-te de debò, ves a Exàmens.">
+    <>
       <List>
         <Row left={<Icon tone="sist">🎓</Icon>} title="Profe IA" detail="Pregunta un dubte, demana exercicis dels teus errors o fes-li corregir una frase" to="profe" />
       </List>
@@ -65,6 +70,6 @@ export default function Practice() {
           </List>
         </Section>
       )}
-    </Page>
+    </>
   );
 }

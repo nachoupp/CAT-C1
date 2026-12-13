@@ -70,3 +70,5 @@ Metodologia completa: document «Método Parla C1 · Metodología y hoja de ruta
 ## v6.15 — Lèxic A2–B1 (L12–L16): salut, viatges, feina, oci i cultura, medi ambient i tecnologia
 
 ## v6.16 — Botó «Continua» just sota la resposta (sense haver de baixar)
+
+## v6.17 — Ruta i Practica unides: mapa «El camí fins al C1» a dalt i entrenament lliure a sota (4 pestanyes)

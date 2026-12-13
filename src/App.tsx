@@ -11,7 +11,6 @@ import Notebook, { Review } from "./features/notebook/Notebook";
 import Profile from "./features/profile/Profile";
 import CalendarView from "./features/calendar/Calendar";
 import { LessonView } from "./features/learn/Learn";
-import Practice from "./features/practice/Practice";
 import Quiz from "./features/practice/Quiz";
 import ExamSim from "./features/practice/ExamSim";
 import { MatchGame, BarbGame } from "./features/practice/Games";
@@ -41,7 +40,6 @@ import Account, { NewPassword } from "./features/account/Account";
 
 const TABS = [
   { id: "ruta", label: "Ruta", icon: <path d="M6 20c0-4 4-4 4-8s-4-4-4-8M18 4c0 4-4 4-4 8s4 4 4 8M6 4h.01M18 20h.01" /> },
-  { id: "practica", label: "Practica", icon: <path d="M5 4.5h10l4 4v11H5zM9 12l2 2 4-4" /> },
   { id: "examens", label: "Exàmens", icon: <path d="M4 6.5A1.5 1.5 0 015.5 5H10l2 2h6.5A1.5 1.5 0 0120 8.5v9a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 17.5z" /> },
   { id: "quadern", label: "Quadern", icon: <path d="M6 3.5h11a1 1 0 011 1v15a1 1 0 01-1 1H6a2 2 0 01-2-2v-13a2 2 0 012-2zM8 3.5v17M11 8h4M11 11.5h4" /> },
   { id: "perfil", label: "Perfil", icon: <path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4.5 20.5c1-3.5 4-5 7.5-5s6.5 1.5 7.5 5" /> }
@@ -56,10 +54,10 @@ function tabOf(route: string): string {
   if (/^(exam|official)-/.test(route)) return "examens";
   if (route.startsWith("lesson-")) return "quadern";
   if (route === "nivells" || route === "prova-nivell" || route === "recursos-base") return "ruta";
-  if (route.startsWith("fon-")) return GRAMMAR_IDS.some((g) => route === `fon-${g}`) ? "practica" : "ruta";
-  if (route.startsWith("parla") || route.startsWith("audio-") || route === "dictat" || route === "audios") return "practica";
+  if (route.startsWith("fon-")) return GRAMMAR_IDS.some((g) => route === `fon-${g}`) ? "ruta" : "ruta";
+  if (route.startsWith("parla") || route.startsWith("audio-") || route === "dictat" || route === "audios") return "ruta";
   if (["calendari", "compte", "nova-contrasenya"].includes(route)) return "perfil";
-  if (["test", "test-ia", "simulacre", "joc-frases", "joc-barbarismes", "connectors", "gramatica", "escriu", "fitxes", "fitxa0", "parla", "oral", "escolta", "conversa", "profe", "escaneja"].includes(route)) return "practica";
+  if (["test", "test-ia", "simulacre", "joc-frases", "joc-barbarismes", "connectors", "gramatica", "escriu", "fitxes", "fitxa0", "parla", "oral", "escolta", "conversa", "profe", "escaneja"].includes(route)) return "ruta";
   return TABS.some((t) => t.id === route) ? route : "ruta";
 }
 
@@ -75,7 +73,7 @@ function screen(route: string): ReactNode {
   if (route.startsWith("audio-")) return <ListeningRun id={route.slice(6)} />;
   if (route.startsWith("fon-")) return <BasicLesson key={route} id={route.slice(4)} />;
   switch (route) {
-    case "practica": return <Practice />;
+    case "practica": return <Route />;
     case "examens": return <Exams />;
     case "quadern": return <Notebook />;
     case "repas": return <Review />;
@@ -121,7 +119,7 @@ export default function App() {
       <GlobalGloss />
       <FloatingDictionary />
       <nav aria-label="Seccions" className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-[var(--bar)] pb-[env(safe-area-inset-bottom)] backdrop-blur-xl backdrop-saturate-150 print:hidden">
-        <div className="mx-auto grid max-w-[680px] grid-cols-5">
+        <div className="mx-auto grid max-w-[680px] grid-cols-4">
           {TABS.map((t) => (
             <button key={t.id} onClick={() => go(t.id)} aria-current={tab === t.id ? "page" : undefined}
               className={`flex flex-col items-center gap-0.5 pt-2 pb-1.5 text-[11px] font-medium ${tab === t.id ? "text-accent" : "text-muted"}`}>

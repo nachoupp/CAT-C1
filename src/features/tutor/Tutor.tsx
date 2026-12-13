@@ -97,7 +97,7 @@ export default function Tutor() {
   }
 
   return (
-    <Page title="Profe IA" subtitle="Pregunta dubtes, demana exercicis o fes-li corregir una frase." back={{ to: "practica", label: "Practica" }}>
+    <Page title="Profe IA" subtitle="Pregunta dubtes, demana exercicis o fes-li corregir una frase." back={{ to: "ruta", label: "Ruta" }}>
       <div className="space-y-2.5 pb-52">
         {msgs.length === 0 && (
           <div className="space-y-2">

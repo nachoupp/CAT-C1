@@ -8,6 +8,9 @@ import { go } from "../../lib/router";
 import { nextStep, stepDone, unitPassed, unitUnlocked, checkpointUnlocked } from "./progress";
 import { BasicsPhase, nextBasic } from "../basics/Basics";
 import { BASICS } from "../../content/basics";
+import { LEVELS } from "../../content/levels";
+import { basicDone } from "../basics/Basics";
+import { PracticeSections } from "../practice/Practice";
 
 const DAYS = ["Dl", "Dt", "Dc", "Dj", "Dv", "Ds", "Dg"];
 
@@ -24,7 +27,7 @@ export default function Route() {
   const due = dueErrors(s, today).length;
 
   return (
-    <Page title="La teva ruta" subtitle="Una unitat per setmana · 5 sessions de 25 minuts">
+    <Page title="La teva ruta" subtitle="Tot el camí fins al C1 en un sol lloc: avança per la ruta i entrena habilitats quan vulguis.">
       <Card className="p-4">
         <div className="flex items-center gap-4">
           <div className="relative grid size-16 flex-none place-items-center">
@@ -54,6 +57,25 @@ export default function Route() {
           </div>
         </div>
         <div className="mt-3 text-[13.5px] text-muted">Objectiu: {WEEK_GOAL} sessions per setmana · {st.thisWeek}/{WEEK_GOAL} fetes · ratxa de {st.weeks} {st.weeks === 1 ? "setmana" : "setmanes"}</div>
+      </Card>
+
+      <Card className="mt-4 p-4">
+        <div className="font-semibold">El camí fins al C1</div>
+        <p className="mb-3 text-[13.5px] text-muted">1) Base per nivells · 2) Unitats d'examen · 3) Simulacres a Exàmens · 4) Examen real.</p>
+        <div className="space-y-2">
+          {LEVELS.map((l) => {
+            const d = l.lessons.filter((x) => basicDone(s, x.id)).length + l.units.filter((u) => unitPassed(s, u.id)).length;
+            const t = l.lessons.length + l.units.length;
+            return (
+              <button key={l.code} onClick={() => go("nivells")} className="flex w-full items-center gap-3 text-left">
+                <span className="w-8 font-bold">{l.code}</span>
+                <span className="h-2 flex-1 overflow-hidden rounded-full bg-line"><span className="block h-full rounded-full bg-good" style={{ width: `${t ? (d / t) * 100 : 0}%` }} /></span>
+                <span className="w-12 text-right text-[12.5px] text-muted tabular">{d}/{t}</span>
+              </button>
+            );
+          })}
+        </div>
+        <div className="mt-3 text-[13px] text-muted">Unitats d'examen superades: {UNITS.filter((u) => unitPassed(s, u.id)).length}/{UNITS.length}</div>
       </Card>
 
       <button onClick={() => go("nivells")} className="mt-4 flex w-full items-center justify-between rounded-2xl bg-card px-4 py-3.5 text-left">
@@ -155,6 +177,11 @@ export default function Route() {
           {ph.n === 4 && <Milestone text="Examen GOIB · 2 d'octubre (objectiu)" />}
         </section>
       ))}
+
+      <div className="mt-8 border-t border-line pt-2">
+        <div className="mx-1 mt-3 text-[13px] text-muted">Entrenament lliure: sense nota ni rellotge, per reforçar una habilitat. Per examinar-te de debò, ves a Exàmens.</div>
+        <PracticeSections />
+      </div>
     </Page>
   );
 }

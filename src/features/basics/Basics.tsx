@@ -197,7 +197,7 @@ export function GrammarCourse() {
     { title: "Formes verbals", intro: "Deu lliçons: present, perfet, imperfet, futur, imperatiu, subjuntiu, gerundi i formes de les Illes.", pre: "V", list: VERBS },
   ];
   return (
-    <Page title="Gramàtica a fons" subtitle="Explicació de professor, molts exemples i exercicis. Inclou les formes verbals." back={{ to: "practica", label: "Practica" }}>
+    <Page title="Gramàtica a fons" subtitle="Explicació de professor, molts exemples i exercicis. Inclou les formes verbals." back={{ to: "ruta", label: "Ruta" }}>
       {blocks.map((bl) => {
         const done = bl.list.filter((b) => basicDone(s, b.id)).length;
         return (

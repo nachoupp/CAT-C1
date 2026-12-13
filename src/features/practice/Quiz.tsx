@@ -72,7 +72,7 @@ Respon NOMÉS amb un array JSON: [{"q":"...","ok":"opció correcta","no":["distr
     return () => { alive = false; ctrl.abort(); clearInterval(tick); };
   }, [ai, attempt]);
 
-  const back = { to: "practica", label: "Practica" };
+  const back = { to: "ruta", label: "Ruta" };
   if (err) return (
     <Page title="Preguntes amb IA" back={back}>
       <Card className="space-y-3 p-4">
@@ -90,7 +90,7 @@ Respon NOMÉS amb un array JSON: [{"q":"...","ok":"opció correcta","no":["distr
         <p className="text-muted">Creant 10 preguntes sobre els teus punts febles… {secs > 0 && <span className="tabular">({secs} s)</span>}</p>
         <div className="h-1.5 overflow-hidden rounded-full bg-line"><div className="h-full rounded-full bg-accent transition-all" style={{ width: `${Math.min(95, secs * 4)}%` }} /></div>
         {secs >= 15 && <p className="text-[13px] text-muted">Està trigant més del normal. Si arriba al minut, s'aturarà sol i podràs tornar-ho a provar.</p>}
-        <Btn variant="soft" onClick={() => go("practica")}>Cancel·la</Btn>
+        <Btn variant="soft" onClick={() => go("ruta")}>Cancel·la</Btn>
       </Card>
     </Page>
   );
@@ -103,7 +103,7 @@ Respon NOMÉS amb un array JSON: [{"q":"...","ok":"opció correcta","no":["distr
           <div className="text-[48px] font-bold tabular">{ok}/{items.length}</div>
           <Pill tone={pct >= 0.6 ? "good" : "warn"}>{pct >= 0.6 ? "Per sobre del 60 %" : "Per sota del 60 %"}</Pill>
           <p className="text-muted">{ai ? "Les preguntes d'IA no entren al repàs espaiat." : "Les que has fallat tornaran demà; les encertades, més endavant."}</p>
-          <div className="flex justify-center gap-2"><Btn onClick={() => location.reload()}>Un altre</Btn><Btn variant="soft" onClick={() => go("practica")}>Tornar</Btn></div>
+          <div className="flex justify-center gap-2"><Btn onClick={() => location.reload()}>Un altre</Btn><Btn variant="soft" onClick={() => go("ruta")}>Tornar</Btn></div>
         </Card>
       </Page>
     );

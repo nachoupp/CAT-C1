@@ -128,7 +128,7 @@ Màxim 8 errors, 4 millores de naturalitat i 5 paraules.`, { timeoutMs: 60000 })
 
   if (!sc) {
     return (
-      <Page title="Conversa en veu" subtitle="Parla amb el micro; l'interlocutor et respon amb veu i, al final, et corregeix." back={{ to: "practica", label: "Practica" }}>
+      <Page title="Conversa en veu" subtitle="Parla amb el micro; l'interlocutor et respon amb veu i, al final, et corregeix." back={{ to: "ruta", label: "Ruta" }}>
         <Note>Cal que el navegador et deixi usar el micròfon. L'interlocutor no et corregeix mentre parles: ho fa al final, amb els errors, frases més naturals i vocabulari nou.</Note>
         <Section title="Tria una situació">
           <List>{SCENARIOS.map((s) => <Row key={s.id} title={s.title} detail={s.brief.length > 110 ? s.brief.slice(0, 107) + "…" : s.brief} onClick={() => void begin(s)} />)}</List>
@@ -139,7 +139,7 @@ Màxim 8 errors, 4 millores de naturalitat i 5 paraules.`, { timeoutMs: 60000 })
 
   const busy = phase !== "idle" && phase !== "listening";
   return (
-    <Page title={sc.title} subtitle="Conversa en veu" back={{ to: "practica", label: "Practica" }}>
+    <Page title={sc.title} subtitle="Conversa en veu" back={{ to: "ruta", label: "Ruta" }}>
       <div className="space-y-2.5 pb-44">
         {turns.map((t, i) => (
           <div key={i} className={`flex ${t.role === "user" ? "justify-end" : "justify-start"}`}>

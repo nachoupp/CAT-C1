@@ -223,7 +223,7 @@ export default function OralCoachPage() {
   const [key, setKey] = useState(0);
   const cur = topics[i % topics.length];
   return (
-    <Page title="Grava't i et corregeixo" subtitle="L'app t'escolta, transcriu el que dius i et corregeix com a l'oral del C1." back={{ to: "practica", label: "Practica" }}>
+    <Page title="Grava't i et corregeixo" subtitle="L'app t'escolta, transcriu el que dius i et corregeix com a l'oral del C1." back={{ to: "ruta", label: "Ruta" }}>
       <div className="mb-3 flex items-center justify-between gap-2">
         <span className="text-[13px] text-muted">{cur.from}</span>
         <Btn variant="soft" onClick={() => { setI((x) => (x + 1) % topics.length); setKey((k) => k + 1); }}>Un altre tema</Btn>

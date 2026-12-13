@@ -31,7 +31,7 @@ export default function Exams() {
   const keys = useStore((s) => s.officialKeys);
   const today = isoDate();
   return (
-    <Page title="Exàmens" subtitle="Aquí t'examines com el dia real: format oficial, rellotge, nota i informe de millora. Per entrenar sense pressió, ves a Practica.">
+    <Page title="Exàmens" subtitle="Aquí t'examines com el dia real: format oficial, rellotge, nota i informe de millora. Per entrenar sense pressió, ves a la Ruta (entrenament lliure).">
       <Section title="Exàmens Parla · format GOIB">
         <List>
           {MOCKS.map((m) => {
