@@ -76,7 +76,8 @@ const B2 = build({
   ].filter((s) => s.bad !== s.good),
   gaps: [
     { q: "___ marxar. (haver de, jo)", a: "He de", why: "he de." }, { q: "Em vaig ___ de l'error. (adonar)", a: "adonar", why: "adonar-se." }, { q: "Ja ___ a casa. (arribar, nosaltres, present)", a: "arribem", why: "arribem." },
-    { q: "Em va ___ que plovia. (semblar)", a: "semblar", why: "semblar." }, { q: "Ho he ___ al carrer. (trobar)", a: "trobat", why: "trobat." }, { q: "No ho ___ . (oblidar, tu, imperatiu negatiu)", a: "oblidis", why: "oblidis." }
+    { q: "Em va ___ que plovia. (semblar)", a: "semblar", why: "semblar." }, { q: "Ho he ___ al carrer. (trobar)", a: "trobat", why: "trobat." }, { q: "No ho ___ . (oblidar, tu, imperatiu negatiu)", a: "oblidis", why: "oblidis." },
+    { q: "T'___ molt. (enyorar, jo)", a: "enyoro", why: "enyorar." }
   ],
   dictation: ["He de marxar aviat.", "Em vaig adonar de l'error.", "Cal que vinguis demà.", "Em va semblar que plorava.", "T'enyoro molt.", "Ho he trobat al carrer."]
 });
