@@ -68,8 +68,8 @@ export const LEVELS: LevelDef[] = [
   {
     code: "C1", title: "Examen GOIB C1", goal: "Les quatre àrees de l'examen: comprensió, correcció, escriptura i oral.",
     lessons: [],
-    units: [U(7, "Unitat 7"), U(8, "Unitat 8"), U(9, "Unitat 9"), U(10, "Unitat 10"), U(11, "Unitat 11"), U(12, "Unitat 12"), U(13, "Unitat 13"), U(14, "Unitat 14"), U(15, "Unitat 15")],
-    soon: ["Unitats 16–18", "Més simulacres"],
+    units: [U(7, "Unitat 7"), U(8, "Unitat 8"), U(9, "Unitat 9"), U(10, "Unitat 10"), U(11, "Unitat 11"), U(12, "Unitat 12"), U(13, "Unitat 13"), U(14, "Unitat 14"), U(15, "Unitat 15"), U(16, "Unitat 16"), U(17, "Unitat 17"), U(18, "Unitat 18")],
+    soon: ["Més simulacres"],
   },
 ];
 
