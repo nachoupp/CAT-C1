@@ -2,6 +2,7 @@
  * Lèxic temàtic de base (A1): paraules clau per temes, frases útils, errors de castellà i un mini-text.
  * Mateix format que Fonaments (cartes → vocabulari → pràctica → dictat).
  */
+import { VOCAB2 } from "./vocab2";
 import type { Basic } from "./basics";
 import type { PracticeItem } from "./units";
 
@@ -516,4 +517,4 @@ const L11: Basic = {
   dictation: ["Dilluns, dimarts, dimecres, dijous, divendres.", "El dissabte i el diumenge no treballo.", "Gener, febrer, març, abril, maig, juny.", "Juliol, agost, setembre, octubre, novembre, desembre.", "Som a 14 de desembre.", "El meu aniversari és el 3 de maig."]
 };
 
-export const LEX: Basic[] = [L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11];
+export const LEX: Basic[] = [L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, ...VOCAB2];
