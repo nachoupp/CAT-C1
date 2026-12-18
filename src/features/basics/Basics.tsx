@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Page, Section, Card, Btn, Pill, Segmented, Note } from "../../components/ui";
 import { AudioPlayer } from "../../components/AudioPlayer";
+import { markEndings } from "../../lib/endings";
 import { ItemQuiz, AccentLine, AccentGlossary } from "../../components/ItemQuiz";
 import { useAudioPhase } from "../../components/SpeakButton";
 import { DictationRunner } from "../practice/Listen";
@@ -126,7 +127,7 @@ export function BasicLesson({ id }: { id: string }) {
           {b.cards.map((c) => (
             <Section key={c.title} title={c.title}>
               {/* Contingut propi de l'app */}
-              <Card className="prose-lesson p-4 text-[16.5px] leading-relaxed"><div dangerouslySetInnerHTML={{ __html: c.html }} /></Card>
+              <Card className="prose-lesson p-4 text-[16.5px] leading-relaxed"><div dangerouslySetInnerHTML={{ __html: b.id.startsWith("v") ? markEndings(c.html) : c.html }} /></Card>
               <AccentGlossary text={c.html} />
             </Section>
           ))}
@@ -152,7 +153,7 @@ export function BasicLesson({ id }: { id: string }) {
               ))}
             </Card>
           </Section>
-          <div className="mt-5"><Btn block onClick={() => setTab("practica")}>Ara practica ›</Btn></div>
+          <div className="sticky bottom-24 z-10 mt-5"><Btn block className="shadow-lg" onClick={() => setTab("practica")}>Ara practica ›</Btn></div>
         </>
       )}
 
