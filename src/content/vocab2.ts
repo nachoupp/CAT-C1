@@ -2,11 +2,11 @@
 import type { Basic } from "./basics";
 import type { PracticeItem } from "./units";
 
-type W = { ca: string; es: string; ex: string };
+export type W = { ca: string; es: string; ex: string };
 
 const rot = <T,>(a: readonly T[], i: number, n: number): T[] => Array.from({ length: n }, (_, j) => a[(i + 1 + j * 5) % a.length]);
 
-function mk(o: { id: string; n: number; title: string; goal: string; groups: { title: string; words: W[] }[]; tip: string; dictation: string[] }): Basic {
+export function mk(o: { id: string; n: number; title: string; goal: string; groups: { title: string; words: W[] }[]; tip: string; dictation: string[] }): Basic {
   const all = o.groups.flatMap((g) => g.words);
   const items: PracticeItem[] = [];
   all.forEach((w, i) => {

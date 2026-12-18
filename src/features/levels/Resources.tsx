@@ -5,6 +5,8 @@ const GROUPS: { title: string; items: { name: string; href: string; note: string
     { name: "Comprensions orals A1", href: "https://www.auladecatala.com/comprensions-orals-a1/", note: "Àudios curts amb preguntes." },
     { name: "Comprensions lectores A1", href: "https://www.auladecatala.com/comprensions-lectores-a1/", note: "Textos breus amb activitats." },
     { name: "Recursos per aprendre català", href: "https://www.auladecatala.com/catala-inicial/recursos/", note: "Materials per a alumnat acabat d'arribar." },
+    { name: "Viure a Catalunya. Vocabulari en imatges (PDF)", href: "https://projectes.xtec.cat/aula-acollida/wp-content/uploads/usu59/2025/09/Viure-a-Catalunya.-Vocabulari-en-imatges.pdf", note: "Vocabulari il·lustrat per temes (Generalitat, 2024), per mirar i repassar." },
+    { name: "Viure a les Illes Balears. Vocabulari en imatges", href: "https://caib.es/webgoib/vols-aprendre-catal%C3%A0-", note: "L'edició de les Illes (Institut d'Estudis Baleàrics): descarrega'n el PDF." },
     { name: "Exercicis de vocabulari", href: "https://ca.ver-taal.com/vocabulari.htm", note: "Vocabulari per temes amb exercicis." }
   ] },
   { title: "Diccionaris i consulta", items: [
@@ -39,7 +41,7 @@ export default function Resources() {
           </Card>
         </section>
       ))}
-      <Note>Els enllaços de l'A1 provenen d'Aula de català (auladecatala.com), amb llicència Creative Commons Reconeixement–NoComercial 4.0. L'app només els enllaça; el contingut és dels seus autors.</Note>
+      <Note>«Viure a Catalunya. Vocabulari en imatges» © Generalitat de Catalunya, Departament de Cultura (llicència CC BY-NC-ND 4.0): només l'enllacem, no n'hem adaptat el contingut; les lliçons L17–L26 són d'elaboració pròpia. Els enllaços de l'A1 provenen d'Aula de català (auladecatala.com), amb llicència Creative Commons Reconeixement–NoComercial 4.0. L'app només els enllaça; el contingut és dels seus autors.</Note>
     </Page>
   );
 }

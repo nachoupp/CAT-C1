@@ -39,7 +39,7 @@ export const LEVELS: LevelDef[] = [
     lessons: [
       L("p1", "P1 · La frase i el punt"), L("p2", "P2 · La coma: llistes i vocatius"), L("a1", "A1 · Síl·labes i síl·laba tònica"), L("a2", "A2 · Les agudes"), L("a3", "A3 · Les planes"),
       L("g1", "G1 · Pronoms febles: el mapa"), L("g2", "G2 · Complement directe"),
-      L("l12", "L12 · La salut i el metge"), L("l13", "L13 · Viatges i allotjament"), L("l15", "L15 · Oci, esport i cultura"), L("v1", "V1 · Present: verbs regulars"), L("v2", "V2 · Present: verbs irregulars"),
+      L("l12", "L12 · La salut i el metge"), L("l13", "L13 · Viatges i allotjament"), L("l15", "L15 · Oci, esport i cultura"), L("l17", "L17 · Transports i carretera"), L("l18", "L18 · El parc, el camp i la muntanya"), L("l19", "L19 · El mar, la platja i el port"), L("l20", "L20 · Dormitori, bany i cuina"), L("l21", "L21 · Compres: roba, ferreteria i electrònica"), L("l22", "L22 · Cafeteria, restaurant i taula"), L("l23", "L23 · Fruites, verdures, carns, peix i pa"), L("l25", "L25 · Esports, colors i hores"), L("l26", "L26 · Àpats, festes i frases d'ús corrent"), L("v1", "V1 · Present: verbs regulars"), L("v2", "V2 · Present: verbs irregulars"),
       L("r4", "R4 · Lectura: Un dia a la platja"), L("r5", "R5 · Lectura: Un correu d'invitació"), L("r6", "R6 · Lectura: Una notícia curta"),
     ],
     units: [],
@@ -50,7 +50,7 @@ export const LEVELS: LevelDef[] = [
     lessons: [
       L("p3", "P3 · Incisos i relatives"), L("p4", "P4 · Connectors i subordinades"), L("p5", "P5 · Punt i coma i dos punts"), L("p6", "P6 · ?, ! i punts suspensius"),
       L("a4", "A4 · Esdrúixoles i canvis"), L("a5", "A5 · Accent obert i tancat"), L("g3", "G3 · Complement indirecte"), L("g4", "G4 · Hi i en"),
-      L("b1", "B1 · Adverbis i connectors castellans"), L("l14", "L14 · La feina i l'oficina"), L("l16", "L16 · Medi ambient i tecnologia"), L("e1", "E1 · Connectors"), L("e3", "E3 · Per i per a"), L("v3", "V3 · Perfet i participis"), L("v4", "V4 · Imperfet i plusquamperfet"), L("v5", "V5 · Futur i condicional"), L("v6", "V6 · Imperatiu"), L("v9", "V9 · Gerundi i perífrasis"),
+      L("b1", "B1 · Adverbis i connectors castellans"), L("l14", "L14 · La feina i l'oficina"), L("l16", "L16 · Medi ambient i tecnologia"), L("l24", "L24 · Serveis públics, urgències i neteja"), L("e1", "E1 · Connectors"), L("e3", "E3 · Per i per a"), L("v3", "V3 · Perfet i participis"), L("v4", "V4 · Imperfet i plusquamperfet"), L("v5", "V5 · Futur i condicional"), L("v6", "V6 · Imperatiu"), L("v9", "V9 · Gerundi i perífrasis"),
     ],
     units: [],
     soon: ["Lectures i escoltes B1"],
