@@ -22,6 +22,7 @@ import Speak, { UnitSpeak } from "./features/speak/Speak";
 import OralTimer from "./features/speak/OralTimer";
 import OralCoachPage from "./features/speak/OralCoach";
 import Conversa from "./features/speak/Conversa";
+import Guiada from "./features/speak/Guiada";
 import Tutor from "./features/tutor/Tutor";
 import Scan from "./features/write/Scan";
 import { ListeningRun, Dictation } from "./features/practice/Listen";
@@ -100,6 +101,7 @@ function screen(route: string): ReactNode {
     case "oral": return <OralTimer />;
     case "escolta": return <OralCoachPage />;
     case "conversa": return <Conversa />;
+    case "guiada": return <Guiada />;
     case "profe": return <Tutor />;
     case "escaneja": return <Scan />;
     default: return <Route />;

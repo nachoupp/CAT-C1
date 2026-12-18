@@ -41,6 +41,7 @@ export function PracticeSections() {
 
       <Section title="Parlar">
         <List>
+          <Row left={<Icon tone="oral">☺</Icon>} title="Conversa guiada" detail="Tries què dius entre respostes suggerides, amb àudio i traducció. 12 situacions, de A1 a B1" to="guiada" />
           <Row left={<Icon tone="oral">💬</Icon>} title="Conversa en veu" detail="Parles amb el micro, t'respon amb veu i al final et corregeix" to="conversa" />
           <Row left={<Icon tone="oral">🎙</Icon>} title="Grava't i et corregeixo" detail="L'app t'escolta i et corregeix l'oral com a l'examen" to="escolta" />
           <Row left={<Icon tone="oral">◉</Icon>} title="Parla amb l'interlocutor" detail="4 situacions d'examen amb avaluació" to="parla" />
