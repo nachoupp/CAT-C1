@@ -15,7 +15,7 @@ export default function Audios() {
     if (on) award("practice", "comprensio");
   };
   return (
-    <Page title="Àudios" subtitle="Escoltes de pràctica, dictats i els àudios oficials, tot amb el reproductor de l'app." back={{ to: "ruta", label: "Ruta" }}>
+    <Page title="Àudios" subtitle="Escoltes de pràctica, dictats i els àudios oficials, tot amb el reproductor de l'app." back={{ to: "practica", label: "Practica" }}>
       <Section title="Escoltes de pràctica (tipus Àrea 1)">
         <ListeningList />
       </Section>

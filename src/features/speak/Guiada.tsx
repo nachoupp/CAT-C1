@@ -25,7 +25,7 @@ export default function Guiada() {
   const [d, setD] = useState<Dialog | null>(null);
   if (!d) {
     return (
-      <Page wide title="Conversa guiada" subtitle="L'interlocutor parla i tu tries què dius. Respostes suggerides, traducció i àudio." back={{ to: "ruta", label: "Ruta" }}>
+      <Page wide title="Conversa guiada" subtitle="L'interlocutor parla i tu tries què dius. Respostes suggerides, traducció i àudio." back={{ to: "practica", label: "Practica" }}>
         {(["A1", "A2", "B1"] as const).map((lv) => (
           <Section key={lv} title={`Nivell ${lv}`}>
             <div className="grid gap-3 sm:grid-cols-2">

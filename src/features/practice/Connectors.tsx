@@ -6,7 +6,7 @@ import { award } from "../../lib/store";
 import { shuffle } from "../../lib/text";
 import { TapText } from "../../components/TapText";
 
-const back = { to: "ruta", label: "Ruta" };
+const back = { to: "practica", label: "Practica" };
 const REG = { F: "formal", N: "neutre", O: "oral" } as const;
 type Mode = "llista" | "targetes" | "practica";
 

@@ -45,7 +45,7 @@ export default function Account() {
   const [pass, setPass] = useState("");
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
-  const back = { to: "perfil", label: "Perfil" };
+  const back = { to: "jo", label: "Jo" };
 
   if (!supabase) return <Page title="Compte" back={back}><Note>Els comptes no estan configurats en aquest servidor.</Note></Page>;
   if (current) return <Page title="Compte" back={back}><Card className="p-4">Has entrat com a <b>{current}</b>. El progrés es desa automàticament.</Card><div className="mt-4"><Btn onClick={() => go("ruta")}>Torna a la ruta</Btn></div></Page>;

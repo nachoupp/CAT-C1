@@ -15,7 +15,7 @@ export default function Checkpoint({ id }: { id: string }) {
     return shuffle(pool).slice(0, cp.units.length > 3 ? 20 : 15);
   }, [cp]);
   const [res, setRes] = useState<ItemResult[] | null>(null);
-  const back = { to: "ruta", label: "Ruta" };
+  const back = { to: "ruta", label: "Aprèn" };
   if (!cp || items.length < 5) return <Page title="Control" back={back}><Note>Aquest control encara no té contingut.</Note></Page>;
   if (!res) {
     return (

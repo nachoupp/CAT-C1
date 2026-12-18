@@ -106,7 +106,7 @@ export function BasicLesson({ id }: { id: string }) {
     autoRef.current = false; setAuto(false);
   };
   const done = useStore((s) => (b ? basicDone(s, b.id) : false));
-  if (!b) return <Page title="No trobada" back={{ to: "ruta", label: "Ruta" }}><Note>Aquesta lliçó no existeix.</Note></Page>;
+  if (!b) return <Page title="No trobada" back={{ to: "ruta", label: "Aprèn" }}><Note>Aquesta lliçó no existeix.</Note></Page>;
   const next = LIST[i + 1];
 
   function finish(ok: number, total: number) {
@@ -117,7 +117,7 @@ export function BasicLesson({ id }: { id: string }) {
   }
 
   return (
-    <Page title={`${pre}${b.n} · ${b.title}`} subtitle={b.goal} back={isL || isR ? { to: "nivells", label: "Nivells" } : isG ? { to: "gramatica", label: "Gramàtica" } : { to: "ruta", label: "Ruta" }}>
+    <Page title={`${pre}${b.n} · ${b.title}`} subtitle={b.goal} back={isL || isR ? { to: "nivells", label: "Nivells" } : isG ? { to: "gramatica", label: "Gramàtica" } : { to: "ruta", label: "Aprèn" }}>
       <Segmented value={tab} onChange={(v) => setTab(v as Tab)} options={[{ value: "apren", label: "1 · Aprèn" }, { value: "practica", label: "2 · Practica" }, { value: "dictat", label: "3 · Dictat" }]} />
       {done && <div className="mt-3"><Pill tone="good">Lliçó feta</Pill></div>}
 
@@ -198,7 +198,7 @@ export function GrammarCourse() {
     { title: "Formes verbals", intro: "Deu lliçons: present, perfet, imperfet, futur, imperatiu, subjuntiu, gerundi i formes de les Illes.", pre: "V", list: VERBS },
   ];
   return (
-    <Page title="Gramàtica a fons" subtitle="Explicació de professor, molts exemples i exercicis. Inclou les formes verbals." back={{ to: "ruta", label: "Ruta" }}>
+    <Page title="Gramàtica a fons" subtitle="Explicació de professor, molts exemples i exercicis. Inclou les formes verbals." back={{ to: "practica", label: "Practica" }}>
       {blocks.map((bl) => {
         const done = bl.list.filter((b) => basicDone(s, b.id)).length;
         return (

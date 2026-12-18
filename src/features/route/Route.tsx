@@ -1,64 +1,17 @@
-import { Page, Card, Btn, Pill } from "../../components/ui";
+import { Page, Card, Pill } from "../../components/ui";
 import { useStore } from "../../lib/store";
 import { UNITS, CHECKPOINTS, PHASES, STEPS } from "../../content/units";
-import { level, totalXp, weekStreak, weekStart, activeDays, WEEK_GOAL } from "../../lib/game";
-import { addDays, isoDate } from "../../lib/dates";
-import { dueErrors } from "../../lib/notebook";
 import { go } from "../../lib/router";
-import { nextStep, stepDone, unitPassed, unitUnlocked, checkpointUnlocked } from "./progress";
-import { BasicsPhase, nextBasic } from "../basics/Basics";
-import { BASICS } from "../../content/basics";
+import { stepDone, unitPassed, unitUnlocked, checkpointUnlocked } from "./progress";
+import { BasicsPhase } from "../basics/Basics";
 import { LEVELS } from "../../content/levels";
 import { basicDone } from "../basics/Basics";
-import { PracticeSections } from "../practice/Practice";
-
-const DAYS = ["Dl", "Dt", "Dc", "Dj", "Dv", "Ds", "Dg"];
 
 export default function Route() {
   const s = useStore((x) => x);
-  const today = isoDate();
-  const lv = level(s);
-  const xp = totalXp(s);
-  const st = weekStreak(s, today);
-  const monday = weekStart(today);
-  const active = new Set(activeDays(s, monday));
-  const nb = nextBasic(s);
-  const nx = nb ? null : nextStep(s);
-  const due = dueErrors(s, today).length;
 
   return (
-    <Page wide title="La teva ruta" subtitle="Tot el camí fins al C1 en un sol lloc: avança per la ruta i entrena habilitats quan vulguis.">
-      <Card className="p-4">
-        <div className="flex items-center gap-4">
-          <div className="relative grid size-16 flex-none place-items-center">
-            <svg viewBox="0 0 36 36" className="absolute inset-0 -rotate-90" aria-hidden>
-              <circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--line)" strokeWidth="3.5" />
-              <circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--gold)" strokeWidth="3.5" strokeLinecap="round" strokeDasharray={`${lv.progress * 97.4} 97.4`} />
-            </svg>
-            <span className="text-[17px] font-bold">{lv.name}</span>
-          </div>
-          <div className="min-w-0 flex-1">
-            <div className="font-semibold tabular">{xp} XP</div>
-            <div className="text-[13.5px] text-muted">
-              {lv.next ? (lv.blockedByCheckpoint ? `Supera el proper control per pujar a ${lv.next.name}` : `${lv.next.xp - xp} XP per arribar a ${lv.next.name}`) : "Nivell màxim"}
-            </div>
-            <div className="mt-2 flex gap-1.5" aria-label={`Aquesta setmana: ${st.thisWeek} de ${WEEK_GOAL} sessions`}>
-              {DAYS.map((d, i) => {
-                const day = addDays(monday, i);
-                const on = active.has(day);
-                return (
-                  <div key={d} className="flex flex-col items-center gap-0.5">
-                    <span className={`grid size-6 place-items-center rounded-full text-[10px] font-bold ${on ? "bg-good text-white" : day === today ? "ring-2 ring-accent" : "bg-line text-muted"}`}>{on ? "✓" : ""}</span>
-                    <span className="text-[10px] text-muted">{d}</span>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-        <div className="mt-3 text-[13.5px] text-muted">Objectiu: {WEEK_GOAL} sessions per setmana · {st.thisWeek}/{WEEK_GOAL} fetes · ratxa de {st.weeks} {st.weeks === 1 ? "setmana" : "setmanes"}</div>
-      </Card>
-
+    <Page wide title="Aprèn" subtitle="El camí de l'A1 al C1: nivells, lliçons i unitats d'examen. Per entrenar habilitats, ves a Practica.">
       <Card className="mt-4 p-4">
         <div className="font-semibold">El camí fins al C1</div>
         <p className="mb-3 text-[13.5px] text-muted">1) Base per nivells · 2) Unitats d'examen · 3) Simulacres a Exàmens · 4) Examen real.</p>
@@ -82,49 +35,6 @@ export default function Route() {
         <span><span className="block font-semibold">Del A1 al C1</span><span className="block text-[13.5px] text-muted">Mapa de nivells i prova de nivell</span></span>
         <span className="text-muted">›</span>
       </button>
-
-      {nb && (
-        <div className="mt-4 overflow-hidden rounded-3xl bg-gradient-to-br from-accent to-sist p-6 text-white shadow-lg">
-          <div className="text-[13px] font-semibold uppercase tracking-wider opacity-85">Sessió d'avui · Fonaments {nb.n} de {BASICS.length}</div>
-          <div className="mt-1 text-[24px] font-bold leading-tight">{nb.title}</div>
-          <div className="mt-0.5 opacity-90">{nb.goal}</div>
-          <button onClick={() => go(`fon-${nb.id}`)} className="mt-4 rounded-xl bg-white px-5 py-3 font-semibold text-accent">Comença · 20 min</button>
-        </div>
-      )}
-      {nx && (
-        <div className="mt-4 overflow-hidden rounded-3xl bg-gradient-to-br from-accent to-sist p-6 text-white shadow-lg">
-          {"unit" in nx ? (
-            <>
-              <div className="text-[13px] font-semibold uppercase tracking-wider opacity-85">Sessió d'avui · Unitat {nx.unit.n}</div>
-              <div className="mt-1 text-[24px] font-bold leading-tight">{nx.step.label}</div>
-              <div className="mt-0.5 opacity-90">{nx.unit.title} · {nx.step.detail}</div>
-              <button onClick={() => go(`unit-${nx.unit.id}-${nx.step.key}`)} className="mt-4 rounded-xl bg-white px-5 py-3 font-semibold text-accent">Comença · 25 min</button>
-            </>
-          ) : (
-            <>
-              <div className="text-[13px] font-semibold uppercase tracking-wider opacity-85">Cap de fase</div>
-              <div className="mt-1 text-[24px] font-bold leading-tight">{nx.checkpoint.title}</div>
-              <div className="mt-0.5 opacity-90">15 preguntes de les unitats {nx.checkpoint.units.join(", ")}. Cal un 60 % per continuar.</div>
-              <button onClick={() => go(`checkpoint-${nx.checkpoint.id}`)} className="mt-4 rounded-xl bg-white px-5 py-3 font-semibold text-accent">Fes el control</button>
-            </>
-          )}
-        </div>
-      )}
-      {!nx && !nb && (
-        <Card className="mt-4 p-4">
-          <div className="font-semibold">Has completat totes les unitats disponibles</div>
-          <p className="text-[14.5px] text-muted">La unitat següent s'està preparant. Mentrestant, repassa el quadern d'errors o fes un simulacre.</p>
-          <div className="mt-3 flex flex-wrap gap-2"><Btn variant="soft" onClick={() => go("quadern")}>Quadern</Btn><Btn variant="soft" onClick={() => go("examens")}>Exàmens</Btn></div>
-        </Card>
-      )}
-
-      {due > 0 && (
-        <button onClick={() => go("repas")} className="mt-3 flex w-full items-center gap-3 rounded-2xl bg-card px-4 py-3 text-left">
-          <span className="grid size-8 place-items-center rounded-lg bg-escr text-sm font-bold text-white">!</span>
-          <span className="flex-1"><span className="font-medium">Repàs d'errors</span><span className="block text-[13.5px] text-muted">{due} errors teus per repassar · 5 min</span></span>
-          <span className="text-xl text-muted">›</span>
-        </button>
-      )}
 
       <BasicsPhase />
 
@@ -180,10 +90,6 @@ export default function Route() {
       ))}
       </div>
 
-      <div className="mt-8 border-t border-line pt-2">
-        <div className="mx-1 mt-3 text-[13px] text-muted">Entrenament lliure: sense nota ni rellotge, per reforçar una habilitat. Per examinar-te de debò, ves a Exàmens.</div>
-        <PracticeSections />
-      </div>
     </Page>
   );
 }

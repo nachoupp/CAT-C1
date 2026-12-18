@@ -33,10 +33,10 @@ function complete(u: Unit, step: StepKey, score?: number) {
 export function UnitHome({ id }: { id: string }) {
   const s = useStore((x) => x);
   const u = UNITS.find((x) => x.id === id);
-  if (!u || !u.content) return <Page title="Unitat no disponible" back={{ to: "ruta", label: "Ruta" }}><Note>Aquesta unitat encara s'està preparant.</Note></Page>;
+  if (!u || !u.content) return <Page title="Unitat no disponible" back={{ to: "ruta", label: "Aprèn" }}><Note>Aquesta unitat encara s'està preparant.</Note></Page>;
   const p = s.units[u.id];
   return (
-    <Page title={`Unitat ${u.n} · ${u.title}`} subtitle={`${u.grammar} · ${u.genre} · ${u.oralTask}`} back={{ to: "ruta", label: "Ruta" }}>
+    <Page title={`Unitat ${u.n} · ${u.title}`} subtitle={`${u.grammar} · ${u.genre} · ${u.oralTask}`} back={{ to: "ruta", label: "Aprèn" }}>
       {!unitUnlocked(s, u) && <Card className="mb-3 bg-warn/15 p-4">Aquesta unitat encara està bloquejada. Pots mirar-la, però et recomano acabar l'anterior.</Card>}
       <List>
         {STEPS.map((x, i) => (

@@ -55,7 +55,7 @@ export function Review() {
   if (k >= queue.length) {
     return (
       <Page title="Repàs fet" back={back}>
-        <Card className="pop space-y-3 p-6 text-center"><div className="text-[44px] font-bold tabular">{ok}/{queue.length}</div><div className="text-muted">Els que has fallat tornaran demà.</div><Btn onClick={() => go("ruta")}>Torna a la ruta</Btn></Card>
+        <Card className="pop space-y-3 p-6 text-center"><div className="text-[44px] font-bold tabular">{ok}/{queue.length}</div><div className="text-muted">Els que has fallat tornaran demà.</div><Btn onClick={() => go("avui")}>Torna a la ruta</Btn></Card>
       </Page>
     );
   }

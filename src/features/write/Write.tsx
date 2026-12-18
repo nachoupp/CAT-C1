@@ -65,7 +65,7 @@ export default function Write() {
 
   const best = history.filter((h) => h.promptId === pid).at(-1);
   return (
-    <Page title="Escriu lliure" subtitle="Redacció tipus Àrea 3 amb píndoles correctores en directe." back={{ to: "ruta", label: "Ruta" }}>
+    <Page title="Escriu lliure" subtitle="Redacció tipus Àrea 3 amb píndoles correctores en directe." back={{ to: "practica", label: "Practica" }}>
       <Card className="space-y-3 p-4">
         <label htmlFor="prompt" className="text-[13px] text-muted">Consigna</label>
         <select id="prompt" value={pid} onChange={(e) => setPid(e.target.value)} className="w-full rounded-xl bg-bg px-3 py-2.5">

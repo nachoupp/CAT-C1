@@ -16,7 +16,7 @@ export default function ExamSim() {
   const [started, setStarted] = useState(false);
   if (!started) {
     return (
-      <Page title="Simulacre Àrea 2" subtitle="Sense correccions fins al final, amb el temps de l'examen." back={{ to: "ruta", label: "Ruta" }}>
+      <Page title="Simulacre Àrea 2" subtitle="Sense correccions fins al final, amb el temps de l'examen." back={{ to: "practica", label: "Practica" }}>
         <Card className="space-y-4 p-4">
           <Segmented value={len} onChange={setLen} options={[{ value: "15", label: "15 preguntes · 20 min" }, { value: "30", label: "30 preguntes · 40 min" }]} />
           <p className="text-[15px] text-muted">Per aprovar l'àrea cal un 60 % (18 de 30). Fes primer les que saps i torna als dubtes al final.</p>
@@ -56,7 +56,7 @@ function Run({ n }: { n: number }) {
   useEffect(() => { if (left <= 0) finish(); });
 
   const opts = useShuffled(items[k]?.options ?? NO_OPTS);
-  const back = { to: "ruta", label: "Ruta" };
+  const back = { to: "practica", label: "Practica" };
   if (done) {
     const ok = items.filter((it, i) => answers[i] === it.answer).length;
     const pct = ok / n;
