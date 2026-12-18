@@ -16,10 +16,10 @@ export function PracticeSections() {
   const due = dueCount(ids, s.cards, today);
   const recent = s.quizzes.slice(-5).reverse();
   return (
-    <>
-      <List>
+    <div className="lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-8">
+      <div className="lg:col-span-2"><List>
         <Row left={<Icon tone="sist">🎓</Icon>} title="Profe IA" detail="Pregunta un dubte, demana exercicis dels teus errors o fes-li corregir una frase" to="profe" />
-      </List>
+      </List></div>
 
       <Section title="Gramàtica i vocabulari">
         <List>
@@ -71,6 +71,6 @@ export function PracticeSections() {
           </List>
         </Section>
       )}
-    </>
+    </div>
   );
 }

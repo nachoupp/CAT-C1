@@ -27,7 +27,7 @@ export default function Route() {
   const due = dueErrors(s, today).length;
 
   return (
-    <Page title="La teva ruta" subtitle="Tot el camí fins al C1 en un sol lloc: avança per la ruta i entrena habilitats quan vulguis.">
+    <Page wide title="La teva ruta" subtitle="Tot el camí fins al C1 en un sol lloc: avança per la ruta i entrena habilitats quan vulguis.">
       <Card className="p-4">
         <div className="flex items-center gap-4">
           <div className="relative grid size-16 flex-none place-items-center">
@@ -84,7 +84,7 @@ export default function Route() {
       </button>
 
       {nb && (
-        <div className="mt-4 overflow-hidden rounded-2xl bg-gradient-to-br from-accent to-sist p-5 text-white">
+        <div className="mt-4 overflow-hidden rounded-3xl bg-gradient-to-br from-accent to-sist p-6 text-white shadow-lg">
           <div className="text-[13px] font-semibold uppercase tracking-wider opacity-85">Sessió d'avui · Fonaments {nb.n} de {BASICS.length}</div>
           <div className="mt-1 text-[24px] font-bold leading-tight">{nb.title}</div>
           <div className="mt-0.5 opacity-90">{nb.goal}</div>
@@ -92,7 +92,7 @@ export default function Route() {
         </div>
       )}
       {nx && (
-        <div className="mt-4 overflow-hidden rounded-2xl bg-gradient-to-br from-accent to-sist p-5 text-white">
+        <div className="mt-4 overflow-hidden rounded-3xl bg-gradient-to-br from-accent to-sist p-6 text-white shadow-lg">
           {"unit" in nx ? (
             <>
               <div className="text-[13px] font-semibold uppercase tracking-wider opacity-85">Sessió d'avui · Unitat {nx.unit.n}</div>
@@ -128,6 +128,7 @@ export default function Route() {
 
       <BasicsPhase />
 
+      <div className="lg:grid lg:grid-cols-2 lg:gap-x-10">
       {PHASES.map((ph) => (
         <section key={ph.n} className="mt-7">
           <h2 className="mx-1 mb-3 flex items-baseline justify-between text-[13px] font-semibold uppercase tracking-wider text-muted">
@@ -177,6 +178,7 @@ export default function Route() {
           {ph.n === 4 && <Milestone text="Examen GOIB · 2 d'octubre (objectiu)" />}
         </section>
       ))}
+      </div>
 
       <div className="mt-8 border-t border-line pt-2">
         <div className="mx-1 mt-3 text-[13px] text-muted">Entrenament lliure: sense nota ni rellotge, per reforçar una habilitat. Per examinar-te de debò, ves a Exàmens.</div>

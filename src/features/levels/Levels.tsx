@@ -20,7 +20,7 @@ export default function Levels() {
   const s = useStore((x) => x);
   const start = startOf(s);
   return (
-    <Page title="Del A1 al C1" subtitle="Un camí per nivells. Pots entrar pel nivell que vulguis: no hi ha bloquejos." back={{ to: "ruta", label: "Ruta" }}>
+    <Page wide title="Del A1 al C1" subtitle="Un camí per nivells. Pots entrar pel nivell que vulguis: no hi ha bloquejos." back={{ to: "ruta", label: "Ruta" }}>
       <Card className="p-4">
         {start ? (
           <div className="flex items-center justify-between gap-3">

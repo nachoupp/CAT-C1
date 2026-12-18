@@ -120,11 +120,11 @@ export default function App() {
       )}
       <GlobalGloss />
       <FloatingDictionary />
-      <nav aria-label="Seccions" className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-[var(--bar)] pb-[env(safe-area-inset-bottom)] backdrop-blur-xl backdrop-saturate-150 print:hidden">
-        <div className="mx-auto grid max-w-[680px] grid-cols-4">
+      <nav aria-label="Seccions" className="pointer-events-none fixed inset-x-0 bottom-0 z-10 px-3 pb-[max(12px,env(safe-area-inset-bottom))] print:hidden">
+        <div className="soft-shadow pointer-events-auto mx-auto grid max-w-[560px] grid-cols-4 gap-1 rounded-[28px] border border-line bg-[var(--bar)] p-1.5 backdrop-blur-xl backdrop-saturate-150">
           {TABS.map((t) => (
             <button key={t.id} onClick={() => go(t.id)} aria-current={tab === t.id ? "page" : undefined}
-              className={`flex flex-col items-center gap-0.5 pt-2 pb-1.5 text-[11px] font-medium ${tab === t.id ? "text-accent" : "text-muted"}`}>
+              className={`flex flex-col items-center gap-0.5 rounded-[22px] pt-2 pb-1.5 text-[11.5px] font-semibold transition ${tab === t.id ? "bg-accent/12 text-accent" : "text-muted"}`}>
               <svg viewBox="0 0 24 24" className="size-6 fill-none stroke-current" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" aria-hidden>{t.icon}</svg>
               {t.label}
             </button>

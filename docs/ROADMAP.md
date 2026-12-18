@@ -76,3 +76,5 @@ Metodologia completa: document «Método Parla C1 · Metodología y hoja de ruta
 ## v6.18 — Lèxic quotidià L17–L26 (transports, natura, platja, casa, compres, restaurant, aliments, serveis, esports/hores, festes i frases) + enllaços als vocabularis en imatges de Catalunya i de les Illes (només enllaç; llicència CC BY-NC-ND)
 
 ## v6.19 — Conversa guiada (12 situacions A1–B1): l'interlocutor parla i tries entre respostes suggerides; traduccions, àudio automàtic i «continua sol» activables (idea de Mondly)
+
+## v6.20 — Look modern: fons amb degradat, targetes més arrodonides amb ombra suau, barra inferior flotant, Ruta/Practica/Nivells en dues columnes en pantalla ampla

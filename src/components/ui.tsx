@@ -2,14 +2,14 @@ import type { ReactNode, ButtonHTMLAttributes } from "react";
 import { useWake } from "../lib/wakelock";
 import { go } from "../lib/router";
 
-export function Page({ title, subtitle, back, children }: { title: string; subtitle?: ReactNode; back?: { to: string; label: string; onClick?: () => void }; children: ReactNode }) {
+export function Page({ title, subtitle, back, children, wide }: { title: string; subtitle?: ReactNode; back?: { to: string; label: string; onClick?: () => void }; children: ReactNode; wide?: boolean }) {
   return (
-    <main className="mx-auto max-w-[680px] px-4 pt-5 pb-28">
+    <main className={`mx-auto px-4 pt-5 pb-32 sm:px-6 ${wide ? "max-w-[720px] lg:max-w-[1120px]" : "max-w-[720px]"}`}>
       <div className="flex min-h-[28px] items-center justify-between gap-2">
         {back ? <button onClick={back.onClick ?? (() => go(back.to))} className="text-accent font-medium">‹ {back.label}</button> : <span />}
         <WakeToggle />
       </div>
-      <h1 className="mt-2 text-[32px] font-bold tracking-tight text-balance">{title}</h1>
+      <h1 className="mt-2 text-[34px] font-extrabold tracking-tight text-balance sm:text-[38px]">{title}</h1>
       {subtitle && <p className="mt-0.5 mb-5 text-[15px] text-muted">{subtitle}</p>}
       {!subtitle && <div className="mb-4" />}
       {children}
@@ -27,7 +27,7 @@ export function Section({ title, children }: { title: string; children: ReactNod
 }
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`overflow-hidden rounded-2xl bg-card ${className}`}>{children}</div>;
+  return <div className={`soft-shadow overflow-hidden rounded-3xl bg-card ${className}`}>{children}</div>;
 }
 
 export function List({ children }: { children: ReactNode }) {
@@ -56,12 +56,12 @@ export function Row({ title, detail, left, right, onClick, to, chevron }: {
 type Variant = "primary" | "soft" | "good" | "bad";
 export function Btn({ variant = "primary", block, className = "", ...p }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant; block?: boolean }) {
   const v: Record<Variant, string> = {
-    primary: "bg-accent text-white",
+    primary: "bg-accent text-white shadow-sm",
     soft: "bg-accent/10 text-accent",
     good: "bg-good text-white",
     bad: "bg-bad text-white"
   };
-  return <button {...p} className={`rounded-xl px-4 py-3 font-semibold transition-opacity disabled:opacity-40 ${v[variant]} ${block ? "w-full" : ""} ${className}`} />;
+  return <button {...p} className={`rounded-2xl px-5 py-3.5 text-[16px] font-semibold transition active:scale-[0.985] disabled:opacity-40 ${v[variant]} ${block ? "w-full" : ""} ${className}`} />;
 }
 
 type Tone = "accent" | "good" | "warn" | "bad" | "muted";
