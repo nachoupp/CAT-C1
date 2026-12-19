@@ -12,7 +12,10 @@ import { rubricPrompt, normalize, type Correction } from "./rubric";
 import { CorrectionCard } from "../route/Unit";
 
 export default function Write() {
-  const [pid, setPid] = useState(WRITING_PROMPTS[0].id);
+  const [pid, setPid] = useState(() => {
+    try { const q = sessionStorage.getItem("parla-c1:write-pid"); sessionStorage.removeItem("parla-c1:write-pid"); if (q && WRITING_PROMPTS.some((w) => w.id === q)) return q; } catch { /* sense sessionStorage */ }
+    return WRITING_PROMPTS[0].id;
+  });
   const [custom, setCustom] = useState({ brief: "", words: 170 as 170 | 250 });
   const p = pid === "custom"
     ? { id: "custom", title: "Consigna pròpia", words: custom.words, minutes: custom.words === 170 ? 40 : 60, exercise: "Consigna pròpia", brief: custom.brief || "Enganxa aquí la consigna oficial." }

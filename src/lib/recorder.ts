@@ -15,6 +15,9 @@ export function useRecorder(maxSeconds = 300, silenceMs = 0) {
   const ctxRef = useRef<AudioContext | null>(null);
   const [state, setState] = useState<RecState>(() => (typeof navigator !== "undefined" && typeof navigator.mediaDevices?.getUserMedia === "function" && typeof MediaRecorder !== "undefined" ? "idle" : "unsupported"));
   const [seconds, setSeconds] = useState(0);
+  /** Volum de la veu en directe (0–1) i si ja s'ha sentit alguna cosa: per pintar l'ona i avisar si no es sent res. */
+  const [level, setLevel] = useState(0);
+  const [heardVoice, setHeardVoice] = useState(false);
   const [blob, setBlob] = useState<Blob | null>(null);
   const [url, setUrl] = useState<string | null>(null);
   /** Motiu concret si la gravació no ha pogut començar (per mostrar-lo a la pantalla, no només en un avís). */
@@ -70,7 +73,7 @@ export function useRecorder(maxSeconds = 300, silenceMs = 0) {
     // Detecció de pausa (VAD senzill): si no hi ha cap navegador compatible, simplement no s'activa.
     let analyser: AnalyserNode | null = null;
     const buf = new Uint8Array(1024);
-    if (silRef.current > 0) {
+    {
       try {
         const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
         if (AC) {
@@ -85,20 +88,25 @@ export function useRecorder(maxSeconds = 300, silenceMs = 0) {
       } catch { analyser = null; }
     }
     let heard = false, lastVoice = Date.now();
+    setLevel(0); setHeardVoice(false);
     timer.current = window.setInterval(() => {
       const now = Date.now();
       const s = Math.floor((now - t0) / 1000);
       setSeconds(s);
       if (s >= maxSeconds) stop();
-      if (analyser && silRef.current > 0 && ctxRef.current?.state === "running") {
+      if (analyser && ctxRef.current?.state === "running") {
         analyser.getByteTimeDomainData(buf);
         let sum = 0;
         for (let i = 0; i < buf.length; i++) { const v = (buf[i] - 128) / 128; sum += v * v; }
-        if (Math.sqrt(sum / buf.length) > 0.035) { heard = true; lastVoice = now; }
-        if (heard && now - lastVoice > silRef.current) stop();
-        else if (!heard && now - t0 > 15000) stop();
+        const rms = Math.sqrt(sum / buf.length);
+        setLevel(Math.min(1, rms * 7));
+        if (rms > 0.035) { if (!heard) setHeardVoice(true); heard = true; lastVoice = now; }
+        if (silRef.current > 0) {
+          if (heard && now - lastVoice > silRef.current) stop();
+          else if (!heard && now - t0 > 15000) stop();
+        }
       }
-    }, 150);
+    }, 90);
   }
 
   function stop() {
@@ -110,9 +118,10 @@ export function useRecorder(maxSeconds = 300, silenceMs = 0) {
     cleanup();
     setBlob(null);
     setSeconds(0);
+    setLevel(0);
     setError(null);
     setState(typeof MediaRecorder === "undefined" ? "unsupported" : "idle");
   }
 
-  return { state, seconds, blob, url, error, start, stop, reset };
+  return { state, seconds, blob, url, error, level, heardVoice, start, stop, reset };
 }

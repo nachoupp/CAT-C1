@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Page, Section, Card, Btn, Pill, Bar, Note } from "../../components/ui";
 import { AudioPlayer } from "../../components/AudioPlayer";
 import { useRecorder } from "../../lib/recorder";
+import { LevelMeter } from "../../components/LevelMeter";
 import { transcribe, SttError } from "../../lib/stt";
 import { analyse, highlight, oralPrompt, normalizeOral, type OralFeedback, type OralMetrics, type Transcript } from "../../lib/oral";
 import { askJSON, AiError } from "../../lib/ai";
@@ -80,6 +81,7 @@ export function OralCoach({ topic, phrases = [], minutes = 3, onDone }: { topic:
         <Card className="flex flex-col items-center gap-3 p-5">
           <div className={`text-[48px] font-bold tracking-tight tabular ${rec.seconds > limit ? "text-warn" : ""}`}>{fmtClock(rec.seconds)}</div>
           <div className="w-full"><Bar value={Math.min(1, rec.seconds / limit)} tone={rec.seconds > limit ? "warn" : "accent"} /></div>
+          <LevelMeter level={rec.level} recording={rec.state === "recording"} seconds={rec.seconds} heard={rec.heardVoice} />
           {rec.state === "recording" ? (
             <button onClick={() => { rec.stop(); setPhase("listening"); }} aria-label="Atura la gravació"
               className="grid h-20 w-20 place-items-center rounded-full bg-bad text-white shadow-lg active:scale-95">

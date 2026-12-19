@@ -17,6 +17,7 @@ import { MatchGame, BarbGame } from "./features/practice/Games";
 import { Connectors } from "./features/practice/Connectors";
 import Audios from "./features/practice/Audios";
 import Write from "./features/write/Write";
+import Taller from "./features/write/Taller";
 import { PaperList, Diagnostic } from "./features/write/Paper";
 import Speak, { UnitSpeak } from "./features/speak/Speak";
 import OralTimer from "./features/speak/OralTimer";
@@ -52,7 +53,7 @@ function tabOf(route: string): string {
   if (route === "repas") return "avui";
   if (route.startsWith("lesson-") || ["quadern", "perfil", "calendari", "compte", "nova-contrasenya"].includes(route)) return "jo";
   if (route.startsWith("habilitat-") || route.startsWith("audio-")) return "practica";
-  if (["dictat", "audios", "test", "test-ia", "simulacre", "joc-frases", "joc-barbarismes", "connectors", "gramatica", "escriu", "fitxes", "fitxa0", "parla", "oral", "escolta", "conversa", "guiada", "profe", "escaneja"].includes(route)) return "practica";
+  if (["dictat", "audios", "test", "test-ia", "simulacre", "joc-frases", "joc-barbarismes", "connectors", "gramatica", "escriu", "escriu-guiat", "fitxes", "fitxa0", "parla", "oral", "escolta", "conversa", "guiada", "profe", "escaneja"].includes(route)) return "practica";
   return TABS.some((t) => t.id === route) ? route : "avui";
 }
 
@@ -94,6 +95,7 @@ function screen(route: string): ReactNode {
     case "audios": return <Audios />;
     case "dictat": return <Dictation />;
     case "escriu": return <Write />;
+    case "escriu-guiat": return <Taller />;
     case "fitxes": return <PaperList />;
     case "fitxa0": return <Diagnostic />;
     case "parla": return <Speak />;

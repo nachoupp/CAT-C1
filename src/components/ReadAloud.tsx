@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useRecorder } from "../lib/recorder";
+import { LevelMeter } from "./LevelMeter";
 import { transcribe, SttError } from "../lib/stt";
 import { diffWords, type Tok } from "../lib/dictation";
 import { askAI, AiError } from "../lib/ai";
@@ -51,6 +52,7 @@ export function ReadAloud({ text, compact }: { text: string; compact?: boolean }
   const score = res ? readScore(res.toks) : 0;
   return (
     <div data-nogloss className={compact ? "space-y-2" : "space-y-2 rounded-2xl bg-bg p-3"}>
+      <LevelMeter level={rec.level} recording={rec.state === "recording"} seconds={rec.seconds} heard={rec.heardVoice} />
       <div className="flex flex-wrap items-center gap-2">
         {rec.state === "recording" ? (
           <button onClick={rec.stop} className="rounded-full bg-bad px-3.5 py-2 text-[13.5px] font-semibold text-white">■ Atura · {rec.seconds}s</button>

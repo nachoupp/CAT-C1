@@ -111,3 +111,5 @@ Metodologia completa: document «Método Parla C1 · Metodología y hoja de ruta
 - `/api/tts` crida el Space de Hugging Face `projecte-aina/matxa-alvocat-tts-ca` amb `@gradio/client` (Olga i Quim, accent balear) com a primera veu, amb ElevenLabs de reserva si tarda més de 22 s o falla.
 - L'app desperta el Space en obrir-se; avisa si s'està despertant i quan sona la reserva; després d'una reserva fa servir ElevenLabs 90 s i torna a provar Aina. L'àudio de reserva no es desa a la memòria cau.
 - Perfil → Veu: Olga, Quim o ElevenLabs.
+
+## v6.28 — Guia d'estructura a la conversa en veu (obrir, desenvolupar, matisar, tancar, esquelet amb IA i valoració de l'estructura), Taller guiat de redacció (pla, parts amb fórmules i connectors, revisió) i ona de recepció del micròfon

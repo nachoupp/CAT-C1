@@ -9,6 +9,8 @@ import { setState, award } from "../../lib/store";
 import { addError } from "../../lib/notebook";
 import { isoDate } from "../../lib/dates";
 import { toast } from "../../lib/toast";
+import { OralGuide } from "./OralGuide";
+import { LevelMeter } from "../../components/LevelMeter";
 
 interface Scenario { id: string; title: string; brief: string }
 const FREE: Scenario = { id: "lliure", title: "Conversa lliure", brief: "Conversa informal però correcta sobre la vida quotidiana, la feina, l'actualitat o qualsevol tema que proposi l'alumna. Si no en proposa cap, comença tu amb una pregunta sobre la seva setmana." };
@@ -29,6 +31,7 @@ interface Report {
   errors?: { dit: string; correcte: string; tipus?: string; explicacio?: string }[];
   mes_natural?: { dit: string; millor: string; per_que?: string }[];
   vocabulari?: { paraula: string; es?: string }[]; consell?: string;
+  estructura?: { obertura?: string; desenvolupament?: string; connectors?: string; tancament?: string; proposta?: string };
 }
 type Phase = "idle" | "listening" | "transcribing" | "thinking" | "speaking" | "analysing";
 const STATUS: Record<Phase, string> = { idle: "Toca el micro i parla", listening: "T'estic escoltant…", transcribing: "Transcrivint…", thinking: "L'interlocutor pensa…", speaking: "L'interlocutor parla…", analysing: "Preparant la correcció…" };
@@ -117,7 +120,7 @@ export default function Conversa() {
       const r = await askJSON<Report>(`Ets professor de català (nivell C1, examen oral del GOIB, Illes Balears; accepta les formes balears normatives) i corregeixes una conversa oral transcrita automàticament. La transcripció pot haver "arreglat" errors: no t'inventis errors que no es vegin al text; i no comptis la puntuació com a error oral.
 Només avalua les intervencions de l'ALUMNA, tenint en compte el context de l'INTERLOCUTOR.
 ${dialog.slice(-6000)}
-Respon NOMÉS amb JSON: {"valoracio":"2-3 frases en castellà sobre com ho ha fet","nivell":"nivell orientatiu (B1, B2, C1…)","punts_forts":["2-3 coses que ha fet bé, en castellà"],"errors":[{"dit":"fragment exacte que ha dit","correcte":"forma correcta","tipus":"gramàtica / lèxic / castellanisme / pronom / preposició / verb…","explicacio":"per què és incorrecte, en castellà, indicant si la forma no existeix o s'usa en una altra estructura o temps"}],"mes_natural":[{"dit":"frase correcta però poc natural o gens C1","millor":"alternativa més idiomàtica o de nivell C1","per_que":"breu, en castellà"}],"vocabulari":[{"paraula":"paraula o locució útil que podria haver usat","es":"significat"}],"consell":"un únic consell per a la propera conversa, en castellà"}
+Respon NOMÉS amb JSON: {"valoracio":"2-3 frases en castellà sobre com ho ha fet","nivell":"nivell orientatiu (B1, B2, C1…)","punts_forts":["2-3 coses que ha fet bé, en castellà"],"errors":[{"dit":"fragment exacte que ha dit","correcte":"forma correcta","tipus":"gramàtica / lèxic / castellanisme / pronom / preposició / verb…","explicacio":"per què és incorrecte, en castellà, indicant si la forma no existeix o s'usa en una altra estructura o temps"}],"mes_natural":[{"dit":"frase correcta però poc natural o gens C1","millor":"alternativa més idiomàtica o de nivell C1","per_que":"breu, en castellà"}],"vocabulari":[{"paraula":"paraula o locució útil que podria haver usat","es":"significat"}],"estructura":{"obertura":"ha saludat/presentat-se bé? 1 frase en castellà","desenvolupament":"va donar motiu i exemple o només opinions? 1 frase","connectors":"quins connectors ha usat i quins li van faltar","tancament":"ha tancat o acomiadat? què podria dir","proposta":"una resposta model de 3-4 frases en català a una de les seves intervencions més fluixes"},"consell":"un únic consell per a la propera conversa, en castellà"}
 Màxim 8 errors, 4 millores de naturalitat i 5 paraules.`, { timeoutMs: 60000 });
       setReport(r);
       const today = isoDate();
@@ -143,6 +146,7 @@ Màxim 8 errors, 4 millores de naturalitat i 5 paraules.`, { timeoutMs: 60000 })
   return (
     <Page title={sc.title} subtitle="Conversa en veu" back={{ to: "practica", label: "Practica" }}>
       <div className="space-y-2.5 pb-44">
+        {!report && <OralGuide userTurns={turns.filter((t) => t.role === "user").length} lastQuestion={[...turns].reverse().find((t) => t.role === "assistant")?.content ?? ""} formal={sc.id === "feina" || sc.id === "ajunt"} />}
         {turns.map((t, i) => (
           <div key={i} className={`flex ${t.role === "user" ? "justify-end" : "justify-start"}`}>
             <div className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-[15.5px] leading-snug ${t.role === "user" ? "bg-accent text-white" : "bg-card"}`}>
@@ -158,6 +162,7 @@ Màxim 8 errors, 4 millores de naturalitat i 5 paraules.`, { timeoutMs: 60000 })
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg/95 px-4 pb-6 pt-3 backdrop-blur">
         <div className="mx-auto max-w-xl space-y-2">
           <div className="text-center text-[13.5px] text-muted tabular">{STATUS[phase]}{phase === "listening" ? (rec.state === "recording" ? ` · ${rec.seconds} s` : " · obrint el micròfon…") : ""}</div>
+          <LevelMeter level={rec.level} recording={rec.state === "recording"} seconds={rec.seconds} heard={rec.heardVoice} />
           {(rec.error || sttErr) && <div role="alert" className="rounded-xl bg-bad/10 p-3 text-[14px] text-bad">{rec.error ?? sttErr}</div>}
           <div className="flex items-center justify-center gap-3">
             {!report && (
@@ -210,6 +215,16 @@ function ReportView({ r }: { r: Report }) {
               {e.per_que && <div className="text-[13px] text-muted">{e.per_que}</div>}
             </div>
           ))}
+        </Card>
+      )}
+      {r.estructura && (
+        <Card className="space-y-1.5 p-4 text-[14.5px]">
+          <div className="text-[13px] font-semibold uppercase tracking-wider text-muted">Estructura de la conversa</div>
+          {r.estructura.obertura && <div><b>Obrir:</b> {r.estructura.obertura}</div>}
+          {r.estructura.desenvolupament && <div><b>Desenvolupar:</b> {r.estructura.desenvolupament}</div>}
+          {r.estructura.connectors && <div><b>Connectors:</b> {r.estructura.connectors}</div>}
+          {r.estructura.tancament && <div><b>Tancar:</b> {r.estructura.tancament}</div>}
+          {r.estructura.proposta && <div className="rounded-xl bg-accent/10 p-3"><b>Model:</b> {r.estructura.proposta} <button className="text-[12px] text-accent" onClick={() => void playText(r.estructura!.proposta!)} aria-label="Escolta el model">▶</button></div>}
         </Card>
       )}
       {(r.vocabulari ?? []).length > 0 && (

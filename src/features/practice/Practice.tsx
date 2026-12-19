@@ -11,7 +11,7 @@ const SKILLS = [
   { id: "escoltar", title: "Escoltar", icon: "♪", tone: "bg-comp", detail: "Àudios oficials, escoltes i dictats" },
   { id: "parlar", title: "Parlar", icon: "💬", tone: "bg-oral", detail: "Conversa guiada, conversa en veu i oral amb rellotge" },
   { id: "llegir", title: "Llegir", icon: "📖", tone: "bg-sist", detail: "Lectures amb àudio i comprensió lectora" },
-  { id: "escriure", title: "Escriure", icon: "✎", tone: "bg-escr", detail: "Redaccions amb correcció, escaneig i fitxes en paper" },
+  { id: "escriure", title: "Escriure", icon: "✎", tone: "bg-escr", detail: "Taller guiat, redaccions amb correcció, escaneig i fitxes" },
   { id: "gramatica", title: "Gramàtica i vocabulari", icon: "Aa", tone: "bg-accent", detail: "Repàs espaiat, jocs, connectors i gramàtica a fons" }
 ] as const;
 
@@ -88,6 +88,7 @@ export function Skill({ id }: { id: string }) {
     body = (
       <>
         <List>
+          <Row left={<Icon tone="escr">☰</Icon>} title="Taller guiat" detail="Pas a pas: planifica, escriu cada part amb fórmules i connectors, revisa i corregeix" to="escriu-guiat" />
           <Row left={<Icon tone="escr">✎</Icon>} title="Escriu lliure" detail="Consignes tipus examen o la teva, amb guia d'estil i correcció en directe" to="escriu" />
           <Row left={<Icon tone="escr">⌗</Icon>} title="Escaneja i corregeix" detail="Foto d'un text a mà o imprès: el llegeixo i el corregeixo" to="escaneja" />
         </List>
