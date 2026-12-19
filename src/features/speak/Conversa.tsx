@@ -42,6 +42,7 @@ export default function Conversa() {
   const [hands, setHands] = useState(false);
   const handsRef = useRef(false);
   const [report, setReport] = useState<Report | null>(null);
+  const [sttErr, setSttErr] = useState<string | null>(null);
   const ignore = useRef(false);
   const handled = useRef(true);
   const alive = useRef(true);
@@ -57,7 +58,7 @@ export default function Conversa() {
   useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" }); }, [turns, phase]);
 
   function listen() {
-    ignore.current = false; handled.current = false;
+    ignore.current = false; handled.current = false; setSttErr(null);
     setPhase("listening");
     void rec.start();
   }
@@ -85,7 +86,7 @@ export default function Conversa() {
 
   // Quan acaba la gravació: transcriu → afegeix el teu torn → respon la IA.
   useEffect(() => {
-    if (rec.state === "denied") { toast("No hi ha permís per al micròfon. Activa'l als ajustos del navegador."); setPhase("idle"); return; }
+    if (rec.state === "denied" || rec.state === "unsupported" || (rec.state === "idle" && rec.error)) { setPhase("idle"); return; }
     if (rec.state !== "done" || !rec.blob || handled.current || ignore.current) return;
     handled.current = true;
     const blob = rec.blob;
@@ -97,7 +98,8 @@ export default function Conversa() {
         push({ role: "user", content: t.text.trim() });
         await aiTurn();
       } catch (e) {
-        toast(e instanceof SttError ? e.message : "No s'ha pogut transcriure.");
+        const msg = e instanceof SttError ? e.message : "No s'ha pogut transcriure.";
+        toast(msg); setSttErr(msg);
         if (alive.current) { if (handsRef.current && e instanceof SttError && /No s'ha sentit/.test(e.message)) listen(); else setPhase("idle"); }
       }
     })();
@@ -155,7 +157,8 @@ Màxim 8 errors, 4 millores de naturalitat i 5 paraules.`, { timeoutMs: 60000 })
 
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg/95 px-4 pb-6 pt-3 backdrop-blur">
         <div className="mx-auto max-w-xl space-y-2">
-          <div className="text-center text-[13.5px] text-muted tabular">{STATUS[phase]}{phase === "listening" ? ` · ${rec.seconds} s` : ""}</div>
+          <div className="text-center text-[13.5px] text-muted tabular">{STATUS[phase]}{phase === "listening" ? (rec.state === "recording" ? ` · ${rec.seconds} s` : " · obrint el micròfon…") : ""}</div>
+          {(rec.error || sttErr) && <div role="alert" className="rounded-xl bg-bad/10 p-3 text-[14px] text-bad">{rec.error ?? sttErr}</div>}
           <div className="flex items-center justify-center gap-3">
             {!report && (
               <button onClick={() => (phase === "listening" ? rec.stop() : phase === "speaking" ? stopTalking() : listen())} disabled={busy && phase !== "speaking"}

@@ -17,6 +17,8 @@ export function useRecorder(maxSeconds = 300, silenceMs = 0) {
   const [seconds, setSeconds] = useState(0);
   const [blob, setBlob] = useState<Blob | null>(null);
   const [url, setUrl] = useState<string | null>(null);
+  /** Motiu concret si la gravació no ha pogut començar (per mostrar-lo a la pantalla, no només en un avís). */
+  const [error, setError] = useState<string | null>(null);
   const rec = useRef<MediaRecorder | null>(null);
   const stream = useRef<MediaStream | null>(null);
   const timer = useRef<number | null>(null);
@@ -31,11 +33,20 @@ export function useRecorder(maxSeconds = 300, silenceMs = 0) {
   useEffect(() => () => { cleanup(); if (url) URL.revokeObjectURL(url); }, [url]);
 
   async function start() {
-    if (state === "unsupported") return;
+    setError(null);
+    if (state === "unsupported" || typeof navigator.mediaDevices?.getUserMedia !== "function" || typeof MediaRecorder === "undefined") {
+      setState("unsupported");
+      setError("Aquest navegador no deixa gravar. Obre l'app directament a Chrome o Safari (no dins de WhatsApp, Instagram o una altra app).");
+      return;
+    }
     setState("asking");
     try {
       stream.current = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
-    } catch {
+    } catch (e) {
+      const name = (e as { name?: string })?.name ?? "";
+      if (name === "NotFoundError" || name === "OverconstrainedError") { setError("No es troba cap micròfon en aquest dispositiu."); setState("idle"); return; }
+      if (name === "NotReadableError" || name === "AbortError") { setError("El micròfon està ocupat per una altra app (trucada, gravadora, Meet…). Tanca-la i torna-ho a provar."); setState("idle"); return; }
+      setError("No hi ha permís per al micròfon. Activa'l als ajustos del navegador per a aquesta web i torna a carregar la pàgina.");
       setState("denied");
       return;
     }
@@ -65,6 +76,8 @@ export function useRecorder(maxSeconds = 300, silenceMs = 0) {
         if (AC) {
           const ctx = new AC();
           ctxRef.current = ctx;
+          // Als mòbils l'AudioContext pot començar aturat: sense resume() el detector no sent res i talla als 15 s.
+          void ctx.resume().catch(() => undefined);
           analyser = ctx.createAnalyser();
           analyser.fftSize = 1024;
           ctx.createMediaStreamSource(stream.current).connect(analyser);
@@ -77,7 +90,7 @@ export function useRecorder(maxSeconds = 300, silenceMs = 0) {
       const s = Math.floor((now - t0) / 1000);
       setSeconds(s);
       if (s >= maxSeconds) stop();
-      if (analyser && silRef.current > 0) {
+      if (analyser && silRef.current > 0 && ctxRef.current?.state === "running") {
         analyser.getByteTimeDomainData(buf);
         let sum = 0;
         for (let i = 0; i < buf.length; i++) { const v = (buf[i] - 128) / 128; sum += v * v; }
@@ -97,8 +110,9 @@ export function useRecorder(maxSeconds = 300, silenceMs = 0) {
     cleanup();
     setBlob(null);
     setSeconds(0);
+    setError(null);
     setState(typeof MediaRecorder === "undefined" ? "unsupported" : "idle");
   }
 
-  return { state, seconds, blob, url, start, stop, reset };
+  return { state, seconds, blob, url, error, start, stop, reset };
 }
