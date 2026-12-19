@@ -5,7 +5,7 @@ import { checkText, applyFix, type LtMatch } from "../lib/languagetool";
 import { setState } from "../lib/store";
 import { addError } from "../lib/notebook";
 import { isoDate } from "../lib/dates";
-import { countWords } from "../lib/text";
+import { countWords, zeroBelow } from "../lib/text";
 import { go } from "../lib/router";
 import { StyleGuide } from "./StyleGuide";
 
@@ -14,8 +14,8 @@ import { StyleGuide } from "./StyleGuide";
  * 1) detector propi a cada tecla (sense connexió), 2) LanguageTool quan pares 2 segons.
  * Quan acceptes una correcció, l'error passa al quadern.
  */
-export function LiveEditor({ id, value, onChange, rows = 12, target, placeholder }: {
-  id: string; value: string; onChange: (v: string) => void; rows?: number; target?: number; placeholder?: string;
+export function LiveEditor({ id, value, onChange, rows = 12, target, placeholder, genre }: {
+  id: string; value: string; onChange: (v: string) => void; rows?: number; target?: number; placeholder?: string; genre?: string;
 }) {
   const hits = useMemo(() => detect(value), [value]);
   const [lt, setLt] = useState<LtMatch[]>([]);
@@ -58,11 +58,11 @@ export function LiveEditor({ id, value, onChange, rows = 12, target, placeholder
   const total = hits.length + lt.length;
   return (
     <div className="space-y-3">
-      <StyleGuide target={target} value={value} onInsert={(t) => onChange(value + (value && !/[\s\n]$/.test(value) ? " " : "") + t + (/[,:]$/.test(t) ? "\n" : " "))} />
+      <StyleGuide target={target} genre={genre} value={value} onInsert={(t) => onChange(value + (value && !/[\s\n]$/.test(value) ? " " : "") + t + (/[,:]$/.test(t) ? "\n" : " "))} />
       <textarea id={id} aria-label="El teu text" rows={rows} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder ?? "Escriu aquí…"}
         spellCheck={false} className="w-full resize-y rounded-xl bg-bg p-3 text-[17px] leading-relaxed" />
       <div className="flex items-center justify-between text-[13.5px] text-muted tabular">
-        <span>{target ? <><b className={n >= target * 0.9 && n <= target * 1.15 ? "text-good" : "text-fg"}>{n}</b> / {target} paraules</> : `${n} paraules`}</span>
+        <span>{target ? <><b className={n >= target * 0.9 && n <= target * 1.15 ? "text-good" : "text-fg"}>{n}</b> / {target} paraules{zeroBelow(target) && n > 0 && n < zeroBelow(target)! ? <span className="text-bad"> · menys de {zeroBelow(target)} = 0 punts</span> : null}</> : `${n} paraules`}</span>
         <span>{ltState === "busy" ? "Revisant…" : ltState === "off" ? "Corrector en línia no disponible" : total ? `${total} ${total === 1 ? "suggeriment" : "suggeriments"}` : n > 3 ? "Cap error detectat" : ""}</span>
       </div>
       {total > 0 && (

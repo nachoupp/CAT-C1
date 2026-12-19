@@ -26,7 +26,7 @@ export const ROLEPLAYS = roleplaysJson as Roleplay[];
 export const DIAGNOSTIC = diagJson as DiagnosticItem[];
 
 export const LINKS = {
-  goibExams: "https://www.caib.es/webgoib/es/w/nivell-b2.-proves-de-convocat%C3%B2ries-anteriors-des-del-2020-1",
+  goibExams: "https://www.iebalearics.org/es/nivel-c1-pruebas-de-convocatorias-anteriores-desde-2020/",
   goibCalendar: "https://www.caib.es/webgoib/ca/-/proves-de-llengua-catalana-de-2027-previsi%C3%B3",
   diec: "https://dlc.iec.cat/",
   dcvb: "https://dcvb.iec.cat/",

@@ -69,7 +69,15 @@ export default function Write() {
       <Card className="space-y-3 p-4">
         <label htmlFor="prompt" className="text-[13px] text-muted">Consigna</label>
         <select id="prompt" value={pid} onChange={(e) => setPid(e.target.value)} className="w-full rounded-xl bg-bg px-3 py-2.5">
-          {WRITING_PROMPTS.map((w) => <option key={w.id} value={w.id}>{w.title} · {w.words} paraules</option>)}
+          <optgroup label="Exàmens oficials GOIB 2020-2024">
+            {WRITING_PROMPTS.filter((w) => w.official && !w.reserved).map((w) => <option key={w.id} value={w.id}>{w.title} · {w.words}</option>)}
+          </optgroup>
+          <optgroup label="Exàmens 2025-2026 (millor per als simulacres)">
+            {WRITING_PROMPTS.filter((w) => w.official && w.reserved).map((w) => <option key={w.id} value={w.id}>{w.title} · {w.words}</option>)}
+          </optgroup>
+          <optgroup label="Consignes Parla">
+            {WRITING_PROMPTS.filter((w) => !w.official).map((w) => <option key={w.id} value={w.id}>{w.title} · {w.words} paraules</option>)}
+          </optgroup>
           <option value="custom">Consigna pròpia (p. ex. d'un examen oficial)</option>
         </select>
         {pid === "custom" && (
@@ -78,15 +86,16 @@ export default function Write() {
             <select aria-label="Extensió" value={custom.words} onChange={(e) => setCustom({ ...custom, words: +e.target.value as 170 | 250 })} className="rounded-xl bg-bg px-3 py-2"><option value={170}>170 paraules</option><option value={250}>250 paraules</option></select>
           </div>
         )}
-        <div className="flex flex-wrap gap-1.5"><Pill>{p.exercise}</Pill><Pill tone="muted">{p.words} paraules · {p.minutes} min</Pill>{best && <Pill tone={best.score >= 60 ? "good" : "warn"}>Última nota: {best.score}</Pill>}</div>
+        <div className="flex flex-wrap gap-1.5"><Pill>{p.exercise}</Pill><Pill tone="muted">{p.words} paraules · {p.minutes} min</Pill>{"source" in p && p.source && <Pill tone="muted">Examen oficial · {p.source}</Pill>}{best && <Pill tone={best.score >= 60 ? "good" : "warn"}>Última nota: {best.score}</Pill>}</div>
         <p>{p.brief}</p>
+        {"official" in p && p.official && <p className="text-[12.5px] text-muted">Consigna resumida de l'examen oficial. L'enunciat original (amb imatges i titulars) és a la carpeta Exàmens.</p>}
       </Card>
 
       <Card className="mt-3 space-y-3 p-4">
         <div className="flex items-center justify-between"><span className="font-medium">El teu text</span>
           <button className={`text-[14px] font-semibold tabular ${left !== null && left < 300 ? "text-bad" : "text-accent"}`} onClick={() => setLeft(left === null ? p.minutes * 60 : null)}>{left === null ? `Rellotge ${p.minutes}:00` : fmtClock(left)}</button>
         </div>
-        <LiveEditor id="draft" value={draft} onChange={setDraft} target={p.words} placeholder="Escriu el teu text aquí…" />
+        <LiveEditor id="draft" value={draft} onChange={setDraft} target={p.words} genre={"genre" in p ? p.genre : undefined} placeholder="Escriu el teu text aquí…" />
         <Btn block onClick={runAi} disabled={!!busy}>Corregeix amb la rúbrica</Btn>
         <div className="text-[14px] text-muted">
           O fes-la a mà:{" "}

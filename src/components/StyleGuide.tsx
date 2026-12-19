@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Card } from "./ui";
 import { GENRES, genreById } from "../content/textTypes";
 import { askJSON, AiError } from "../lib/ai";
@@ -8,7 +8,7 @@ interface Review { passos?: { pas: string; present?: boolean; cita?: string; mil
 interface Next { falta?: string; propostes?: { inici: string; motiu?: string }[] }
 
 /** Guia d'estil i ajuda predictiva: tria el tipus de text, veus l'estructura (amb els passos que ja has fet) i, si et bloqueges, demanes com continuar. */
-export function StyleGuide({ value, onInsert, target }: { value: string; onInsert: (t: string) => void; target?: number }) {
+export function StyleGuide({ value, onInsert, target, genre }: { value: string; onInsert: (t: string) => void; target?: number; genre?: string }) {
   const [open, setOpen] = useState(false);
   const [gid, setGid] = useState<string>(() => { try { return localStorage.getItem("parla-c1:genre") ?? ""; } catch { return ""; } });
   const g = genreById(gid);
@@ -19,6 +19,9 @@ export function StyleGuide({ value, onInsert, target }: { value: string; onInser
   const [revBusy, setRevBusy] = useState(false);
 
   const pick = (id: string) => { setGid(id); setNext(null); try { localStorage.setItem("parla-c1:genre", id); } catch { /* sense emmagatzematge */ } };
+  // Si la consigna diu quin tipus de text és, la guia s'obre amb aquest tipus.
+  useEffect(() => { if (genre && genreById(genre)) pick(genre); }, [genre]);
+  const ordered = useMemo(() => GENRES.slice().sort((a, b) => (b.seen ?? 0) - (a.seen ?? 0)), []);
   const done = useMemo(() => (g ? g.steps.map((s) => s.detect.test(value)) : []), [g, value]);
   const rep = useMemo(() => analyseStyle(value, g), [value, g]);
   const guess = !g ? guessGenre(value) : null;
@@ -60,9 +63,9 @@ Respon NOMÉS amb JSON: {"passos":[{"pas":"nom del pas","present":true,"cita":"f
       {open && (
         <Card className="mt-2 space-y-3 p-3.5">
           <div className="flex flex-wrap gap-1.5">
-            {GENRES.map((x) => (
-              <button key={x.id} onClick={() => pick(x.id)} aria-pressed={gid === x.id}
-                className={`rounded-full px-2.5 py-1 text-[12.5px] font-medium ${gid === x.id ? "bg-escr text-white" : "bg-bg"}`}>{x.name}</button>
+            {ordered.map((x) => (
+              <button key={x.id} onClick={() => pick(x.id)} aria-pressed={gid === x.id} title={x.seen ? `Ha sortit ${x.seen} vegades al C1 del GOIB (2020-2026)` : "No ha sortit al C1 del GOIB (2020-2026)"}
+                className={`rounded-full px-2.5 py-1 text-[12.5px] font-medium ${gid === x.id ? "bg-escr text-white" : "bg-bg"} ${x.seen ? "" : "opacity-70"}`}>{x.name}{x.seen ? <span className="ml-1 opacity-70">×{x.seen}</span> : null}</button>
             ))}
           </div>
           {!g && <p className="text-[14px] text-muted">Tria quin tipus de text escrius i et mostraré l'estructura, el registre i les fórmules típiques.</p>}
@@ -70,6 +73,7 @@ Respon NOMÉS amb JSON: {"passos":[{"pas":"nom del pas","present":true,"cita":"f
           {g && (
             <>
               <div className="text-[13.5px]"><b>{g.register}.</b> {g.summary}</div>
+              <div className="text-[12.5px] text-muted">{g.seen ? `Ha sortit ${g.seen} ${g.seen === 1 ? "vegada" : "vegades"} a l'Àrea 3 del C1 (13 convocatòries, 2020-2026).` : "No ha sortit a l'Àrea 3 del C1 entre 2020 i 2026: útil, però no prioritari."}</div>
               <ol className="space-y-2">
                 {g.steps.map((s, i) => (
                   <li key={s.id} className={`rounded-xl p-2.5 ${done[i] ? "bg-good/10" : nextStep?.id === s.id ? "bg-accent/10 ring-1 ring-accent/40" : "bg-bg"}`}>

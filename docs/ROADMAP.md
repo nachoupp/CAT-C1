@@ -86,3 +86,9 @@ Metodologia completa: document «Método Parla C1 · Metodología y hoja de ruta
 ## v6.23 — Veu estable: llavor fixa per text i estabilitat màxima a ElevenLabs, normalització de signes (cometes, guions llargs, punts suspensius)
 
 ## v6.24 — Veu: dies, mesos i estacions es pronuncien amb la seqüència com a context (dimarts, febrer, abril, juny, setembre…)
+
+## v6.25 — Àrea 3 amb els exàmens oficials
+- 26 consignes oficials del C1 del GOIB (gener 2020 – maig 2026), resumides i lligades al seu tipus de text; les de 2025-2026 queden marcades per als simulacres.
+- Guia d'estil: tres tipus nous que surten a l'examen (ressenya, notícia, article per a revista) i, a cada tipus, quantes vegades ha sortit. La guia s'obre amb el tipus de la consigna.
+- Avís de 0 punts per sota de 155 / 235 paraules (norma oficial), també dins la correcció amb IA.
+- Enllaços de PDF i àudios de les 13 convocatòries a la web nova de l'IEB (iebalearics.org).

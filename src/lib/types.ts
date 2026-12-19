@@ -43,6 +43,14 @@ export interface Barbarism { form: string; correct: boolean; fix: string }
 export interface Connector { term: string; use: string; example: string; cat?: string; reg?: "F" | "N" | "O"; blank?: string; note?: string }
 export interface Lesson { id: string; area: string; title: string; html: string; example: string }
 export interface Exam { id: string; label: string; note: string; pdf: string; audio1: string; audio2: string; reserved: boolean }
-export interface WritingPrompt { id: string; title: string; words: number; minutes: number; exercise: string; brief: string }
+export interface WritingPrompt {
+  id: string; title: string; words: number; minutes: number; exercise: string; brief: string;
+  /** Tipus de text de la guia d'estil (textTypes.ts). */
+  genre?: string;
+  /** Convocatòria oficial d'on surt la consigna (redactada de nou). */
+  source?: string; official?: boolean;
+  /** Convocatòries 2025-2026: millor guardar-les per als simulacres finals. */
+  reserved?: boolean;
+}
 export interface Roleplay { id: string; title: string; subtitle: string; brief: string }
 export interface DiagnosticItem { prompt: string; options: string[] }
