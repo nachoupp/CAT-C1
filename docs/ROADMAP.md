@@ -115,3 +115,5 @@ Metodologia completa: document «Método Parla C1 · Metodología y hoja de ruta
 ## v6.28 — Guia d'estructura a la conversa en veu (obrir, desenvolupar, matisar, tancar, esquelet amb IA i valoració de l'estructura), Taller guiat de redacció (pla, parts amb fórmules i connectors, revisió) i ona de recepció del micròfon
 
 ## v6.29 — Banc de fórmules orals (14 funcions, ~120 fórmules amb àudio) dins la guia de la conversa i com a pantalla pròpia
+
+## v6.30 — Exposició oral guiada: guió per fases amb temps (introducció, 2 idees, contrast, conclusió), notes pròpies i marcador «ara toca» mentre graves

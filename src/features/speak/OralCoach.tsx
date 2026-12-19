@@ -3,6 +3,7 @@ import { Page, Section, Card, Btn, Pill, Bar, Note } from "../../components/ui";
 import { AudioPlayer } from "../../components/AudioPlayer";
 import { useRecorder } from "../../lib/recorder";
 import { LevelMeter } from "../../components/LevelMeter";
+import { ExposicioGuide } from "./ExposicioGuide";
 import { transcribe, SttError } from "../../lib/stt";
 import { analyse, highlight, oralPrompt, normalizeOral, type OralFeedback, type OralMetrics, type Transcript } from "../../lib/oral";
 import { askJSON, AiError } from "../../lib/ai";
@@ -73,6 +74,8 @@ export function OralCoach({ topic, phrases = [], minutes = 3, onDone }: { topic:
         {phrases.length > 0 && <div className="flex flex-wrap gap-1.5">{phrases.map((p) => <span key={p} className="rounded-full bg-oral/10 px-2.5 py-1 text-[13px] text-oral">{p}</span>)}</div>}
         <p className="text-[13.5px] text-muted">Parla uns {minutes} minuts: presenta el tema, dona dues o tres idees amb exemples i tanca amb una conclusió. Si et quedes en blanc, fes una pausa en silenci en lloc de dir «eh».</p>
       </Card>
+
+      {phase !== "result" && rec.state !== "done" && rec.state !== "unsupported" && <ExposicioGuide minutes={minutes} seconds={rec.seconds} recording={rec.state === "recording"} />}
 
       {rec.state === "unsupported" && <Note>Aquest navegador no permet gravar. Prova amb Chrome o Safari actualitzats.</Note>}
       {rec.state === "denied" && <Note>No hi ha permís per al micròfon. Activa'l a la configuració del navegador per a aquesta web i torna-ho a provar.</Note>}
