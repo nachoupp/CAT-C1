@@ -8,7 +8,6 @@ import { toast } from "../../lib/toast";
 import { AccountCard } from "../account/Account";
 import { ServicesCard } from "./Services";
 import { VOICES, playText, serverVoices, type VoiceInfo } from "../../lib/audio";
-import { Segmented } from "../../components/ui";
 
 export default function Profile() {
   const s = useStore((x) => x);
@@ -110,7 +109,7 @@ function Backup() {
 }
 
 const VOICE_NOTE: Record<string, string> = {
-  aina: "Veus del Projecte Aina (BSC), amb accent balear com a l'examen del GOIB. Si el Space d'Aina tarda (s'adorm si no s'usa), aquella frase sona amb ElevenLabs. Tria «ElevenLabs» per fer-la servir sempre.",
+  aina: "Veus del Projecte Aina (BSC). Olga i Quim tenen accent balear, com a l'examen del GOIB. Si el Space d'Aina tarda (s'adorm si no s'usa) o una veu falla, aquella frase sona amb ElevenLabs.",
   azure: "Veus neuronals de Microsoft Azure en català central.",
   elevenlabs: "Veu d'ElevenLabs (model v3) en català."
 };
@@ -127,18 +126,41 @@ function GlossSection() {
   );
 }
 
+const VOICE_TEST = "Dimarts que ve, a les set, la Xisca anirà a l'Ajuntament de Sant Antoni amb vint-i-quatre veïns.";
+
 function VoiceSection() {
   const saved = useStore((x) => x.settings.voice);
   const [info, setInfo] = useState<VoiceInfo | null>(null);
   useEffect(() => { void serverVoices().then(setInfo); }, []);
-  const options = info?.voices.length ? info.voices : [...VOICES];
+  const server = info?.voices.length ? info.voices : info?.provider === "elevenlabs" ? [{ id: "eleven", label: "ElevenLabs" }] : info ? [] : [...VOICES];
+  const options = [...server, { id: "device", label: "Veu del dispositiu" }];
   const value = options.some((o) => o.id === saved) ? (saved as string) : options[0].id;
   const pick = (v: string) => setState((x) => ({ ...x, settings: { ...x.settings, voice: v } }));
+  // Prova una veu concreta sense perdre la triada si no t'agrada.
+  const tryVoice = (v: string) => {
+    const prev = getState().settings.voice;
+    pick(v);
+    void playText(VOICE_TEST).finally(() => { if (getState().settings.voice === v && v !== value) pick(prev ?? ""); });
+  };
+  const group = (id: string) => (id === "eleven" ? "Altres" : id === "device" ? "Altres" : `Aina · ${options.find((o) => o.id === id)?.label.split(" · ")[1] ?? ""}`);
   return (
     <Section title="Veu">
       <Card className="space-y-3 p-4">
-        {info?.provider !== "elevenlabs" && <Segmented value={value} onChange={pick} options={options.map((o) => ({ value: o.id, label: o.label.split(" · ")[0] }))} />}
-        <Btn variant="soft" onClick={() => void playText("Bon dia! Aquesta és la veu que sentiràs als exemples, a les lectures i a les converses.")}>Prova la veu</Btn>
+        <p className="text-[13.5px] text-muted">Toca ▶ per escoltar cada veu amb una frase amb paraules difícils i tria la que pronunciï millor. Pots canviar-la quan vulguis.</p>
+        <div className="space-y-1.5" role="radiogroup" aria-label="Veu">
+          {options.map((o, i) => (
+            <div key={o.id}>
+              {(i === 0 || group(o.id) !== group(options[i - 1].id)) && <div className="mt-2 text-[12px] font-semibold uppercase tracking-wider text-muted">{group(o.id)}</div>}
+              <div className={`flex items-center gap-2 rounded-xl px-3 py-2 ${value === o.id ? "bg-accent/10 ring-1 ring-accent/40" : "bg-bg"}`}>
+                <button role="radio" aria-checked={value === o.id} onClick={() => pick(o.id)} className="flex flex-1 items-center gap-2 text-left text-[15px]">
+                  <span aria-hidden className={`size-4 rounded-full border-2 ${value === o.id ? "border-accent bg-accent" : "border-line"}`} />
+                  {o.label.split(" · ")[0]}{o.id === value && <span className="text-[12px] font-semibold text-accent">triada</span>}
+                </button>
+                <button onClick={() => tryVoice(o.id)} aria-label={`Escolta ${o.label}`} className="rounded-lg bg-card px-2.5 py-1 text-[13px] ring-1 ring-line">▶</button>
+              </div>
+            </div>
+          ))}
+        </div>
         <p className="text-[13px] text-muted">
           {info?.provider ? VOICE_NOTE[info.provider] : "Encara no hi ha veu natural configurada al servidor: ara sona la veu del dispositiu."}
         </p>

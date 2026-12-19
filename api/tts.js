@@ -14,7 +14,8 @@ const VOICES = { joana: "ca-ES-JoanaNeural", enric: "ca-ES-EnricNeural", alba: "
 const AINA = { quim: "ca-ba", olga: "ca-ba", grau: "ca-es", elia: "ca-es", pere: "ca-nw", emma: "ca-nw", lluc: "ca-va", gina: "ca-va" };
 const LISTS = {
   aina: [["olga", "Olga · balear"], ["quim", "Quim · balear"], ["elia", "Èlia · central"], ["grau", "Grau · central"]],
-  space: [["olga", "Olga · balear"], ["quim", "Quim · balear"]],
+  space: [["olga", "Olga · balear"], ["quim", "Quim · balear"], ["elia", "Èlia · central"], ["grau", "Grau · central"],
+    ["emma", "Emma · nord-occidental"], ["pere", "Pere · nord-occidental"], ["gina", "Gina · valencià"], ["lluc", "Lluc · valencià"]],
   azure: [["joana", "Joana"], ["enric", "Enric"], ["alba", "Alba"]],
   elevenlabs: [["eleven", "ElevenLabs"]]
 };

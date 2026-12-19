@@ -49,7 +49,7 @@ export function warmVoice(): void {
   woke = true;
   void (async () => {
     const info = await serverVoices();
-    if (info.provider !== "aina" || (getState().settings.voice ?? "") === "eleven") return;
+    if (info.provider !== "aina" || ["eleven", "device"].includes(getState().settings.voice ?? "")) return;
     try {
       const token = await accessToken();
       await fetch("/api/tts?wake=1", { headers: token ? { Authorization: `Bearer ${token}` } : {} });
@@ -60,6 +60,9 @@ export function warmVoice(): void {
 let warnedSlow = false, warnedFallback = false;
 /** Després d'una reserva, 90 s amb ElevenLabs perquè cada frase no esperi el Space; llavors es torna a provar Aina. */
 let ainaPauseUntil = 0;
+
+/** L'alumna ha triat la veu del dispositiu (Perfil → Veu). */
+const useDevice = (): boolean => getState().settings.voice === "device";
 
 /** El servidor no té veu neuronal configurada (només llavors es fa servir la del dispositiu). */
 export const neuralMissing = (): boolean => neuralOff;
@@ -76,7 +79,7 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /** URL d'àudio neuronal per a un text, o null si falla (neuralMissing() diu si és que no hi ha servidor de veu). */
 export async function neuralUrl(text: string, rate = 1): Promise<string | null> {
-  if (neuralOff) return null;
+  if (neuralOff || useDevice()) return null;
   const chosen = getState().settings.voice ?? "";
   const voice = chosen !== "eleven" && Date.now() < ainaPauseUntil ? "eleven" : chosen;
   const key = `${voice}|${rate}|${text}`;
@@ -124,7 +127,7 @@ export async function playText(text: string): Promise<"neural" | "device" | "non
     await a.play().then(() => { if (current === a) setStatus({ text, phase: "playing" }); }).catch(end);
     return "neural";
   }
-  if (!neuralOff) { setStatus(null); toast("La veu no ha respost. Torna-ho a provar."); return "none"; }
+  if (!neuralOff && !useDevice()) { setStatus(null); toast("La veu no ha respost. Torna-ho a provar."); return "none"; }
   const ok = deviceSpeak(text);
   if (ok) { setStatus({ text, phase: "playing" }); setTimeout(() => { if (status?.text === text) setStatus(null); }, Math.max(2500, text.length * 75)); } else setStatus(null);
   return ok ? "device" : "none";
@@ -150,6 +153,6 @@ export async function speakAndWait(text: string): Promise<void> {
   }
   if (url) return; // aturat mentre carregava
   setStatus(null);
-  if (!neuralOff) { toast("La veu no ha respost. Pots llegir la resposta al text."); return; }
+  if (!neuralOff && !useDevice()) { toast("La veu no ha respost. Pots llegir la resposta al text."); return; }
   if (deviceSpeak(text)) await sleep(Math.max(2000, text.length * 70));
 }

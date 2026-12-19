@@ -117,3 +117,6 @@ Metodologia completa: document «Método Parla C1 · Metodología y hoja de ruta
 ## v6.29 — Banc de fórmules orals (14 funcions, ~120 fórmules amb àudio) dins la guia de la conversa i com a pantalla pròpia
 
 ## v6.30 — Exposició oral guiada: guió per fases amb temps (introducció, 2 idees, contrast, conclusió), notes pròpies i marcador «ara toca» mentre graves
+
+## v6.31 — Tria de veu amb prova
+- Perfil → Veu: totes les veus d'Aina (balear, central, nord-occidental, valencià), ElevenLabs i la veu del dispositiu, cadascuna amb ▶ per escoltar una frase difícil sense canviar la veu triada.

@@ -11,8 +11,14 @@
 import { Client } from "@gradio/client";
 
 export const DEFAULT_SPACE = "projecte-aina/matxa-alvocat-tts-ca";
-/** Veu de l'app → [accent, parlant del Space]. Només les balears estan comprovades a l'API. */
-export const SPACE_VOICES = { olga: ["balear", "olga"], quim: ["balear", "quim"] };
+/** Veu de l'app → [accent, parlant del Space]. Les balears estan comprovades a l'API; la resta segueix els parlants
+ *  de Matxa (si el Space en canvia el nom, aquella veu fallarà i sonarà la reserva: comprova-ho a «/rs_change»). */
+export const SPACE_VOICES = {
+  olga: ["balear", "olga"], quim: ["balear", "quim"],
+  elia: ["central", "elia"], grau: ["central", "grau"],
+  emma: ["nord-occidental", "emma"], pere: ["nord-occidental", "pere"],
+  gina: ["valencia", "gina"], lluc: ["valencia", "lluc"]
+};
 
 export const spaceEnabled = (env) => (env.AINA_SPACE ?? "").toLowerCase() !== "off";
 
