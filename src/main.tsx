@@ -6,6 +6,7 @@ import { initSync } from "./lib/sync";
 import { warmVoice } from "./lib/audio";
 
 initSync();
+document.addEventListener("touchstart", () => undefined, { passive: true });
 warmVoice();
 
 createRoot(document.getElementById("root")!).render(<StrictMode><App /></StrictMode>);

@@ -124,3 +124,7 @@ Metodologia completa: document «Método Parla C1 · Metodología y hoja de ruta
 ## v6.32 — Aina per HTTP directe
 - El Space d'Aina es crida amb l'API HTTP de Gradio (POST + resultat SSE) en lloc de `@gradio/client`, que a Vercel no responia i feia que totes les veus sonessin amb ElevenLabs.
 - Perfil → Serveis: botó «Prova Aina» que mostra si respon i, si no, l'error exacte.
+
+## v6.33 — Resposta visual en prémer
+- Tots els botons s'encongeixen una mica en prémer-los (també a l'iPhone).
+- Indicador global a dalt: «Carregant l'àudio…» i «Sonant · toca per aturar» per a qualsevol botó ▶.

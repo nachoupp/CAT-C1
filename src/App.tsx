@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { useRoute, go } from "./lib/router";
 import { useToast } from "./lib/toast";
 import { GlobalGloss } from "./components/GlobalGloss";
+import { AudioIndicator } from "./components/AudioIndicator";
 import { FloatingDictionary } from "./components/FloatingDictionary";
 import Route from "./features/route/Route";
 import { UnitHome, UnitStep } from "./features/route/Unit";
@@ -122,6 +123,7 @@ export default function App() {
         <div role="status" className="fixed bottom-[calc(84px+env(safe-area-inset-bottom))] left-1/2 z-50 -translate-x-1/2 rounded-full bg-fg px-4 py-2.5 text-sm font-medium text-bg">{toast}</div>
       )}
       <GlobalGloss />
+      <AudioIndicator />
       <FloatingDictionary />
       <nav aria-label="Seccions" className="pointer-events-none fixed inset-x-0 bottom-0 z-10 px-3 pb-[max(12px,env(safe-area-inset-bottom))] print:hidden">
         <div className="soft-shadow pointer-events-auto mx-auto grid max-w-[560px] grid-cols-5 gap-1 rounded-[28px] border border-line bg-[var(--bar)] p-1.5 backdrop-blur-xl backdrop-saturate-150">
