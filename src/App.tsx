@@ -25,6 +25,7 @@ import OralCoachPage from "./features/speak/OralCoach";
 import Conversa from "./features/speak/Conversa";
 import Practice, { Skill } from "./features/practice/Practice";
 import Guiada from "./features/speak/Guiada";
+import Formules from "./features/speak/Formules";
 import Tutor from "./features/tutor/Tutor";
 import Scan from "./features/write/Scan";
 import { ListeningRun, Dictation } from "./features/practice/Listen";
@@ -53,7 +54,7 @@ function tabOf(route: string): string {
   if (route === "repas") return "avui";
   if (route.startsWith("lesson-") || ["quadern", "perfil", "calendari", "compte", "nova-contrasenya"].includes(route)) return "jo";
   if (route.startsWith("habilitat-") || route.startsWith("audio-")) return "practica";
-  if (["dictat", "audios", "test", "test-ia", "simulacre", "joc-frases", "joc-barbarismes", "connectors", "gramatica", "escriu", "escriu-guiat", "fitxes", "fitxa0", "parla", "oral", "escolta", "conversa", "guiada", "profe", "escaneja"].includes(route)) return "practica";
+  if (["dictat", "audios", "test", "test-ia", "simulacre", "joc-frases", "joc-barbarismes", "connectors", "gramatica", "escriu", "escriu-guiat", "fitxes", "fitxa0", "parla", "oral", "escolta", "conversa", "guiada", "formules", "profe", "escaneja"].includes(route)) return "practica";
   return TABS.some((t) => t.id === route) ? route : "avui";
 }
 
@@ -103,6 +104,7 @@ function screen(route: string): ReactNode {
     case "escolta": return <OralCoachPage />;
     case "conversa": return <Conversa />;
     case "guiada": return <Guiada />;
+    case "formules": return <Formules />;
     case "profe": return <Tutor />;
     case "escaneja": return <Scan />;
     default: return <Avui />;

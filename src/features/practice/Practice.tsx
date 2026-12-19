@@ -64,6 +64,7 @@ export function Skill({ id }: { id: string }) {
   } else if (id === "parlar") {
     body = (
       <List>
+        <Row left={<Icon tone="oral">☰</Icon>} title="Fórmules per parlar" detail="Maneres de començar, connectors, matisar, acord i desacord, tancar. Amb àudio" to="formules" />
         <Row left={<Icon tone="oral">☺</Icon>} title="Conversa guiada" detail="Tries què dius entre respostes suggerides, amb àudio i traducció. 12 situacions, de A1 a B1" to="guiada" />
         <Row left={<Icon tone="oral">💬</Icon>} title="Conversa en veu" detail="Parles amb el micro, t'respon amb veu i al final et corregeix" to="conversa" />
         <Row left={<Icon tone="oral">🎙</Icon>} title="Grava't i et corregeixo" detail="L'app t'escolta i et corregeix l'oral com a l'examen" to="escolta" />
