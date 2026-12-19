@@ -81,6 +81,24 @@ async function azure(env, text, voice, rate) {
   return { audio: Buffer.from(await r.arrayBuffer()), type: "audio/mpeg" };
 }
 
+// Dies, mesos i estacions: la paraula sola es confon amb altres llengües; li donem la seqüència real com a context.
+const SEQS = [
+  ["Els dies de la setmana en català", ["dilluns", "dimarts", "dimecres", "dijous", "divendres", "dissabte", "diumenge"]],
+  ["Els mesos de l'any en català", ["gener", "febrer", "març", "abril", "maig", "juny", "juliol", "agost", "setembre", "octubre", "novembre", "desembre"]],
+  ["Les estacions de l'any en català", ["primavera", "estiu", "tardor", "hivern"]]
+];
+function seqCtx(t) {
+  const w = t.toLowerCase().replace(/[.,!?]/g, "").replace(/^(el|la|l')\s*/, "").trim();
+  for (const [head, list] of SEQS) {
+    const i = list.indexOf(w);
+    if (i < 0) continue;
+    const before = list.slice(0, i);
+    const after = list.slice(i + 1, i + 3);
+    return { previous_text: `${head}: ${before.join(", ")}${before.length ? "," : ""}`.trim(), ...(after.length ? { next_text: after.join(", ") } : {}) };
+  }
+  return null;
+}
+
 // Models que admeten català: eleven_v4 i eleven_v3 (els multilingual/flash no).
 async function eleven(env, text) {
   const id = env.ELEVENLABS_VOICE_ID || "JBFqnCBsd6RMkjVDRZzb";
@@ -106,7 +124,7 @@ async function eleven(env, text) {
       headers: { "xi-api-key": env.ELEVENLABS_API_KEY, "Content-Type": "application/json" },
       body: JSON.stringify({ text: say, model_id, language_code: "ca", ...extra })
     });
-    const ctx = short ? { previous_text: "Els nombres en català: un, dos, tres, quatre, cinc, sis, set, vuit, nou, deu." } : {};
+    const ctx = seqCtx(spaced) || (short ? { previous_text: "Els nombres en català: un, dos, tres, quatre, cinc, sis, set, vuit, nou, deu." } : {});
     let r = await post({ ...steady, ...ctx });
     if (!r.ok && r.status !== 401 && r.status !== 429) r = await post(ctx);
     if (!r.ok && short && r.status !== 401 && r.status !== 429) r = await post({});

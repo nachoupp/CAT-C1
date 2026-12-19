@@ -84,3 +84,5 @@ Metodologia completa: document «Método Parla C1 · Metodología y hoja de ruta
 ## v6.22 — Navegació reorganitzada: Avui · Aprèn · Practica (5 habilitats) · Exàmens · Jo (quadern, progrés, calendari, compte)
 
 ## v6.23 — Veu estable: llavor fixa per text i estabilitat màxima a ElevenLabs, normalització de signes (cometes, guions llargs, punts suspensius)
+
+## v6.24 — Veu: dies, mesos i estacions es pronuncien amb la seqüència com a context (dimarts, febrer, abril, juny, setembre…)
