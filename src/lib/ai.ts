@@ -17,7 +17,7 @@ export async function askAI(input: string | Turn[], opts: { image?: Blob; json?:
     // Abans d'esperar, comprova que hi ha servidor i clau (al visor de Claude no n'hi ha).
     const st = await fetchStatus();
     if (st === null) throw new AiError("no_endpoint", "Aquí no hi ha servidor d'IA (per exemple, al visor de Claude o sense connexió). Obre l'app des de la teva adreça de Vercel.");
-    if (!st.ai) throw new AiError("no_endpoint", "El profe IA no està configurat: falta GEMINI_API_KEY (o ANTHROPIC_API_KEY) a Vercel. Ho pots comprovar a Perfil → Serveis.");
+    if (!st.ai) throw new AiError("no_endpoint", "El profe IA no està configurat: falta GEMINI_API_KEY (o ANTHROPIC_API_KEY) a Vercel. Ho pots comprovar a Jo → Ajustos → Serveis.");
   }
   const body: Record<string, unknown> = { messages, json: !!opts.json };
   if (opts.image) { const img = await compressImage(opts.image); body.image = { mime: img.type || "image/jpeg", data: await toBase64(img) }; }
@@ -37,7 +37,7 @@ export async function askAI(input: string | Turn[], opts: { image?: Blob; json?:
   }
   if (res.status === 504) throw new AiError("upstream", "La IA ha trigat massa a respondre. Torna-ho a provar.");
   if (res.status === 404) throw new AiError("no_endpoint", "La IA no està configurada en aquest servidor. Mira el README.");
-  if (res.status === 401) throw new AiError("upstream", "Entra al teu compte (Perfil) per fer servir la IA.");
+  if (res.status === 401) throw new AiError("upstream", "Entra al teu compte (Jo → Compte) per fer servir la IA.");
   if (res.status === 429) throw new AiError("rate_limited", "Massa peticions seguides. Espera uns minuts.");
   if (!res.ok) {
     const detail = await res.json().then((d: { error?: string }) => d?.error).catch(() => undefined);

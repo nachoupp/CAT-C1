@@ -18,11 +18,7 @@ export default function Profile() {
   const weeks = Array.from({ length: 8 }, (_, i) => { const m = addDays(weekStart(today), -7 * (7 - i)); return { m, n: activeDays(s, m).length }; });
   const r = readiness(s);
   return (
-    <Page title="Perfil" subtitle={`Nivell ${lv.name} · ${totalXp(s)} XP · ratxa de ${st.weeks} ${st.weeks === 1 ? "setmana" : "setmanes"}`}>
-      <AccountCard />
-      <Section title="Serveis">
-        <ServicesCard />
-      </Section>
+    <Page title="Estadístiques i progrés" subtitle={`Nivell ${lv.name} · ${totalXp(s)} XP · ratxa de ${st.weeks} ${st.weeks === 1 ? "setmana" : "setmanes"}`} back={{ to: "jo", label: "Jo" }}>
       <Card className="mt-3 p-4">
         <div className="flex items-end justify-between gap-1.5">
           {LEVELS.map((l, i) => (
@@ -66,15 +62,27 @@ export default function Profile() {
         </div>
       </Section>
 
-      <VoiceSection />
-      <GlossSection />
-
       <Section title="Organització">
         <List>
           <Row left={<Icon tone="accent">⚑</Icon>} title="Calendari d'exàmens" detail="Inscripcions, exàmens i avisos al teu calendari" to="calendari" />
           <Row left={<Icon tone="comp">♪</Icon>} title="Àudios oficials" detail="Comprensió oral del GOIB" to="audios" />
+          <Row left={<Icon tone="fg">⚙</Icon>} title="Ajustos" detail="Veu, paraules tocables, serveis i còpia de dades" to="ajustos" />
         </List>
       </Section>
+    </Page>
+  );
+}
+
+/** Ajustos: veu, paraules tocables, compte, estat dels serveis i còpia de dades. */
+export function Settings() {
+  return (
+    <Page title="Ajustos" subtitle="Veu, paraules tocables, serveis i les teves dades." back={{ to: "jo", label: "Jo" }}>
+      <VoiceSection />
+      <GlossSection />
+      <Section title="Serveis">
+        <ServicesCard />
+      </Section>
+      <AccountCard />
       <Backup />
       <p className="mt-8 text-center text-[12px] text-muted">Parla C1 · versió {typeof __VERSION__ !== "undefined" ? __VERSION__ : "dev"} · {typeof __BUILD__ !== "undefined" ? __BUILD__ : ""}</p>
     </Page>

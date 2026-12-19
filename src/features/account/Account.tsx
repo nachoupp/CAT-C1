@@ -8,7 +8,7 @@ import { toast } from "../../lib/toast";
 const input = "w-full rounded-xl bg-bg px-3.5 py-3 text-[16px]";
 const redirect = () => `${location.origin}${location.pathname}`;
 
-/** Targeta de compte per al Perfil. */
+/** Targeta de compte per als Ajustos. */
 export function AccountCard() {
   const { status, email, lastSync } = useSync();
   if (status === "off") {
@@ -58,11 +58,11 @@ export default function Account() {
       if (mode === "login") {
         const { error } = await supabase.auth.signInWithPassword({ email, password: pass });
         if (error) throw error;
-        toast("Benvinguda de nou"); go("perfil");
+        toast("Benvinguda de nou"); go("jo");
       } else if (mode === "signup") {
         const { data, error } = await supabase.auth.signUp({ email, password: pass, options: { emailRedirectTo: redirect() } });
         if (error) throw error;
-        if (data.session) { toast("Compte creat"); go("perfil"); }
+        if (data.session) { toast("Compte creat"); go("jo"); }
         else setMsg("T'hem enviat un correu per confirmar el compte. Obre l'enllaç i tornaràs aquí amb la sessió iniciada.");
       } else {
         const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: redirect() });
@@ -125,10 +125,10 @@ export function NewPassword() {
     setBusy(true);
     const { error } = await supabase.auth.updateUser({ password: pass });
     setBusy(false);
-    if (error) toast("No s'ha pogut canviar. Torna a demanar l'enllaç."); else { toast("Contrasenya actualitzada"); go("perfil"); }
+    if (error) toast("No s'ha pogut canviar. Torna a demanar l'enllaç."); else { toast("Contrasenya actualitzada"); go("jo"); }
   };
   return (
-    <Page title="Contrasenya nova" back={{ to: "perfil", label: "Perfil" }}>
+    <Page title="Contrasenya nova" back={{ to: "jo", label: "Jo" }}>
       <form onSubmit={save}>
         <Card className="space-y-3 p-4">
           <label className="block text-[14px] font-medium" htmlFor="new-pass">Escriu la contrasenya nova</label>

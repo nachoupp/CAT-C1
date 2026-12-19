@@ -61,7 +61,7 @@ let warnedSlow = false, warnedFallback = false;
 /** Després d'una reserva, 90 s amb ElevenLabs perquè cada frase no esperi el Space; llavors es torna a provar Aina. */
 let ainaPauseUntil = 0;
 
-/** L'alumna ha triat la veu del dispositiu (Perfil → Veu). */
+/** L'alumna ha triat la veu del dispositiu (Jo → Ajustos → Veu). */
 const useDevice = (): boolean => getState().settings.voice === "device";
 
 /** El servidor no té veu neuronal configurada (només llavors es fa servir la del dispositiu). */

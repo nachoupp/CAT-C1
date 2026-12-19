@@ -9,7 +9,7 @@ import { UnitHome, UnitStep } from "./features/route/Unit";
 import Checkpoint from "./features/route/Checkpoint";
 import Exams, { MockRunner, OfficialExam, OfficialMock } from "./features/exams/Exams";
 import Notebook, { Review } from "./features/notebook/Notebook";
-import Profile from "./features/profile/Profile";
+import Profile, { Settings } from "./features/profile/Profile";
 import CalendarView from "./features/calendar/Calendar";
 import { LessonView } from "./features/learn/Learn";
 import Quiz from "./features/practice/Quiz";
@@ -51,9 +51,9 @@ const STEP_KEYS: StepKey[] = ["descobreix", "practica", "escriu", "parla", "exam
 function tabOf(route: string): string {
   if (/^(unit|checkpoint)-/.test(route) || route.startsWith("parla-unit-") || route.startsWith("fon-")) return "ruta";
   if (route === "nivells" || route === "prova-nivell" || route === "recursos-base") return "ruta";
-  if (/^(exam|official)-/.test(route)) return "examens";
+  if (/^(exam|official|osim)-/.test(route)) return "examens";
   if (route === "repas") return "avui";
-  if (route.startsWith("lesson-") || ["quadern", "perfil", "calendari", "compte", "nova-contrasenya"].includes(route)) return "jo";
+  if (route.startsWith("lesson-") || ["quadern", "perfil", "ajustos", "calendari", "compte", "nova-contrasenya"].includes(route)) return "jo";
   if (route.startsWith("habilitat-") || route.startsWith("audio-")) return "practica";
   if (["dictat", "audios", "test", "test-ia", "simulacre", "joc-frases", "joc-barbarismes", "connectors", "gramatica", "escriu", "escriu-guiat", "fitxes", "fitxa0", "parla", "oral", "escolta", "conversa", "guiada", "formules", "profe", "escaneja"].includes(route)) return "practica";
   return TABS.some((t) => t.id === route) ? route : "avui";
@@ -81,6 +81,7 @@ function screen(route: string): ReactNode {
     case "quadern": return <Notebook />;
     case "repas": return <Review />;
     case "perfil": return <Profile />;
+    case "ajustos": return <Settings />;
     case "compte": return <Account />;
     case "nova-contrasenya": return <NewPassword />;
     case "calendari": return <CalendarView />;

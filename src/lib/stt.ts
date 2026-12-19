@@ -15,7 +15,7 @@ export async function transcribe(blob: Blob): Promise<Transcript> {
     throw new SttError("fail", "No hi ha connexió. Torna-ho a provar.");
   }
   if (r.status === 404) throw new SttError("off", "La transcripció no està activada: cal posar ELEVENLABS_API_KEY a Vercel.");
-  if (r.status === 401) throw new SttError("login", "Entra al teu compte (Perfil) per fer servir la correcció oral.");
+  if (r.status === 401) throw new SttError("login", "Entra al teu compte (Jo → Compte) per fer servir la correcció oral.");
   if (r.status === 413) throw new SttError("big", "La gravació és massa llarga. Prova amb menys de 4 minuts.");
   if (!r.ok) throw new SttError("fail", "No s'ha pogut transcriure. Si passa sovint, pot ser que s'hagi acabat la quota del mes.");
   const t = (await r.json()) as Transcript;

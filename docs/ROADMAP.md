@@ -128,3 +128,8 @@ Metodologia completa: document «Método Parla C1 · Metodología y hoja de ruta
 ## v6.33 — Resposta visual en prémer
 - Tots els botons s'encongeixen una mica en prémer-los (també a l'iPhone).
 - Indicador global a dalt: «Carregant l'àudio…» i «Sonant · toca per aturar» per a qualsevol botó ▶.
+
+## v6.34 — Jo: Ajustos visibles i botons d'enrere
+- Nova pantalla Jo → Ajustos: veu, paraules tocables, serveis (amb «Prova Aina»), compte i còpia de dades. Abans era amagada dins d'«Estadístiques i progrés».
+- Botó d'enrere a Quadern, Estadístiques, Ajustos i Parla; Calendari i Contrasenya nova tornen a Jo; en entrar al compte es torna a Jo. Els simulacres oficials marquen la pestanya Exàmens.
+- Test que falla si una pàgina que no és una pestanya no té botó d'enrere.

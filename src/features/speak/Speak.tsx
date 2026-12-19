@@ -25,7 +25,7 @@ export default function Speak() {
   const [role, setRole] = useState<Roleplay | null>(null);
   if (!role) {
     return (
-      <Page title="Parla" subtitle="Practica l'Àrea 4 amb un interlocutor virtual i rep una avaluació al final.">
+      <Page title="Parla" subtitle="Practica l'Àrea 4 amb un interlocutor virtual i rep una avaluació al final." back={{ to: "practica", label: "Practica" }}>
         <List>{ROLEPLAYS.map((r, i) => <Row key={r.id} left={<Icon>{i + 1}</Icon>} title={r.title} detail={r.subtitle} onClick={() => setRole(r)} />)}</List>
         <Section title="Sense IA">
           <List><Row left={<Icon tone="good">▶</Icon>} title="Lectura i exposició amb rellotge" detail="Àrea 4 · exercicis 1 i 3" to="oral" /></List>
