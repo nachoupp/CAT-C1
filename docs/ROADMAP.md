@@ -82,3 +82,5 @@ Metodologia completa: document «Método Parla C1 · Metodología y hoja de ruta
 ## v6.21 — Verbs: terminacions subratllades a les taules, fitxa «Quan s'usa» a V1–V10 i botó «Ara practica» fix a baix a totes les lliçons
 
 ## v6.22 — Navegació reorganitzada: Avui · Aprèn · Practica (5 habilitats) · Exàmens · Jo (quadern, progrés, calendari, compte)
+
+## v6.23 — Veu estable: llavor fixa per text i estabilitat màxima a ElevenLabs, normalització de signes (cometes, guions llargs, punts suspensius)
