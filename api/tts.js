@@ -87,7 +87,17 @@ async function eleven(env, text) {
   const models = env.ELEVENLABS_MODEL ? [env.ELEVENLABS_MODEL] : ["eleven_v4", "eleven_v3"];
   let last = 0;
   // Una paraula sola (set, nou, quatre…) pot ser detectada com a francès: hi afegim un context català que no es pronuncia.
-  const spaced = text.replace(/(\p{L})-(?=\p{L})/gu, "$1 "); // «trenta-quatre» → «trenta quatre»: el guionet confon la detecció d'idioma
+  const spaced = text
+    .replace(/[«»"“”]/g, "")
+    .replace(/[–—]/g, ", ")
+    .replace(/…/g, ".")
+    .replace(/(\p{L})-(?=\p{L})/gu, "$1 ") // «trenta-quatre» → «trenta quatre»: el guionet confon la detecció d'idioma
+    .replace(/\s+/g, " ")
+    .trim();
+  // Mateix text → mateixa llavor i veu estable: així una paraula no sona diferent cada vegada.
+  let seed = 2166136261;
+  for (const ch of spaced) seed = Math.imul(seed ^ ch.codePointAt(0), 16777619) >>> 0;
+  const steady = { seed, voice_settings: { stability: 1.0, similarity_boost: 0.85, use_speaker_boost: true } };
   const short = spaced.split(/\s+/).length <= 3 && !/[.!?]$/.test(spaced);
   const say = short ? spaced + "." : spaced;
   for (const model_id of models) {
@@ -96,7 +106,9 @@ async function eleven(env, text) {
       headers: { "xi-api-key": env.ELEVENLABS_API_KEY, "Content-Type": "application/json" },
       body: JSON.stringify({ text: say, model_id, language_code: "ca", ...extra })
     });
-    let r = await post(short ? { previous_text: "Els nombres en català: un, dos, tres, quatre, cinc, sis, set, vuit, nou, deu." } : {});
+    const ctx = short ? { previous_text: "Els nombres en català: un, dos, tres, quatre, cinc, sis, set, vuit, nou, deu." } : {};
+    let r = await post({ ...steady, ...ctx });
+    if (!r.ok && r.status !== 401 && r.status !== 429) r = await post(ctx);
     if (!r.ok && short && r.status !== 401 && r.status !== 429) r = await post({});
     if (r.ok) return { audio: Buffer.from(await r.arrayBuffer()), type: "audio/mpeg" };
     last = r.status;
