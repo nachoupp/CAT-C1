@@ -106,3 +106,8 @@ Metodologia completa: document «Método Parla C1 · Metodología y hoja de ruta
 - «Simulacre oficial» sencer: Àrea 1 amb àudios de dues audicions i full V/F i a/b/c, Àrea 2 amb full de 30, Àrea 3 amb les dues consignes de la convocatòria i correcció amb la rúbrica, Àrea 4 guiada. Informe amb nota per àrea i ítems fallats.
 - Simulacre 1 (diagnòstic): maig 2024, 31 de gener. Simulacre 2 (assaig general): gener 2024, 21 de febrer. Totes dues dates al calendari.
 - Conversa: errors del micròfon visibles i detector de pauses arreglat als mòbils.
+
+## v6.28 — Veu d'Aina sense servidor propi
+- `/api/tts` crida el Space de Hugging Face `projecte-aina/matxa-alvocat-tts-ca` amb `@gradio/client` (Olga i Quim, accent balear) com a primera veu, amb ElevenLabs de reserva si tarda més de 22 s o falla.
+- L'app desperta el Space en obrir-se; avisa si s'està despertant i quan sona la reserva; després d'una reserva fa servir ElevenLabs 90 s i torna a provar Aina. L'àudio de reserva no es desa a la memòria cau.
+- Perfil → Veu: Olga, Quim o ElevenLabs.

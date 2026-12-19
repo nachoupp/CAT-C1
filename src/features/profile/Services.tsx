@@ -5,7 +5,7 @@ import { askAI, AiError } from "../../lib/ai";
 import { playText } from "../../lib/audio";
 
 const AI_NAME = { gemini: "Gemini (Google)", claude: "Claude (Anthropic)" } as const;
-const TTS_NAME = { aina: "Projecte Aina", azure: "Azure", elevenlabs: "ElevenLabs" } as const;
+const TTS_NAME = { "aina-space": "Projecte Aina (Space de Hugging Face, amb reserva)", aina: "Projecte Aina", azure: "Azure", elevenlabs: "ElevenLabs" } as const;
 
 function Line({ ok, title, detail }: { ok: boolean; title: string; detail: string }) {
   return (

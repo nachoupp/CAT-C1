@@ -12,9 +12,10 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@gradio/client": "^2.9.0",
+    "@supabase/supabase-js": "^2.49.4",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "@supabase/supabase-js": "^2.49.4"
+    "react-dom": "^19.1.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.4",

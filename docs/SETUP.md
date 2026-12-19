@@ -39,3 +39,9 @@ Pots posar-ne una o diverses; l'ordre de preferència és Aina → Azure → Ele
 
 ## 4. Desplega
 Vercel → Deployments → **Redeploy**. Comprova a Perfil que pots crear un compte, que la veu sona i que la correcció amb IA respon.
+
+## Veu d'Aina (Space de Hugging Face)
+- Per defecte, `/api/tts` fa servir el Space públic `projecte-aina/matxa-alvocat-tts-ca` (Matxa + alVoCat, accent balear: Olga i Quim) amb `@gradio/client`, sense clau ni servidor propi. Si tarda més de ~22 s (Space adormit) o falla, aquella frase sona amb ElevenLabs i l'app hi resta 90 s mentre el Space es desperta.
+- `AINA_SPACE=usuari/nom`: el teu duplicat del Space (recomanat: no depens de la cua pública). `AINA_SPACE=off`: desactiva Aina.
+- `HF_TOKEN`: token de lectura de Hugging Face, necessari si el duplicat és privat.
+- Paràmetres de l'API comprovats el 19/12/2026 (`/predict`: text, accent, spk_name, temperature, length_scale). Si canvien, revisa «Use via API» al Space i `api/_aina_space.js`.

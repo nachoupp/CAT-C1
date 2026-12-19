@@ -110,7 +110,7 @@ function Backup() {
 }
 
 const VOICE_NOTE: Record<string, string> = {
-  aina: "Veus del Projecte Aina (BSC). Olga i Quim tenen accent balear, el que sentiràs a l'examen de la GOIB; Èlia i Grau, central.",
+  aina: "Veus del Projecte Aina (BSC), amb accent balear com a l'examen del GOIB. Si el Space d'Aina tarda (s'adorm si no s'usa), aquella frase sona amb ElevenLabs. Tria «ElevenLabs» per fer-la servir sempre.",
   azure: "Veus neuronals de Microsoft Azure en català central.",
   elevenlabs: "Veu d'ElevenLabs (model v3) en català."
 };

@@ -1,5 +1,5 @@
 /**
- * Àudio en català: primer la veu neuronal del servidor (/api/tts: Aina/Matxa, Azure o ElevenLabs);
+ * Àudio en català: primer la veu neuronal del servidor (/api/tts: Aina/Matxa al Space de Hugging Face, Azure o ElevenLabs);
  * si no està configurada, la veu del dispositiu.
  */
 import { accessToken } from "./supabase";
@@ -42,6 +42,25 @@ export function serverVoices(): Promise<VoiceInfo> {
   return voicesP;
 }
 
+/** Desperta el Space d'Aina en obrir l'app (un Space gratuït s'adorm si no s'usa). Una vegada per sessió, en segon pla. */
+let woke = false;
+export function warmVoice(): void {
+  if (woke) return;
+  woke = true;
+  void (async () => {
+    const info = await serverVoices();
+    if (info.provider !== "aina" || (getState().settings.voice ?? "") === "eleven") return;
+    try {
+      const token = await accessToken();
+      await fetch("/api/tts?wake=1", { headers: token ? { Authorization: `Bearer ${token}` } : {} });
+    } catch { /* només és un escalfament */ }
+  })();
+}
+
+let warnedSlow = false, warnedFallback = false;
+/** Després d'una reserva, 90 s amb ElevenLabs perquè cada frase no esperi el Space; llavors es torna a provar Aina. */
+let ainaPauseUntil = 0;
+
 /** El servidor no té veu neuronal configurada (només llavors es fa servir la del dispositiu). */
 export const neuralMissing = (): boolean => neuralOff;
 
@@ -58,7 +77,8 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 /** URL d'àudio neuronal per a un text, o null si falla (neuralMissing() diu si és que no hi ha servidor de veu). */
 export async function neuralUrl(text: string, rate = 1): Promise<string | null> {
   if (neuralOff) return null;
-  const voice = getState().settings.voice ?? "";
+  const chosen = getState().settings.voice ?? "";
+  const voice = chosen !== "eleven" && Date.now() < ainaPauseUntil ? "eleven" : chosen;
   const key = `${voice}|${rate}|${text}`;
   const hit = cache.get(key);
   if (hit) return hit;
@@ -66,11 +86,15 @@ export async function neuralUrl(text: string, rate = 1): Promise<string | null> 
     for (let i = 0; i < 3; i++) {
       try {
         const token = await accessToken();
-        const r = await fetch(`/api/tts?c=3&v=${voice}&r=${rate}&t=${encodeURIComponent(text)}`, { headers: token ? { Authorization: `Bearer ${token}` } : {} });
+        // Si tarda, és que el Space d'Aina s'està despertant: ho diem una vegada.
+        const slow = setTimeout(() => { if (!warnedSlow && voice !== "eleven") { warnedSlow = true; toast("La veu d'Aina s'està despertant… (pot tardar uns segons)"); } }, 5000);
+        const r = await fetch(`/api/tts?c=4&v=${voice}&r=${rate}&t=${encodeURIComponent(text)}`, { headers: token ? { Authorization: `Bearer ${token}` } : {} }).finally(() => clearTimeout(slow));
+        if (r.headers.get("x-voice-fallback") && voice !== "eleven") ainaPauseUntil = Date.now() + 90000;
+        if (r.headers.get("x-voice-fallback") && !warnedFallback) { warnedFallback = true; toast(`Aina no ha respost a temps: ara sona ${r.headers.get("x-voice-provider") === "elevenlabs" ? "ElevenLabs" : "la veu de reserva"}.`); }
         if (r.status === 404) { neuralOff = true; return null; }
         if (r.ok && (r.headers.get("content-type") ?? "").includes("audio")) {
           const url = URL.createObjectURL(await r.blob());
-          cache.set(key, url);
+          if (!r.headers.get("x-voice-fallback")) cache.set(key, url);
           return url;
         }
         if (r.status === 401 || r.status === 400) return null;

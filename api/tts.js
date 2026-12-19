@@ -1,22 +1,27 @@
 // Parla C1 · veu neuronal en català (/api/tts?t=text&v=veu&r=velocitat)
-// Variables d'entorn (posa'n un; si n'hi ha diversos, Aina té prioritat i els altres fan de reserva):
+// Proveïdors, per ordre: Space d'Aina a Hugging Face (actiu per defecte, sense clau; vegeu _aina_space.js),
+// servidor propi d'Aina, Azure i ElevenLabs. Si un falla o tarda, es prova el següent.
+// Variables d'entorn:
 //   AINA_TTS_URL (+ opcional AINA_TTS_TOKEN)                      → servidor propi projecteaina/tts-api (Matxa, gratuït, accent balear)
 //   AZURE_SPEECH_KEY + AZURE_SPEECH_REGION (p. ex. westeurope)  → veus ca-ES-JoanaNeural, ca-ES-EnricNeural, ca-ES-AlbaNeural
 //   ELEVENLABS_API_KEY (+ opcional ELEVENLABS_VOICE_ID)           → model eleven_v3 (admet català)
 import { requireUser } from "./_auth.js";
 import { spellNumbers } from "./_num.js";
+import { ainaSpace, spaceEnabled, providerOrder } from "./_aina_space.js";
 
 const VOICES = { joana: "ca-ES-JoanaNeural", enric: "ca-ES-EnricNeural", alba: "ca-ES-AlbaNeural" };
 // Aina / Matxa: veu → codi d'accent
 const AINA = { quim: "ca-ba", olga: "ca-ba", grau: "ca-es", elia: "ca-es", pere: "ca-nw", emma: "ca-nw", lluc: "ca-va", gina: "ca-va" };
 const LISTS = {
   aina: [["olga", "Olga · balear"], ["quim", "Quim · balear"], ["elia", "Èlia · central"], ["grau", "Grau · central"]],
+  space: [["olga", "Olga · balear"], ["quim", "Quim · balear"]],
   azure: [["joana", "Joana"], ["enric", "Enric"], ["alba", "Alba"]],
   elevenlabs: [["eleven", "ElevenLabs"]]
 };
 
 function providers(env) {
   const p = [];
+  if (spaceEnabled(env)) p.push("space");
   if (env.AINA_TTS_URL) p.push("aina");
   if (env.AZURE_SPEECH_KEY && env.AZURE_SPEECH_REGION) p.push("azure");
   if (env.ELEVENLABS_API_KEY) p.push("elevenlabs");
@@ -46,24 +51,39 @@ export default async function handler(req, res) {
   const env = process.env;
   const list = providers(env);
   if (req.query.list) {
-    const voices = list.length ? LISTS[list[0]].map(([id, label]) => ({ id, label })) : [];
-    return res.status(200).json({ provider: list[0] || null, voices });
+    const first = list[0] || null;
+    const voices = first ? LISTS[first].map(([id, label]) => ({ id, label })) : [];
+    // Amb Aina i ElevenLabs alhora, ElevenLabs també es pot triar com a veu principal.
+    if (first !== "elevenlabs" && list.includes("elevenlabs")) voices.push({ id: "eleven", label: "ElevenLabs" });
+    return res.status(200).json({ provider: first === "space" ? "aina" : first, voices });
+  }
+  // Desperta el Space (l'app ho demana en obrir-se): la primera frase després ja no s'haurà d'esperar.
+  if (req.query.wake) {
+    if (!list.includes("space")) return res.status(200).json({ ok: false, reason: "sense Space" });
+    const t0 = Date.now();
+    try { await ainaSpace(env, "Bon dia.", "olga", 50000); return res.status(200).json({ ok: true, ms: Date.now() - t0 }); }
+    catch (e) { return res.status(200).json({ ok: false, ms: Date.now() - t0, error: String(e.message || e) }); }
   }
   const text = spellNumbers(String(req.query.t || "").slice(0, 2500)).trim();
   if (!text) return res.status(400).json({ error: "text buit" });
   const rate = Math.max(0.6, Math.min(1.4, Number(req.query.r) || 1));
   if (!list.length) return res.status(404).json({ error: "Falta AINA_TTS_URL, AZURE_SPEECH_KEY o ELEVENLABS_API_KEY" });
   const v = String(req.query.v || "");
+  const order = providerOrder(list, v);
   const errors = [];
-  for (const p of list) {
+  for (const p of order) {
     try {
       let out;
-      if (p === "aina") out = await aina(env, text, v);
+      // Si hi ha reserva, el Space té ~22 s; si és l'única veu, pot esperar que es desperti.
+      if (p === "space") out = await ainaSpace(env, text, v, order.length > 1 ? 22000 : 50000);
+      else if (p === "aina") out = await aina(env, text, v);
       else if (p === "azure") out = await azure(env, text, VOICES[v] || VOICES.joana, rate);
       else out = await eleven(env, text);
       res.setHeader("Content-Type", out.type);
       res.setHeader("X-Voice-Provider", p);
-      res.setHeader("Cache-Control", "private, max-age=31536000, immutable");
+      if (errors.length) res.setHeader("X-Voice-Fallback", encodeURIComponent(errors.join("; ").slice(0, 200)));
+      // Una veu de reserva no es desa a la memòria cau: la propera vegada es tornarà a provar la veu triada.
+      res.setHeader("Cache-Control", errors.length ? "no-store" : "private, max-age=31536000, immutable");
       return res.status(200).send(out.audio);
     } catch (e) { errors.push(String(e.message || e)); }
   }
