@@ -1,4 +1,4 @@
-import type { BankItem, Barbarism, Connector, DiagnosticItem, Exam, Idiom, Lesson, Milestone, Roleplay, WritingPrompt } from "../lib/types";
+import type { BankItem, Barbarism, Connector, DiagnosticItem, Exam, Idiom, Lesson, Milestone, Roleplay, WritingPrompt, ClozeText } from "../lib/types";
 import milestonesJson from "./milestones.json";
 import bankJson from "./area2-bank.json";
 import idiomsJson from "./idioms.json";
@@ -9,11 +9,19 @@ import oralJson from "./oral.json";
 import examsJson from "./exams.json";
 import lessonsJson from "./lessons.json";
 import promptsJson from "./writing-prompts.json";
+import textsJson from "./area2-texts.json";
 import roleplaysJson from "./roleplays.json";
 import diagJson from "./diagnostic.json";
 
 export const MILESTONES = (milestonesJson as Milestone[]).slice().sort((a, b) => a.date.localeCompare(b.date));
 export const BANK = bankJson as BankItem[];
+export const AREA2_TEXTS = textsJson as ClozeText[];
+/** Fenòmens de l'Àrea 2, en l'ordre de pes a l'examen real (2020-2026). */
+export const AREA2_TOPICS: { id: string; label: string }[] = [
+  { id: "ortografia", label: "Ortografia" }, { id: "lexic", label: "Lèxic i barbarismes" }, { id: "verbs", label: "Verbs" },
+  { id: "preposicions", label: "Preposicions" }, { id: "pronoms", label: "Pronoms febles" }, { id: "relatius", label: "Relatius" },
+  { id: "frases-fetes", label: "Frases fetes" }, { id: "puntuacio", label: "Puntuació" }, { id: "text", label: "Text amb buits" }
+];
 export const IDIOMS = idiomsJson as Idiom[];
 export const BARBARISMS = barbJson as Barbarism[];
 export const CONNECTORS = connJson as Connector[];

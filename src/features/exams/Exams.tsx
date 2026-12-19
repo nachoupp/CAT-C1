@@ -4,7 +4,8 @@ import { ItemQuiz, ResultsList, type ItemResult } from "../../components/ItemQui
 import { LiveEditor } from "../../components/LiveEditor";
 import { MOCKS, STRATEGY, type MockExam } from "../../content/mocks";
 import { ALL_RULES } from "../../content/rules";
-import { BANK, EXAMS, LINKS } from "../../content";
+import { EXAMS, LINKS } from "../../content";
+import { examSet } from "../practice/items";
 import type { ChoiceItem } from "../../content/units";
 import { useStore, setState, award } from "../../lib/store";
 import { isoDate } from "../../lib/dates";
@@ -208,7 +209,7 @@ function Comprehension({ m, live, onDone }: { m: MockExam; live: boolean; onDone
 }
 
 function SystemArea({ live, onDone }: { live: boolean; onDone: (o: AreaOutcome) => void }) {
-  const items = useMemo<ChoiceItem[]>(() => shuffle(BANK).slice(0, 30).map((b) => ({ type: "choice", q: b.prompt, options: shuffle([b.answer, ...b.distractors]), answer: b.answer, e: b.explanation })), []);
+  const items = useMemo<ChoiceItem[]>(() => examSet(30).map((b) => ({ type: "choice", q: b.prompt, options: shuffle([b.answer, ...b.distractors]), answer: b.answer, e: b.explanation })), []);
   return (
     <>
       <Card className="mb-4 p-4 text-[14.5px] text-muted">30 preguntes. Cal encertar-ne 18 (60 %).</Card>

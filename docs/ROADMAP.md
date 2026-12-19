@@ -92,3 +92,9 @@ Metodologia completa: document «Método Parla C1 · Metodología y hoja de ruta
 - Guia d'estil: tres tipus nous que surten a l'examen (ressenya, notícia, article per a revista) i, a cada tipus, quantes vegades ha sortit. La guia s'obre amb el tipus de la consigna.
 - Avís de 0 punts per sota de 155 / 235 paraules (norma oficial), també dins la correcció amb IA.
 - Enllaços de PDF i àudios de les 13 convocatòries a la web nova de l'IEB (iebalearics.org).
+
+## v6.9 — Banc de l'Àrea 2 amb el pes de l'examen real
+- De 36 a 193 preguntes, totes etiquetades per fenomen (ortografia, lèxic i barbarismes, verbs, preposicions, pronoms, relatius, frases fetes, puntuació). Preguntes pròpies, no copiades dels exàmens oficials.
+- 3 textos amb 10 buits cadascun, com els ítems 21-30 de l'examen.
+- Simulacre Àrea 2 (i Àrea 2 de l'Examen Parla): 20 frases amb el repartiment real (5 d'ortografia, 5 de lèxic, 3 de verbs…) + un text de 10 buits, que es veu sencer mentre respons.
+- Repàs espaiat: es pot filtrar per tema.

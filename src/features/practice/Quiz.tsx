@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Page, Card, Btn, Bar, Pill, Note } from "../../components/ui";
-import { BANK } from "../../content";
+import { BANK, AREA2_TOPICS } from "../../content";
 import { getState, setState, award } from "../../lib/store";
 import { grade, pickForSession } from "../../lib/srs";
 import { isoDate } from "../../lib/dates";
@@ -33,12 +33,15 @@ function weakTopics(): string[] {
     .map(([id]) => BANK.find((b) => b.id === id)?.explanation).filter((x): x is string => !!x);
 }
 
+function pickBank(topic: string): QuizItem[] {
+  const s = getState();
+  const pool = BANK.filter((b) => !topic || b.topic === topic);
+  return pickForSession(pool.map((b) => b.id), s.cards, 10, isoDate()).map((id) => fromBank(BANK.find((b) => b.id === id)!));
+}
+
 export default function Quiz({ ai = false }: { ai?: boolean }) {
-  const initial = useMemo<QuizItem[] | null>(() => {
-    if (ai) return null;
-    const s = getState();
-    return pickForSession(BANK.map((b) => b.id), s.cards, 10, isoDate()).map((id) => fromBank(BANK.find((b) => b.id === id)!));
-  }, [ai]);
+  const [topic, setTopic] = useState("");
+  const initial = useMemo<QuizItem[] | null>(() => (ai ? null : pickBank("")), [ai]);
   const [items, setItems] = useState<QuizItem[] | null>(initial);
   const [err, setErr] = useState<string | null>(null);
   const [k, setK] = useState(0);
@@ -127,6 +130,14 @@ Respon NOMÉS amb un array JSON: [{"q":"...","ok":"opció correcta","no":["distr
   };
   return (
     <Page title={ai ? "Preguntes amb IA" : "Repàs espaiat"} back={back}>
+      {!ai && k === 0 && chosen === null && (
+        <div className="mb-3 flex flex-wrap gap-1.5" aria-label="Tema">
+          {[{ id: "", label: "Tot" }, ...AREA2_TOPICS].map((t) => (
+            <button key={t.id} aria-pressed={topic === t.id} onClick={() => { setTopic(t.id); setItems(pickBank(t.id)); setOk(0); }}
+              className={`rounded-full px-2.5 py-1 text-[12.5px] font-medium ${topic === t.id ? "bg-accent text-white" : "bg-card ring-1 ring-line"}`}>{t.label}</button>
+          ))}
+        </div>
+      )}
       <div className="mb-2 text-[13.5px] text-muted tabular">Pregunta {k + 1} de {items.length}</div>
       <Bar value={(k / items.length) * 100} />
       <div className="mt-4"><QuestionCard item={item} chosen={chosen} onChoose={choose} /></div>

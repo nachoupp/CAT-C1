@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
 import { useShuffled } from "../../lib/useShuffled";
 import { Page, Card, Btn, Bar, Pill, Segmented, List, Row } from "../../components/ui";
-import { BANK } from "../../content";
+import { AREA2_TEXTS } from "../../content";
 import { setState, award } from "../../lib/store";
 import { grade } from "../../lib/srs";
 import { isoDate } from "../../lib/dates";
-import { shuffle, fmtClock } from "../../lib/text";
-import { fromBank, type QuizItem } from "./items";
+import { fmtClock } from "../../lib/text";
+import { fromBank, examSet, type QuizItem } from "./items";
+import type { BankItem } from "../../lib/types";
 
 const NO_OPTS: string[] = [];
 type Len = "15" | "30";
@@ -19,6 +20,7 @@ export default function ExamSim() {
       <Page title="Simulacre Àrea 2" subtitle="Sense correccions fins al final, amb el temps de l'examen." back={{ to: "practica", label: "Practica" }}>
         <Card className="space-y-4 p-4">
           <Segmented value={len} onChange={setLen} options={[{ value: "15", label: "15 preguntes · 20 min" }, { value: "30", label: "30 preguntes · 40 min" }]} />
+          <p className="text-[14px] text-muted">Com a l'examen oficial: les preguntes surten amb el pes real de cada fenomen (ortografia i lèxic, gairebé la meitat). El de 30 acaba amb un text amb 10 buits, com els ítems 21-30.</p>
           <p className="text-[15px] text-muted">Per aprovar l'àrea cal un 60 % (18 de 30). Fes primer les que saps i torna als dubtes al final.</p>
           <Btn block onClick={() => setStarted(true)}>Comença</Btn>
         </Card>
@@ -29,7 +31,8 @@ export default function ExamSim() {
 }
 
 function Run({ n }: { n: number }) {
-  const items = useMemo<QuizItem[]>(() => shuffle(BANK).slice(0, n).map(fromBank), [n]);
+  const src = useMemo<BankItem[]>(() => examSet(n), [n]);
+  const items = useMemo<QuizItem[]>(() => src.map(fromBank), [src]);
   const [answers, setAnswers] = useState<(string | null)[]>(() => items.map(() => null));
   const [k, setK] = useState(0);
   const [left, setLeft] = useState(n * 80);
@@ -83,8 +86,9 @@ function Run({ n }: { n: number }) {
         <span className={`font-semibold ${left < 120 ? "text-bad" : ""}`}>{fmtClock(left)}</span>
       </div>
       <Bar value={(answered / n) * 100} />
+      {src[k]?.cloze && <ClozePassage textId={src[k].cloze!} src={src} answers={answers} current={k} onPick={setK} />}
       <Card className="mt-4 p-4">
-        <div className="mb-4 text-[19px] font-semibold leading-snug">{items[k].prompt}</div>
+        <div className="mb-4 text-[19px] font-semibold leading-snug">{src[k]?.cloze ? `Buit ${src[k].gap}: ` : ""}{items[k].prompt}</div>
         <div className="space-y-2">
           {opts.map((o) => (
             <button key={o} onClick={() => setAnswers((a) => a.map((x, i) => (i === k ? o : x)))}
@@ -103,5 +107,26 @@ function Run({ n }: { n: number }) {
         ))}
       </div>
     </Page>
+  );
+}
+
+/** Text sencer amb els buits numerats (ítems 21-30): es veu el que has triat i el buit actual. */
+function ClozePassage({ textId, src, answers, current, onPick }: { textId: string; src: BankItem[]; answers: (string | null)[]; current: number; onPick: (i: number) => void }) {
+  const t = AREA2_TEXTS.find((x) => x.id === textId);
+  if (!t) return null;
+  const parts = t.text.split(/\[(\d+)\]/);
+  return (
+    <Card className="mt-4 p-4 text-[15.5px] leading-relaxed">
+      <div className="mb-2 text-[12.5px] font-semibold uppercase tracking-wider text-muted">Text · {t.title}</div>
+      <p>{parts.map((p, i) => {
+        if (i % 2 === 0) return <span key={i}>{p}</span>;
+        const idx = src.findIndex((b) => b.cloze === textId && b.gap === +p);
+        const a = idx >= 0 ? answers[idx] : null;
+        return (
+          <button key={i} onClick={() => idx >= 0 && onPick(idx)} aria-label={`Buit ${p}`}
+            className={`mx-0.5 rounded-md px-1.5 font-semibold ${idx === current ? "bg-accent text-white" : a ? "bg-accent/15 text-accent" : "bg-bg text-muted"}`}>({p}) {a ?? "____"}</button>
+        );
+      })}</p>
+    </Card>
   );
 }

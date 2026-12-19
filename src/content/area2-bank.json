@@ -7,7 +7,8 @@
    "digue-la",
    "diga-li"
   ],
-  "explanation": "«Dir» porta complement indirecte: a ella → li."
+  "explanation": "«Dir» porta complement indirecte: a ella → li.",
+  "topic": "pronoms"
  },
  {
   "id": "b2",
@@ -17,7 +18,8 @@
    "les",
    "los"
   ],
-  "explanation": "Complement directe masculí plural: els."
+  "explanation": "Complement directe masculí plural: els.",
+  "topic": "pronoms"
  },
  {
   "id": "b3",
@@ -27,7 +29,8 @@
    "en",
    "hi"
   ],
-  "explanation": "«Parlar de» → en; davant vocal s'apostrofa: n'hem."
+  "explanation": "«Parlar de» → en; davant vocal s'apostrofa: n'hem.",
+  "topic": "pronoms"
  },
  {
   "id": "b4",
@@ -37,7 +40,8 @@
    "en",
    "li"
   ],
-  "explanation": "Complement de lloc (al cinema) → hi."
+  "explanation": "Complement de lloc (al cinema) → hi.",
+  "topic": "pronoms"
  },
  {
   "id": "b5",
@@ -47,7 +51,8 @@
    "Truca-me",
    "Truca-em"
   ],
-  "explanation": "Darrere de vocal, «em» es redueix: truca'm."
+  "explanation": "Darrere de vocal, «em» es redueix: truca'm.",
+  "topic": "pronoms"
  },
  {
   "id": "b6",
@@ -57,7 +62,8 @@
    "a",
    "en"
   ],
-  "explanation": "El verb és «adonar-se de»."
+  "explanation": "El verb és «adonar-se de».",
+  "topic": "preposicions"
  },
  {
   "id": "b7",
@@ -67,7 +73,8 @@
    "de que",
    "en que"
   ],
-  "explanation": "Davant la conjunció «que», la preposició cau: content que."
+  "explanation": "Davant la conjunció «que», la preposició cau: content que.",
+  "topic": "preposicions"
  },
  {
   "id": "b8",
@@ -77,7 +84,8 @@
    "en",
    "a"
   ],
-  "explanation": "«Quedar amb algú»."
+  "explanation": "«Quedar amb algú».",
+  "topic": "preposicions"
  },
  {
   "id": "b9",
@@ -87,7 +95,8 @@
    "a",
    "de"
   ],
-  "explanation": "«Pensar en algú» (pensar a + infinitiu = recordar de fer)."
+  "explanation": "«Pensar en algú» (pensar a + infinitiu = recordar de fer).",
+  "topic": "preposicions"
  },
  {
   "id": "b10",
@@ -97,7 +106,8 @@
    "sin embargo",
    "en canvi de"
   ],
-  "explanation": "«Sin embargo» és castellà: tanmateix, no obstant això."
+  "explanation": "«Sin embargo» és castellà: tanmateix, no obstant això.",
+  "topic": "lexic"
  },
  {
   "id": "b11",
@@ -107,7 +117,8 @@
    "llevar a cap",
    "portar a cap"
   ],
-  "explanation": "«Llevar a cabo» es diu «dur a terme»."
+  "explanation": "«Llevar a cabo» es diu «dur a terme».",
+  "topic": "lexic"
  },
  {
   "id": "b12",
@@ -117,7 +128,8 @@
    "terminat",
    "finit"
   ],
-  "explanation": "«Terminar» és castellanisme: acabar, enllestir."
+  "explanation": "«Terminar» és castellanisme: acabar, enllestir.",
+  "topic": "lexic"
  },
  {
   "id": "b13",
@@ -127,7 +139,8 @@
    "a nivell d'",
    "en quant a l'"
   ],
-  "explanation": "«A nivell de» és incorrecte si no hi ha nivells reals: quant a, pel que fa a."
+  "explanation": "«A nivell de» és incorrecte si no hi ha nivells reals: quant a, pel que fa a.",
+  "topic": "lexic"
  },
  {
   "id": "b14",
@@ -137,7 +150,8 @@
    "molt",
    "molts"
   ],
-  "explanation": "«Gent» és femení singular: molta gent."
+  "explanation": "«Gent» és femení singular: molta gent.",
+  "topic": "lexic"
  },
  {
   "id": "b15",
@@ -147,7 +161,8 @@
    "l'exàmen",
    "l'esamen"
   ],
-  "explanation": "«Examen» no porta accent (plana acabada en -en)."
+  "explanation": "«Examen» no porta accent (plana acabada en -en).",
+  "topic": "ortografia"
  },
  {
   "id": "b16",
@@ -157,7 +172,8 @@
    "comensar",
    "comenzar"
   ],
-  "explanation": "Davant a/o/u, so de s amb ç: començar."
+  "explanation": "Davant a/o/u, so de s amb ç: començar.",
+  "topic": "ortografia"
  },
  {
   "id": "b17",
@@ -167,7 +183,8 @@
    "vindràs",
    "vens"
   ],
-  "explanation": "Després de «quan» amb valor de futur: subjuntiu (vinguis)."
+  "explanation": "Després de «quan» amb valor de futur: subjuntiu (vinguis).",
+  "topic": "verbs"
  },
  {
   "id": "b18",
@@ -177,7 +194,8 @@
    "fa",
    "farà"
   ],
-  "explanation": "«Tant de bo» demana subjuntiu."
+  "explanation": "«Tant de bo» demana subjuntiu.",
+  "topic": "verbs"
  },
  {
   "id": "b19",
@@ -187,7 +205,8 @@
    "de",
    "en"
   ],
-  "explanation": "«Posar-se a + infinitiu»."
+  "explanation": "«Posar-se a + infinitiu».",
+  "topic": "preposicions"
  },
  {
   "id": "b20",
@@ -197,7 +216,8 @@
    "tant aviat com",
    "tan aviat que"
   ],
-  "explanation": "Comparació d'igualtat amb adverbi: tan... com."
+  "explanation": "Comparació d'igualtat amb adverbi: tan... com.",
+  "topic": "ortografia"
  },
  {
   "id": "b21",
@@ -207,7 +227,8 @@
    "atendre",
    "acudir-hi a"
   ],
-  "explanation": "Ser present en un acte: assistir. «Atendre» és posar atenció o ocupar-se d'algú."
+  "explanation": "Ser present en un acte: assistir. «Atendre» és posar atenció o ocupar-se d'algú.",
+  "topic": "lexic"
  },
  {
   "id": "b22",
@@ -217,7 +238,8 @@
    "me",
    "m'"
   ],
-  "explanation": "Davant consonant, forma reforçada: em molesta."
+  "explanation": "Davant consonant, forma reforçada: em molesta.",
+  "topic": "pronoms"
  },
  {
   "id": "b23",
@@ -227,7 +249,8 @@
    "Una abraçada,",
    "Fins aviat!"
   ],
-  "explanation": "Registre formal: Atentament, / Cordialment,"
+  "explanation": "Registre formal: Atentament, / Cordialment,",
+  "topic": "lexic"
  },
  {
   "id": "b24",
@@ -237,7 +260,8 @@
    "menjar fruita",
    "treballar molt"
   ],
-  "explanation": "Fer el préssec = fer el beneit, fer el ximple."
+  "explanation": "Fer el préssec = fer el beneit, fer el ximple.",
+  "topic": "frases-fetes"
  },
  {
   "id": "b25",
@@ -247,7 +271,8 @@
    "estar refredat",
    "tenir pressa"
   ],
-  "explanation": "Estar emprenyat, mosquejat."
+  "explanation": "Estar emprenyat, mosquejat.",
+  "topic": "frases-fetes"
  },
  {
   "id": "b26",
@@ -257,7 +282,8 @@
    "anar de festa",
    "perdre's"
   ],
-  "explanation": "Anar de bòlit = no donar l'abast."
+  "explanation": "Anar de bòlit = no donar l'abast.",
+  "topic": "frases-fetes"
  },
  {
   "id": "b27",
@@ -267,7 +293,8 @@
    "enfadar-se",
    "fer-se el valent"
   ],
-  "explanation": "Fer el desentès."
+  "explanation": "Fer el desentès.",
+  "topic": "frases-fetes"
  },
  {
   "id": "b28",
@@ -277,7 +304,8 @@
    "Per tant",
    "Ja que"
   ],
-  "explanation": "Connector concessiu: tot i que, malgrat que."
+  "explanation": "Connector concessiu: tot i que, malgrat que.",
+  "topic": "lexic"
  },
  {
   "id": "b29",
@@ -287,7 +315,8 @@
    "per tal que",
    "malgrat que"
   ],
-  "explanation": "Causa: perquè. «Per tal que» és finalitat."
+  "explanation": "Causa: perquè. «Per tal que» és finalitat.",
+  "topic": "lexic"
  },
  {
   "id": "b30",
@@ -297,7 +326,8 @@
    "que",
    "la qual"
   ],
-  "explanation": "Relatiu de lloc: on (o «en què»)."
+  "explanation": "Relatiu de lloc: on (o «en què»).",
+  "topic": "relatius"
  },
  {
   "id": "b31",
@@ -307,7 +337,8 @@
    "dos-centes",
    "dos cents"
   ],
-  "explanation": "Les centenes concorden: persones (f.) → dues-centes."
+  "explanation": "Les centenes concorden: persones (f.) → dues-centes.",
+  "topic": "ortografia"
  },
  {
   "id": "b32",
@@ -317,7 +348,8 @@
    "La",
    "Lo"
   ],
-  "explanation": "«Senyal» és masculí."
+  "explanation": "«Senyal» és masculí.",
+  "topic": "lexic"
  },
  {
   "id": "b33",
@@ -327,7 +359,8 @@
    "un",
    "uns"
   ],
-  "explanation": "«Anàlisi» és femení."
+  "explanation": "«Anàlisi» és femení.",
+  "topic": "lexic"
  },
  {
   "id": "b34",
@@ -337,7 +370,8 @@
    "en",
    "de"
   ],
-  "explanation": "«Arribar a un acord»."
+  "explanation": "«Arribar a un acord».",
+  "topic": "preposicions"
  },
  {
   "id": "b35",
@@ -347,7 +381,8 @@
    "desde",
    "dès"
   ],
-  "explanation": "Castellanisme «desde»: des que, des de."
+  "explanation": "Castellanisme «desde»: des que, des de.",
+  "topic": "ortografia"
  },
  {
   "id": "b36",
@@ -357,6 +392,1794 @@
    "Hi ha que",
    "Tenim que"
   ],
-  "explanation": "Obligació impersonal: cal + infinitiu (personal: haver de)."
+  "explanation": "Obligació impersonal: cal + infinitiu (personal: haver de).",
+  "topic": "verbs"
+ },
+ {
+  "id": "a2-ort1",
+  "prompt": "Necessitem ___ informació sobre el curs.",
+  "answer": "més",
+  "distractors": [
+   "mes",
+   "mès"
+  ],
+  "explanation": "«Més» (quantitat) porta accent diacrític; «mes» és el del calendari.",
+  "topic": "ortografia"
+ },
+ {
+  "id": "a2-ort2",
+  "prompt": "Aquest ___ de juny fa molta calor.",
+  "answer": "mes",
+  "distractors": [
+   "més",
+   "mès"
+  ],
+  "explanation": "«Mes» del calendari no porta accent.",
+  "topic": "ortografia"
+ },
+ {
+  "id": "a2-ort3",
+  "prompt": "Els nens ___ molt cansats després de l'excursió.",
+  "answer": "són",
+  "distractors": [
+   "son",
+   "sòn"
+  ],
+  "explanation": "«Són» (verb ser) porta diacrític; «son» és la ganes de dormir.",
+  "topic": "ortografia"
+ },
+ {
+  "id": "a2-ort4",
+  "prompt": "Tinc ___ i me'n vaig a dormir.",
+  "answer": "son",
+  "distractors": [
+   "són",
+   "sòn"
+  ],
+  "explanation": "«Son» (ganes de dormir) no porta accent.",
+  "topic": "ortografia"
+ },
+ {
+  "id": "a2-ort5",
+  "prompt": "No ___ si vindrà a la reunió.",
+  "answer": "sé",
+  "distractors": [
+   "se",
+   "sè"
+  ],
+  "explanation": "«Sé» (verb saber) porta accent; «se» és pronom.",
+  "topic": "ortografia"
+ },
+ {
+  "id": "a2-ort6",
+  "prompt": "Aquest cotxe ___ de segona mà.",
+  "answer": "és",
+  "distractors": [
+   "es",
+   "ès"
+  ],
+  "explanation": "«És» (verb ser) porta accent; «es» és pronom.",
+  "topic": "ortografia"
+ },
+ {
+  "id": "a2-ort7",
+  "prompt": "Ha viatjat per tot el ___.",
+  "answer": "món",
+  "distractors": [
+   "mon",
+   "mòn"
+  ],
+  "explanation": "«Món» porta diacrític per distingir-lo de «mon» (possessiu antic).",
+  "topic": "ortografia"
+ },
+ {
+  "id": "a2-ort8",
+  "prompt": "La meva ___ treballa a l'hospital.",
+  "answer": "dona",
+  "distractors": [
+   "dóna",
+   "donna"
+  ],
+  "explanation": "Des de la normativa del 2016, «dona» ja no porta accent.",
+  "topic": "ortografia"
+ },
+ {
+  "id": "a2-ort9",
+  "prompt": "T'ho diré ___ arribi a casa.",
+  "answer": "quan",
+  "distractors": [
+   "quant",
+   "qüan"
+  ],
+  "explanation": "«Quan» és temporal; «quant» expressa quantitat.",
+  "topic": "ortografia"
+ },
+ {
+  "id": "a2-ort10",
+  "prompt": "___ costa l'entrada del concert?",
+  "answer": "Quant",
+  "distractors": [
+   "Quan",
+   "Quànt"
+  ],
+  "explanation": "Per preguntar la quantitat o el preu: «quant».",
+  "topic": "ortografia"
+ },
+ {
+  "id": "a2-ort11",
+  "prompt": "No entenc ___ ho vols fer així.",
+  "answer": "per què",
+  "distractors": [
+   "perquè",
+   "perque"
+  ],
+  "explanation": "Pregunta (directa o indirecta) pel motiu: «per què», separat.",
+  "topic": "ortografia"
+ },
+ {
+  "id": "a2-ort12",
+  "prompt": "T'ho explico ___ ho entenguis bé.",
+  "answer": "perquè",
+  "distractors": [
+   "per què",
+   "per que"
+  ],
+  "explanation": "Causa o finalitat (= per tal que): «perquè», junt.",
+  "topic": "ortografia"
+ },
+ {
+  "id": "a2-ort13",
+  "prompt": "Ahir vam veure una ___ francesa.",
+  "answer": "pel·lícula",
+  "distractors": [
+   "pelícu la",
+   "pel.lícula"
+  ],
+  "explanation": "La ela geminada s'escriu amb punt volat: l·l.",
+  "topic": "ortografia"
+ },
+ {
+  "id": "a2-ort14",
+  "prompt": "És una alumna molt ___.",
+  "answer": "intel·ligent",
+  "distractors": [
+   "inteligent",
+   "intel·ligènt"
+  ],
+  "explanation": "«Intel·ligent» porta ela geminada i no porta accent (paraula aguda acabada en -nt).",
+  "topic": "ortografia"
+ },
+ {
+  "id": "a2-ort15",
+  "prompt": "Tenim molta ___ per aquest projecte.",
+  "answer": "il·lusió",
+  "distractors": [
+   "ilusió",
+   "il·lussió"
+  ],
+  "explanation": "«Il·lusió»: ela geminada i una sola essa sonora entre vocals.",
+  "topic": "ortografia"
+ },
+ {
+  "id": "a2-ort16",
+  "prompt": "Els ___ es queixen del soroll de la terrassa.",
+  "answer": "veïns",
+  "distractors": [
+   "veins",
+   "vehins"
+  ],
+  "explanation": "La dièresi indica que «ï» no fa diftong: ve-ïns.",
+  "topic": "ortografia"
+ },
+ {
+  "id": "a2-ort17",
+  "prompt": "Hem visitat molts ___ d'Europa.",
+  "answer": "països",
+  "distractors": [
+   "paisos",
+   "païssos"
+  ],
+  "explanation": "«Països»: dièresi per trencar el diftong i essa doble (so sord).",
+  "topic": "ortografia"
+ },
+ {
+  "id": "a2-ort18",
+  "prompt": "Hem fet una anàlisi ___ del text.",
+  "answer": "lingüística",
+  "distractors": [
+   "linguística",
+   "lingüistica"
+  ],
+  "explanation": "La dièresi fa sonar la u (gü) i és esdrúixola: lingüística.",
+  "topic": "ortografia"
+ },
+ {
+  "id": "a2-ort19",
+  "prompt": "És una ___ de temps.",
+  "answer": "qüestió",
+  "distractors": [
+   "questió",
+   "qüestio"
+  ],
+  "explanation": "«Qüestió»: dièresi a la u i accent a la o final (aguda en -ó).",
+  "topic": "ortografia"
+ },
+ {
+  "id": "a2-ort20",
+  "prompt": "Abans, el meu pare ___ el taxi cada nit.",
+  "answer": "conduïa",
+  "distractors": [
+   "conduia",
+   "condüia"
+  ],
+  "explanation": "A l'imperfet de «conduir», la dièresi marca l'hiat: con-du-ï-a.",
+  "topic": "ortografia"
+ },
+ {
+  "id": "a2-ort21",
+  "prompt": "Hem d'___ una festa per al final de curs.",
+  "answer": "organitzar",
+  "distractors": [
+   "organizar",
+   "organisar"
+  ],
+  "explanation": "Els verbs en -itzar s'escriuen amb tz: organitzar, realitzar.",
+  "topic": "ortografia"
+ },
+ {
+  "id": "a2-ort22",
+  "prompt": "El ___ d'aquest any és més alt.",
+  "answer": "pressupost",
+  "distractors": [
+   "presupost",
+   "pressupòst"
+  ],
+  "explanation": "«Pressupost»: essa doble i sense accent.",
+  "topic": "ortografia"
+ },
+ {
+  "id": "a2-ort23",
+  "prompt": "Hem consultat una ___ per fer el contracte.",
+  "answer": "advocada",
+  "distractors": [
+   "abogada",
+   "avocada"
+  ],
+  "explanation": "«Advocat/ada» s'escriu amb dv.",
+  "topic": "ortografia"
+ },
+ {
+  "id": "a2-ort24",
+  "prompt": "Aquest estiu farem un ___ a Menorca.",
+  "answer": "viatge",
+  "distractors": [
+   "viatje",
+   "viaje"
+  ],
+  "explanation": "Les paraules en -atge s'escriuen amb g: viatge, missatge.",
+  "topic": "ortografia"
+ },
+ {
+  "id": "a2-ort25",
+  "prompt": "S'ha espatllat el ___ de la cuina.",
+  "answer": "rellotge",
+  "distractors": [
+   "rellotje",
+   "relloje"
+  ],
+  "explanation": "«Rellotge» s'escriu amb tg.",
+  "topic": "ortografia"
+ },
+ {
+  "id": "a2-ort26",
+  "prompt": "El curs és a ___ de les Illes Balears.",
+  "answer": "la Universitat",
+  "distractors": [
+   "l'Universitat",
+   "l' Universitat"
+  ],
+  "explanation": "L'article «la» no s'apostrofa davant de i o u àtones: la universitat.",
+  "topic": "ortografia"
+ },
+ {
+  "id": "a2-ort27",
+  "prompt": "Demà ens hem d'aixecar ___.",
+  "answer": "d'hora",
+  "distractors": [
+   "dora",
+   "d'ora"
+  ],
+  "explanation": "«D'hora» (aviat) s'escriu amb apòstrof i amb h.",
+  "topic": "ortografia"
+ },
+ {
+  "id": "a2-ort28",
+  "prompt": "És ___ molt antiga.",
+  "answer": "una història",
+  "distractors": [
+   "un'història",
+   "un' història"
+  ],
+  "explanation": "«Una» no s'apostrofa mai.",
+  "topic": "ortografia"
+ },
+ {
+  "id": "a2-ort29",
+  "prompt": "Ens preocupa ___ de la situació.",
+  "answer": "la anormalitat",
+  "distractors": [
+   "l'anormalitat",
+   "l' anormalitat"
+  ],
+  "explanation": "No s'apostrofa «la» davant de la a- negativa: la anormalitat, la asimetria.",
+  "topic": "ortografia"
+ },
+ {
+  "id": "a2-ort30",
+  "prompt": "A la reunió hi havia ___ persones.",
+  "answer": "vint-i-tres",
+  "distractors": [
+   "vint i tres",
+   "vinti-tres"
+  ],
+  "explanation": "Desenes i unitats amb guionet, i «i» entre guionets: vint-i-tres.",
+  "topic": "ortografia"
+ },
+ {
+  "id": "a2-ort31",
+  "prompt": "El ___ del grup ha fet unes declaracions.",
+  "answer": "portaveu",
+  "distractors": [
+   "porta-veu",
+   "porta veu"
+  ],
+  "explanation": "«Portaveu» és un compost que s'escriu junt.",
+  "topic": "ortografia"
+ },
+ {
+  "id": "a2-ort32",
+  "prompt": "Tot plegat ha estat un ___.",
+  "answer": "malentès",
+  "distractors": [
+   "mal entès",
+   "mal-entès"
+  ],
+  "explanation": "«Malentès» s'escriu en una sola paraula.",
+  "topic": "ortografia"
+ },
+ {
+  "id": "a2-ort33",
+  "prompt": "La salsa té un gust ___.",
+  "answer": "agredolç",
+  "distractors": [
+   "agre-dolç",
+   "agre dolç"
+  ],
+  "explanation": "«Agredolç» s'escriu junt.",
+  "topic": "ortografia"
+ },
+ {
+  "id": "a2-ort34",
+  "prompt": "La inauguració serà el 15 de ___.",
+  "answer": "març",
+  "distractors": [
+   "Març",
+   "marc"
+  ],
+  "explanation": "Els mesos s'escriuen amb minúscula i «març» porta ce trencada.",
+  "topic": "ortografia"
+ },
+ {
+  "id": "a2-ort35",
+  "prompt": "Hi ha ___ de més places a l'escola.",
+  "answer": "necessitat",
+  "distractors": [
+   "necesitat",
+   "nessesitat"
+  ],
+  "explanation": "«Necessitat»: ce i essa doble.",
+  "topic": "ortografia"
+ },
+ {
+  "id": "a2-lex1",
+  "prompt": "Heu d'___ el formulari abans de divendres.",
+  "answer": "emplenar",
+  "distractors": [
+   "rellenar",
+   "llenar"
+  ],
+  "explanation": "«Rellenar» i «llenar» són castellanismes: emplenar o omplir.",
+  "topic": "lexic"
+ },
+ {
+  "id": "a2-lex2",
+  "prompt": "La reunió ha estat ___ fins a nou avís.",
+  "answer": "ajornada",
+  "distractors": [
+   "aplazada",
+   "retrassada"
+  ],
+  "explanation": "«Aplazar» és castellà: en català, ajornar.",
+  "topic": "lexic"
+ },
+ {
+  "id": "a2-lex3",
+  "prompt": "Ens han ___ el lloguer un 10 %.",
+  "answer": "apujat",
+  "distractors": [
+   "subit",
+   "aumentat"
+  ],
+  "explanation": "Augmentar un preu: apujar (o augmentar, amb g).",
+  "topic": "lexic"
+ },
+ {
+  "id": "a2-lex4",
+  "prompt": "Hem de ___ una solució al problema.",
+  "answer": "trobar",
+  "distractors": [
+   "encontrar",
+   "trovar"
+  ],
+  "explanation": "Per dir «hallar», el verb és trobar.",
+  "topic": "lexic"
+ },
+ {
+  "id": "a2-lex5",
+  "prompt": "No me n'havia ___ fins ara.",
+  "answer": "assabentat",
+  "distractors": [
+   "enterat",
+   "enteratat"
+  ],
+  "explanation": "«Enterar-se» és un castellanisme: assabentar-se.",
+  "topic": "lexic"
+ },
+ {
+  "id": "a2-lex6",
+  "prompt": "La pel·lícula m'ha ___ molt.",
+  "answer": "agradat",
+  "distractors": [
+   "gustat",
+   "agradada"
+  ],
+  "explanation": "«Gustar» en aquest sentit és un castellanisme: agradar.",
+  "topic": "lexic"
+ },
+ {
+  "id": "a2-lex7",
+  "prompt": "Ha estat un ___ que no oblidarem.",
+  "answer": "esdeveniment",
+  "distractors": [
+   "aconteixement",
+   "acontecimient"
+  ],
+  "explanation": "«Acontecimiento» es diu esdeveniment.",
+  "topic": "lexic"
+ },
+ {
+  "id": "a2-lex8",
+  "prompt": "___ de tot, vull donar-vos les gràcies.",
+  "answer": "Abans",
+  "distractors": [
+   "Antes",
+   "Avans"
+  ],
+  "explanation": "«Abans» s'escriu amb b.",
+  "topic": "lexic"
+ },
+ {
+  "id": "a2-lex9",
+  "prompt": "Han suspès l'acte ___ la pluja.",
+  "answer": "a causa de",
+  "distractors": [
+   "degut a",
+   "debut a"
+  ],
+  "explanation": "«Degut a» com a locució causal no és correcta: a causa de, per culpa de.",
+  "topic": "lexic"
+ },
+ {
+  "id": "a2-lex10",
+  "prompt": "És un problema molt ___.",
+  "answer": "greu",
+  "distractors": [
+   "grave",
+   "grau"
+  ],
+  "explanation": "«Grave» és castellà: greu.",
+  "topic": "lexic"
+ },
+ {
+  "id": "a2-lex11",
+  "prompt": "Avui fa ___ calor.",
+  "answer": "molta",
+  "distractors": [
+   "molt",
+   "mucha"
+  ],
+  "explanation": "«Calor» és femení en català: la calor, molta calor.",
+  "topic": "lexic"
+ },
+ {
+  "id": "a2-lex12",
+  "prompt": "Per anar a l'aeroport, hem d'___ un taxi.",
+  "answer": "agafar",
+  "distractors": [
+   "cogir",
+   "coger"
+  ],
+  "explanation": "«Coger» es diu agafar.",
+  "topic": "lexic"
+ },
+ {
+  "id": "a2-lex13",
+  "prompt": "El metge m'ha ___ un antibiòtic.",
+  "answer": "receptat",
+  "distractors": [
+   "recetat",
+   "recepat"
+  ],
+  "explanation": "«Recetar» es diu receptar.",
+  "topic": "lexic"
+ },
+ {
+  "id": "a2-lex14",
+  "prompt": "La botiga ___ a les vuit del vespre.",
+  "answer": "tanca",
+  "distractors": [
+   "cierra",
+   "tanqueja"
+  ],
+  "explanation": "El verb és tancar.",
+  "topic": "lexic"
+ },
+ {
+  "id": "a2-lex15",
+  "prompt": "No vull ___ la feina a mitges.",
+  "answer": "deixar",
+  "distractors": [
+   "dejar",
+   "dixar"
+  ],
+  "explanation": "«Dejar» es diu deixar.",
+  "topic": "lexic"
+ },
+ {
+  "id": "a2-lex16",
+  "prompt": "El ___ de la porta s'ha espatllat.",
+  "answer": "pany",
+  "distractors": [
+   "cerrall",
+   "panya"
+  ],
+  "explanation": "«Cerradura» es diu pany.",
+  "topic": "lexic"
+ },
+ {
+  "id": "a2-lex17",
+  "prompt": "Tots hem de ___ les normes de seguretat.",
+  "answer": "complir",
+  "distractors": [
+   "cumplir",
+   "complimentar"
+  ],
+  "explanation": "«Cumplir» es diu complir; «complimentar» vol dir saludar amb cortesia.",
+  "topic": "lexic"
+ },
+ {
+  "id": "a2-lex18",
+  "prompt": "M'han ___ la cartera al mercat.",
+  "answer": "robat",
+  "distractors": [
+   "hurtat",
+   "rovat"
+  ],
+  "explanation": "«Hurtar» és castellà: robar o furtar.",
+  "topic": "lexic"
+ },
+ {
+  "id": "a2-lex19",
+  "prompt": "Vaig sentir un ___ quan vaig obrir la porta.",
+  "answer": "calfred",
+  "distractors": [
+   "escalofriu",
+   "calofred"
+  ],
+  "explanation": "«Escalofrío» es diu calfred o esgarrifança.",
+  "topic": "lexic"
+ },
+ {
+  "id": "a2-lex20",
+  "prompt": "A l'estiu, a Eivissa, hi ha molta ___.",
+  "answer": "gent",
+  "distractors": [
+   "gente",
+   "gens"
+  ],
+  "explanation": "«Gente» es diu gent.",
+  "topic": "lexic"
+ },
+ {
+  "id": "a2-lex21",
+  "prompt": "El preu ___ l'IVA.",
+  "answer": "inclou",
+  "distractors": [
+   "incloeix",
+   "incluye"
+  ],
+  "explanation": "«Incloure» es conjuga com «concloure»: inclou.",
+  "topic": "lexic"
+ },
+ {
+  "id": "a2-lex22",
+  "prompt": "Aquest ___ és per a tu.",
+  "answer": "regal",
+  "distractors": [
+   "regalo",
+   "regall"
+  ],
+  "explanation": "«Regalo» es diu regal.",
+  "topic": "lexic"
+ },
+ {
+  "id": "a2-lex23",
+  "prompt": "Hem rebut moltes ___ dels usuaris.",
+  "answer": "queixes",
+  "distractors": [
+   "quejes",
+   "quexes"
+  ],
+  "explanation": "«Quejas» es diu queixes.",
+  "topic": "lexic"
+ },
+ {
+  "id": "a2-lex24",
+  "prompt": "Ha estat un dia molt ___.",
+  "answer": "atrafegat",
+  "distractors": [
+   "ajetrejat",
+   "atrafagat"
+  ],
+  "explanation": "«Ajetreado» es diu atrafegat.",
+  "topic": "lexic"
+ },
+ {
+  "id": "a2-lex25",
+  "prompt": "___, la proposta no va convèncer ningú.",
+  "answer": "No obstant això",
+  "distractors": [
+   "Sin embargo",
+   "No obstant de"
+  ],
+  "explanation": "Connector de contrast: no obstant això, tanmateix.",
+  "topic": "lexic"
+ },
+ {
+  "id": "a2-lex26",
+  "prompt": "La sala era ___ de gent.",
+  "answer": "plena",
+  "distractors": [
+   "llena",
+   "plè"
+  ],
+  "explanation": "«Lleno» es diu ple, plena.",
+  "topic": "lexic"
+ },
+ {
+  "id": "a2-lex27",
+  "prompt": "El nen té ___ de la tempesta.",
+  "answer": "por",
+  "distractors": [
+   "miedo",
+   "pòr"
+  ],
+  "explanation": "«Miedo» es diu por, sense accent.",
+  "topic": "lexic"
+ },
+ {
+  "id": "a2-lex28",
+  "prompt": "Cal ___ el contracte abans de signar-lo.",
+  "answer": "llegir",
+  "distractors": [
+   "leer",
+   "lleguir"
+  ],
+  "explanation": "«Leer» es diu llegir.",
+  "topic": "lexic"
+ },
+ {
+  "id": "a2-lex29",
+  "prompt": "___ la teva ajuda, ho hem aconseguit.",
+  "answer": "Gràcies a",
+  "distractors": [
+   "Gracies a",
+   "Gràcia a"
+  ],
+  "explanation": "«Gràcies a» porta accent obert a la a.",
+  "topic": "lexic"
+ },
+ {
+  "id": "a2-lex30",
+  "prompt": "Ens hem de ___ abans de la reunió.",
+  "answer": "posar d'acord",
+  "distractors": [
+   "ficar d'acord",
+   "posar de acord"
+  ],
+  "explanation": "La locució és «posar-se d'acord», amb apòstrof.",
+  "topic": "lexic"
+ },
+ {
+  "id": "a2-ver1",
+  "prompt": "Si ___ temps, t'ajudaria.",
+  "answer": "tingués",
+  "distractors": [
+   "tindria",
+   "tenia"
+  ],
+  "explanation": "Condició hipotètica: si + imperfet de subjuntiu (tingués).",
+  "topic": "verbs"
+ },
+ {
+  "id": "a2-ver2",
+  "prompt": "Espero que l'examen ___ bé.",
+  "answer": "et vagi",
+  "distractors": [
+   "et va",
+   "t'aniria"
+  ],
+  "explanation": "Desig amb «espero que»: present de subjuntiu (vagi).",
+  "topic": "verbs"
+ },
+ {
+  "id": "a2-ver3",
+  "prompt": "Ahir jo ___ al cinema amb la Carla.",
+  "answer": "vaig anar",
+  "distractors": [
+   "vaig ir",
+   "va anar"
+  ],
+  "explanation": "Passat perifràstic de primera persona: vaig anar.",
+  "topic": "verbs"
+ },
+ {
+  "id": "a2-ver4",
+  "prompt": "Quan ___ gran, vull ser metgessa.",
+  "answer": "sigui",
+  "distractors": [
+   "seré",
+   "soc"
+  ],
+  "explanation": "Darrere de «quan» amb valor de futur: present de subjuntiu.",
+  "topic": "verbs"
+ },
+ {
+  "id": "a2-ver5",
+  "prompt": "Vull que ___ a la reunió de dijous.",
+  "answer": "vinguis",
+  "distractors": [
+   "vens",
+   "vindràs"
+  ],
+  "explanation": "«Voler que» demana subjuntiu.",
+  "topic": "verbs"
+ },
+ {
+  "id": "a2-ver6",
+  "prompt": "De petits, ___ cada dia a la platja.",
+  "answer": "anàvem",
+  "distractors": [
+   "anàbem",
+   "anavem"
+  ],
+  "explanation": "Imperfet d'«anar»: anàvem, amb v i accent.",
+  "topic": "verbs"
+ },
+ {
+  "id": "a2-ver7",
+  "prompt": "Si ho hagués sabut, no ___ vingut.",
+  "answer": "hauria",
+  "distractors": [
+   "habria",
+   "hauré"
+  ],
+  "explanation": "Condicional compost: hauria vingut.",
+  "topic": "verbs"
+ },
+ {
+  "id": "a2-ver8",
+  "prompt": "___ la porta en sortir, si us plau.",
+  "answer": "Tanqueu",
+  "distractors": [
+   "Tancar",
+   "Tanquessin"
+  ],
+  "explanation": "No s'ha d'usar l'infinitiu com a imperatiu: tanqueu.",
+  "topic": "verbs"
+ },
+ {
+  "id": "a2-ver9",
+  "prompt": "Els alumnes ja ___ els deures.",
+  "answer": "han fet",
+  "distractors": [
+   "han feit",
+   "han fets"
+  ],
+  "explanation": "Participi de «fer»: fet.",
+  "topic": "verbs"
+ },
+ {
+  "id": "a2-ver10",
+  "prompt": "No crec que ___ raó.",
+  "answer": "tinguis",
+  "distractors": [
+   "tens",
+   "tindràs"
+  ],
+  "explanation": "«No crec que» demana subjuntiu.",
+  "topic": "verbs"
+ },
+ {
+  "id": "a2-ver11",
+  "prompt": "És important que tothom ___ l'horari.",
+  "answer": "respecti",
+  "distractors": [
+   "respecta",
+   "respectarà"
+  ],
+  "explanation": "«És important que» demana subjuntiu.",
+  "topic": "verbs"
+ },
+ {
+  "id": "a2-ver12",
+  "prompt": "Encara no hem ___ cap resposta.",
+  "answer": "rebut",
+  "distractors": [
+   "rebit",
+   "recibit"
+  ],
+  "explanation": "Participi de «rebre»: rebut.",
+  "topic": "verbs"
+ },
+ {
+  "id": "a2-ver13",
+  "prompt": "M'agradaria que ___ amb nosaltres.",
+  "answer": "vinguessis",
+  "distractors": [
+   "vinguis",
+   "vindries"
+  ],
+  "explanation": "Darrere d'un condicional («m'agradaria»), imperfet de subjuntiu.",
+  "topic": "verbs"
+ },
+ {
+  "id": "a2-ver14",
+  "prompt": "Va relliscar ___.",
+  "answer": "i es va trencar el braç",
+  "distractors": [
+   "trencant-se el braç",
+   "trencant el braç"
+  ],
+  "explanation": "El gerundi no pot expressar una acció posterior: «i es va trencar».",
+  "topic": "verbs"
+ },
+ {
+  "id": "a2-ver15",
+  "prompt": "Els aspirants ___ presentar la documentació.",
+  "answer": "han de",
+  "distractors": [
+   "tenen que",
+   "hi han de"
+  ],
+  "explanation": "Obligació: haver de + infinitiu (o caldre).",
+  "topic": "verbs"
+ },
+ {
+  "id": "a2-ver16",
+  "prompt": "No contesta el telèfon: ___ a la feina.",
+  "answer": "deu ser",
+  "distractors": [
+   "igual és",
+   "a lo millor està"
+  ],
+  "explanation": "Probabilitat: deure + infinitiu (deu ser).",
+  "topic": "verbs"
+ },
+ {
+  "id": "a2-ver17",
+  "prompt": "Quan vaig arribar, ell ja ___ marxat.",
+  "answer": "havia",
+  "distractors": [
+   "hauria",
+   "ha"
+  ],
+  "explanation": "Acció anterior a una altra del passat: plusquamperfet (havia marxat).",
+  "topic": "verbs"
+ },
+ {
+  "id": "a2-ver18",
+  "prompt": "Volia que m'ho ___ abans.",
+  "answer": "diguessis",
+  "distractors": [
+   "diguis",
+   "dius"
+  ],
+  "explanation": "Després d'un verb en passat («volia que»), imperfet de subjuntiu.",
+  "topic": "verbs"
+ },
+ {
+  "id": "a2-ver19",
+  "prompt": "Si ___ aquí, ho veuries amb els teus ulls.",
+  "answer": "fossis",
+  "distractors": [
+   "series",
+   "eres"
+  ],
+  "explanation": "Condició hipotètica: si + imperfet de subjuntiu (fossis).",
+  "topic": "verbs"
+ },
+ {
+  "id": "a2-ver20",
+  "prompt": "Demà ___ a les set a la plaça.",
+  "answer": "ens veurem",
+  "distractors": [
+   "ens vegem",
+   "veurem-nos"
+  ],
+  "explanation": "Futur d'indicatiu i pronom davant: ens veurem.",
+  "topic": "verbs"
+ },
+ {
+  "id": "a2-pre1",
+  "prompt": "Ens veiem ___ les cinc a la porta.",
+  "answer": "a",
+  "distractors": [
+   "en",
+   "sobre"
+  ],
+  "explanation": "L'hora es marca amb «a»: a les cinc.",
+  "topic": "preposicions"
+ },
+ {
+  "id": "a2-pre2",
+  "prompt": "Estic cansat ___ repetir-ho.",
+  "answer": "de",
+  "distractors": [
+   "a",
+   "en"
+  ],
+  "explanation": "«Estar cansat de» + infinitiu.",
+  "topic": "preposicions"
+ },
+ {
+  "id": "a2-pre3",
+  "prompt": "Aquest regal és ___ tu.",
+  "answer": "per a",
+  "distractors": [
+   "per",
+   "pa"
+  ],
+  "explanation": "Destinatari: «per a».",
+  "topic": "preposicions"
+ },
+ {
+  "id": "a2-pre4",
+  "prompt": "Dubto ___ ho hagi entès.",
+  "answer": "que",
+  "distractors": [
+   "de que",
+   "de què"
+  ],
+  "explanation": "Les preposicions cauen davant de «que»: dubto que.",
+  "topic": "preposicions"
+ },
+ {
+  "id": "a2-pre5",
+  "prompt": "Confio ___ els meus companys.",
+  "answer": "en",
+  "distractors": [
+   "a",
+   "de"
+  ],
+  "explanation": "«Confiar en» algú.",
+  "topic": "preposicions"
+ },
+ {
+  "id": "a2-pre6",
+  "prompt": "Es dedica ___ la docència des de fa anys.",
+  "answer": "a",
+  "distractors": [
+   "en",
+   "per"
+  ],
+  "explanation": "«Dedicar-se a» alguna cosa.",
+  "topic": "preposicions"
+ },
+ {
+  "id": "a2-pre7",
+  "prompt": "Viu a prop ___ l'escola.",
+  "answer": "de",
+  "distractors": [
+   "a",
+   "en"
+  ],
+  "explanation": "«A prop de».",
+  "topic": "preposicions"
+ },
+ {
+  "id": "a2-pre8",
+  "prompt": "Estic d'acord ___ tu.",
+  "answer": "amb",
+  "distractors": [
+   "en",
+   "de"
+  ],
+  "explanation": "«Estar d'acord amb» algú.",
+  "topic": "preposicions"
+ },
+ {
+  "id": "a2-pre9",
+  "prompt": "S'interessa molt ___ la política local.",
+  "answer": "per",
+  "distractors": [
+   "en",
+   "de"
+  ],
+  "explanation": "«Interessar-se per» alguna cosa.",
+  "topic": "preposicions"
+ },
+ {
+  "id": "a2-pre10",
+  "prompt": "Tinc ganes ___ veure't.",
+  "answer": "de",
+  "distractors": [
+   "a",
+   "en"
+  ],
+  "explanation": "«Tenir ganes de» + infinitiu.",
+  "topic": "preposicions"
+ },
+ {
+  "id": "a2-pre11",
+  "prompt": "M'he oblidat ___ portar les claus.",
+  "answer": "de",
+  "distractors": [
+   "a",
+   "en"
+  ],
+  "explanation": "«Oblidar-se de» + infinitiu.",
+  "topic": "preposicions"
+ },
+ {
+  "id": "a2-pre12",
+  "prompt": "Per sort, vam arribar ___ per agafar el vaixell.",
+  "answer": "a temps",
+  "distractors": [
+   "en temps",
+   "amb temps"
+  ],
+  "explanation": "La locució és «a temps».",
+  "topic": "preposicions"
+ },
+ {
+  "id": "a2-pro1",
+  "prompt": "Aquests papers, ___ porto demà.",
+  "answer": "te'ls",
+  "distractors": [
+   "te'l",
+   "t'els"
+  ],
+  "explanation": "CI «et» + CD masculí plural «els» = te'ls.",
+  "topic": "pronoms"
+ },
+ {
+  "id": "a2-pro2",
+  "prompt": "La carta? Ja ___ he enviada al director.",
+  "answer": "l'hi",
+  "distractors": [
+   "li la",
+   "la li"
+  ],
+  "explanation": "CD femení «la» + CI «li» = la hi, que davant de vocal s'escriu l'hi.",
+  "topic": "pronoms"
+ },
+ {
+  "id": "a2-pro3",
+  "prompt": "Quantes pomes vols? ___ vull tres.",
+  "answer": "En",
+  "distractors": [
+   "Les",
+   "N'"
+  ],
+  "explanation": "Amb un numeral, el CD es pronominalitza amb «en».",
+  "topic": "pronoms"
+ },
+ {
+  "id": "a2-pro4",
+  "prompt": "Has parlat amb el veí? Sí, ___ he parlat.",
+  "answer": "hi",
+  "distractors": [
+   "li",
+   "en"
+  ],
+  "explanation": "Complement introduït per «amb» → hi.",
+  "topic": "pronoms"
+ },
+ {
+  "id": "a2-pro5",
+  "prompt": "És intel·ligent? Sí que ___ és.",
+  "answer": "ho",
+  "distractors": [
+   "el",
+   "la"
+  ],
+  "explanation": "L'atribut es pronominalitza amb «ho».",
+  "topic": "pronoms"
+ },
+ {
+  "id": "a2-pro6",
+  "prompt": "No ___ preocupis, tot anirà bé.",
+  "answer": "et",
+  "distractors": [
+   "te",
+   "t'"
+  ],
+  "explanation": "Davant d'un verb que comença per consonant: et.",
+  "topic": "pronoms"
+ },
+ {
+  "id": "a2-pro7",
+  "prompt": "Hem de dir-___ la veritat als socis.",
+  "answer": "los",
+  "distractors": [
+   "les",
+   "lis"
+  ],
+  "explanation": "CI plural darrere d'un infinitiu acabat en -r: dir-los.",
+  "topic": "pronoms"
+ },
+ {
+  "id": "a2-pro8",
+  "prompt": "Ja és tard: ___ vaig.",
+  "answer": "me'n",
+  "distractors": [
+   "em",
+   "me"
+  ],
+  "explanation": "«Anar-se'n»: me'n vaig.",
+  "topic": "pronoms"
+ },
+ {
+  "id": "a2-pro9",
+  "prompt": "A la reunió no ___ va venir ningú.",
+  "answer": "hi",
+  "distractors": [
+   "en",
+   "li"
+  ],
+  "explanation": "Complement de lloc → hi.",
+  "topic": "pronoms"
+ },
+ {
+  "id": "a2-pro10",
+  "prompt": "D'aquest tema, no ___ vull parlar.",
+  "answer": "en",
+  "distractors": [
+   "ne",
+   "hi"
+  ],
+  "explanation": "Complement introduït per «de» → en.",
+  "topic": "pronoms"
+ },
+ {
+  "id": "a2-rel1",
+  "prompt": "La persona ___ et vaig parlar és aquesta.",
+  "answer": "de qui",
+  "distractors": [
+   "de la que",
+   "que"
+  ],
+  "explanation": "Amb preposició i antecedent de persona: de qui (o de la qual).",
+  "topic": "relatius"
+ },
+ {
+  "id": "a2-rel2",
+  "prompt": "El tema ___ parlarem és molt important.",
+  "answer": "del qual",
+  "distractors": [
+   "del que",
+   "que"
+  ],
+  "explanation": "Relatiu amb preposició: del qual (o de què).",
+  "topic": "relatius"
+ },
+ {
+  "id": "a2-rel3",
+  "prompt": "La raó ___ ho dic és evident.",
+  "answer": "per la qual",
+  "distractors": [
+   "per la que",
+   "que"
+  ],
+  "explanation": "Preposició + article + relatiu: per la qual (o per què). «Per la que» no és correcte.",
+  "topic": "relatius"
+ },
+ {
+  "id": "a2-rel4",
+  "prompt": "No sé ___ vols dir.",
+  "answer": "què",
+  "distractors": [
+   "que",
+   "lo que"
+  ],
+  "explanation": "Interrogativa indirecta: què, amb accent.",
+  "topic": "relatius"
+ },
+ {
+  "id": "a2-rel5",
+  "prompt": "És la casa ___ vaig néixer.",
+  "answer": "on",
+  "distractors": [
+   "a la que",
+   "que"
+  ],
+  "explanation": "Relatiu de lloc: on (o en què).",
+  "topic": "relatius"
+ },
+ {
+  "id": "a2-rel6",
+  "prompt": "Aquesta és l'amiga ___ vaig viatjar a Roma.",
+  "answer": "amb qui",
+  "distractors": [
+   "amb la que",
+   "que"
+  ],
+  "explanation": "Amb preposició i antecedent de persona: amb qui (o amb la qual).",
+  "topic": "relatius"
+ },
+ {
+  "id": "a2-rel7",
+  "prompt": "Fes ___ vulguis.",
+  "answer": "el que",
+  "distractors": [
+   "lo que",
+   "el qual"
+  ],
+  "explanation": "El neutre «lo» no existeix en català: el que.",
+  "topic": "relatius"
+ },
+ {
+  "id": "a2-rel8",
+  "prompt": "Va arribar tard, ___ va molestar tothom.",
+  "answer": "cosa que",
+  "distractors": [
+   "el que",
+   "lo que"
+  ],
+  "explanation": "Per referir-se a tota una frase: cosa que, la qual cosa.",
+  "topic": "relatius"
+ },
+ {
+  "id": "a2-fra1",
+  "prompt": "«Fer volar coloms» vol dir:",
+  "answer": "imaginar coses impossibles",
+  "distractors": [
+   "criar ocells",
+   "malgastar diners"
+  ],
+  "explanation": "Fer volar coloms: fantasiejar, fer-se il·lusions.",
+  "topic": "frases-fetes"
+ },
+ {
+  "id": "a2-fra2",
+  "prompt": "«Ploure sobre mullat» vol dir:",
+  "answer": "afegir-se un mal a un altre",
+  "distractors": [
+   "fer molt mal temps",
+   "repetir una bona notícia"
+  ],
+  "explanation": "Quan una desgràcia s'afegeix a una altra.",
+  "topic": "frases-fetes"
+ },
+ {
+  "id": "a2-fra3",
+  "prompt": "«Tenir mà esquerra» vol dir:",
+  "answer": "tenir tacte per tractar situacions delicades",
+  "distractors": [
+   "ser esquerrà",
+   "ser maldestre"
+  ],
+  "explanation": "Habilitat i diplomàcia.",
+  "topic": "frases-fetes"
+ },
+ {
+  "id": "a2-fra4",
+  "prompt": "«Posar fil a l'agulla» vol dir:",
+  "answer": "començar una feina",
+  "distractors": [
+   "cosir roba",
+   "complicar les coses"
+  ],
+  "explanation": "Posar-se a fer una cosa.",
+  "topic": "frases-fetes"
+ },
+ {
+  "id": "a2-fra5",
+  "prompt": "«Fer-ne cinc cèntims» vol dir:",
+  "answer": "explicar una cosa breument",
+  "distractors": [
+   "pagar molt poc",
+   "estalviar"
+  ],
+  "explanation": "Fer un resum breu.",
+  "topic": "frases-fetes"
+ },
+ {
+  "id": "a2-fra6",
+  "prompt": "«Ser un cap de trons» vol dir:",
+  "answer": "ser una persona esbojarrada",
+  "distractors": [
+   "tenir mal de cap",
+   "ser molt intel·ligent"
+  ],
+  "explanation": "Algú poc assenyat.",
+  "topic": "frases-fetes"
+ },
+ {
+  "id": "a2-fra7",
+  "prompt": "«Del teu pa faràs sopes» vol dir:",
+  "answer": "fes el que vulguis amb el que és teu",
+  "distractors": [
+   "has de menjar més pa",
+   "no malgastis el menjar"
+  ],
+  "explanation": "Cadascú decideix sobre les seves coses.",
+  "topic": "frases-fetes"
+ },
+ {
+  "id": "a2-fra8",
+  "prompt": "«Estar entre l'espasa i la paret» vol dir:",
+  "answer": "estar davant d'un dilema difícil",
+  "distractors": [
+   "estar en perill de mort",
+   "estar molt cansat"
+  ],
+  "explanation": "Haver de triar entre dues opcions dolentes.",
+  "topic": "frases-fetes"
+ },
+ {
+  "id": "a2-pun1",
+  "prompt": "Quina frase està ben puntuada?",
+  "answer": "Senyora directora, li escric per demanar informació.",
+  "distractors": [
+   "Senyora directora li escric, per demanar informació.",
+   "Senyora, directora li escric per demanar informació."
+  ],
+  "explanation": "El vocatiu va separat per una coma.",
+  "topic": "puntuacio"
+ },
+ {
+  "id": "a2-pun2",
+  "prompt": "Quina frase està ben puntuada?",
+  "answer": "Els alumnes que han aprovat poden recollir el certificat.",
+  "distractors": [
+   "Els alumnes que han aprovat, poden recollir el certificat.",
+   "Els alumnes, que han aprovat poden recollir el certificat."
+  ],
+  "explanation": "No es posa coma entre el subjecte i el verb.",
+  "topic": "puntuacio"
+ },
+ {
+  "id": "a2-pun3",
+  "prompt": "Quina frase està ben puntuada?",
+  "answer": "No obstant això, la proposta no va prosperar.",
+  "distractors": [
+   "No obstant això la proposta, no va prosperar.",
+   "No obstant, això la proposta no va prosperar."
+  ],
+  "explanation": "El connector a l'inici va seguit de coma.",
+  "topic": "puntuacio"
+ },
+ {
+  "id": "a2-pun4",
+  "prompt": "Quina frase està ben puntuada?",
+  "answer": "Cal portar tres documents: el DNI, el títol i el certificat.",
+  "distractors": [
+   "Cal portar tres documents; el DNI, el títol i el certificat.",
+   "Cal portar tres documents, el DNI: el títol i el certificat."
+  ],
+  "explanation": "Els dos punts introdueixen una enumeració.",
+  "topic": "puntuacio"
+ },
+ {
+  "id": "a2-t1-1",
+  "prompt": "Els organitzadors esperen que ___ més de cinc mil visitants, … l'any passat la pluja va obligar a suspendre algunes activitats.",
+  "answer": "vinguin",
+  "distractors": [
+   "venen",
+   "vinguessin"
+  ],
+  "explanation": "«Esperar que» demana present de subjuntiu.",
+  "topic": "text",
+  "cloze": "t1",
+  "gap": 1
+ },
+ {
+  "id": "a2-t1-2",
+  "prompt": "Els organitzadors esperen que … més de cinc mil visitants, ___ l'any passat la pluja va obligar a suspendre algunes activitats.",
+  "answer": "ja que",
+  "distractors": [
+   "degut a que",
+   "doncs"
+  ],
+  "explanation": "Causal: ja que. «Doncs» no és causal i «degut a que» no és correcte.",
+  "topic": "text",
+  "cloze": "t1",
+  "gap": 2
+ },
+ {
+  "id": "a2-t1-3",
+  "prompt": "Hi participaran una seixantena d'artesans ___ treballen la ceràmica, la fusta i l'espart.",
+  "answer": "que",
+  "distractors": [
+   "qui",
+   "els quals"
+  ],
+  "explanation": "Relatiu especificatiu de subjecte: que.",
+  "topic": "text",
+  "cloze": "t1",
+  "gap": 3
+ },
+ {
+  "id": "a2-t1-4",
+  "prompt": "La regidora de Cultura, ___ ha impulsat la iniciativa, ha explicat que la fira vol donar a conèixer oficis que … perdent.",
+  "answer": "que",
+  "distractors": [
+   "la que",
+   "lo que"
+  ],
+  "explanation": "Relatiu de subjecte: que (o la qual). «La que» sense preposició no és correcte aquí.",
+  "topic": "text",
+  "cloze": "t1",
+  "gap": 4
+ },
+ {
+  "id": "a2-t1-5",
+  "prompt": "La regidora de Cultura, … ha impulsat la iniciativa, ha explicat que la fira vol donar a conèixer oficis que ___ perdent.",
+  "answer": "s'estan",
+  "distractors": [
+   "estan",
+   "s'està"
+  ],
+  "explanation": "«Perdre's» és pronominal i concorda amb «oficis»: s'estan perdent.",
+  "topic": "text",
+  "cloze": "t1",
+  "gap": 5
+ },
+ {
+  "id": "a2-t1-6",
+  "prompt": "___, els visitants podran assistir a tallers gratuïts; cal inscriure-… a l'oficina de turisme.",
+  "answer": "A més",
+  "distractors": [
+   "Ademés",
+   "Endemés"
+  ],
+  "explanation": "Connector d'addició: a més (a més a més).",
+  "topic": "text",
+  "cloze": "t1",
+  "gap": 6
+ },
+ {
+  "id": "a2-t1-7",
+  "prompt": "…, els visitants podran assistir a tallers gratuïts; cal inscriure-___ a l'oficina de turisme.",
+  "answer": "s'hi",
+  "distractors": [
+   "se",
+   "se'n"
+  ],
+  "explanation": "Inscriure's als tallers: inscriure-s'hi.",
+  "topic": "text",
+  "cloze": "t1",
+  "gap": 7
+ },
+ {
+  "id": "a2-t1-8",
+  "prompt": "Les entrades per al concert de cloenda s'han exhaurit ___ poques hores.",
+  "answer": "en",
+  "distractors": [
+   "a",
+   "dins"
+  ],
+  "explanation": "Temps que es tarda: en poques hores.",
+  "topic": "text",
+  "cloze": "t1",
+  "gap": 8
+ },
+ {
+  "id": "a2-t1-9",
+  "prompt": "Segons l'organització, la fira ___ un èxit si la gent hi participa, i ja pensen … l'edició de l'any que ve.",
+  "answer": "serà",
+  "distractors": [
+   "sigui",
+   "fos"
+  ],
+  "explanation": "Condició real (si + present): futur a la principal.",
+  "topic": "text",
+  "cloze": "t1",
+  "gap": 9
+ },
+ {
+  "id": "a2-t1-10",
+  "prompt": "Segons l'organització, la fira … un èxit si la gent hi participa, i ja pensen ___ l'edició de l'any que ve.",
+  "answer": "en",
+  "distractors": [
+   "a",
+   "de"
+  ],
+  "explanation": "«Pensar en» alguna cosa.",
+  "topic": "text",
+  "cloze": "t1",
+  "gap": 10
+ },
+ {
+  "id": "a2-t2-1",
+  "prompt": "Quan era petita, ___ cada dissabte a la biblioteca del barri.",
+  "answer": "anava",
+  "distractors": [
+   "anaba",
+   "iva"
+  ],
+  "explanation": "Imperfet d'«anar»: anava.",
+  "topic": "text",
+  "cloze": "t2",
+  "gap": 1
+ },
+ {
+  "id": "a2-t2-2",
+  "prompt": "La bibliotecària, una dona alta i molt ___, sempre em reservava els llibres nous.",
+  "answer": "simpàtica",
+  "distractors": [
+   "simpàtic",
+   "simpatica"
+  ],
+  "explanation": "Concorda amb «dona» i porta accent (esdrúixola).",
+  "topic": "text",
+  "cloze": "t2",
+  "gap": 2
+ },
+ {
+  "id": "a2-t2-3",
+  "prompt": "Recordo que un dia em va dir: «Si ___ molt, viatjaràs sense moure't de la cadira.»",
+  "answer": "llegeixes",
+  "distractors": [
+   "lleeixes",
+   "llegiràs"
+  ],
+  "explanation": "Present de «llegir» (incoatiu): llegeixes; si + present.",
+  "topic": "text",
+  "cloze": "t2",
+  "gap": 3
+ },
+ {
+  "id": "a2-t2-4",
+  "prompt": "Aquella frase ___he repetit moltes vegades als meus alumnes.",
+  "answer": "l'",
+  "distractors": [
+   "la",
+   "li"
+  ],
+  "explanation": "CD femení davant de vocal: l'he repetit.",
+  "topic": "text",
+  "cloze": "t2",
+  "gap": 4
+ },
+ {
+  "id": "a2-t2-5",
+  "prompt": "Ara la biblioteca ha tancat, i em sap greu que els nens del barri no ___ un lloc així.",
+  "answer": "tinguin",
+  "distractors": [
+   "tenen",
+   "tindran"
+  ],
+  "explanation": "«Em sap greu que» demana subjuntiu.",
+  "topic": "text",
+  "cloze": "t2",
+  "gap": 5
+ },
+ {
+  "id": "a2-t2-6",
+  "prompt": "___ tot, he decidit organitzar un club de lectura al centre cívic.",
+  "answer": "Malgrat",
+  "distractors": [
+   "Apesar de",
+   "Malgrat de"
+  ],
+  "explanation": "«Malgrat tot», sense preposició.",
+  "topic": "text",
+  "cloze": "t2",
+  "gap": 6
+ },
+ {
+  "id": "a2-t2-7",
+  "prompt": "Ja hem aconseguit una vintena de llibres i alguns veïns s'hi han ___.",
+  "answer": "afegit",
+  "distractors": [
+   "afegits",
+   "afejit"
+  ],
+  "explanation": "El participi amb «haver» no concorda amb el subjecte: s'hi han afegit.",
+  "topic": "text",
+  "cloze": "t2",
+  "gap": 7
+ },
+ {
+  "id": "a2-t2-8",
+  "prompt": "La primera trobada serà el ___ de gener.",
+  "answer": "vint-i-cinc",
+  "distractors": [
+   "vint i cinc",
+   "vinticinc"
+  ],
+  "explanation": "Desenes i unitats amb guionets: vint-i-cinc.",
+  "topic": "text",
+  "cloze": "t2",
+  "gap": 8
+ },
+ {
+  "id": "a2-t2-9",
+  "prompt": "Espero que els nens hi ___ tanta il·lusió com jo … tenia de petita.",
+  "answer": "trobin",
+  "distractors": [
+   "troben",
+   "trobaran"
+  ],
+  "explanation": "«Espero que» demana subjuntiu.",
+  "topic": "text",
+  "cloze": "t2",
+  "gap": 9
+ },
+ {
+  "id": "a2-t2-10",
+  "prompt": "Espero que els nens hi … tanta il·lusió com jo ___ tenia de petita.",
+  "answer": "en",
+  "distractors": [
+   "la",
+   "ho"
+  ],
+  "explanation": "Quantitat («tanta il·lusió»): en tenia.",
+  "topic": "text",
+  "cloze": "t2",
+  "gap": 10
+ },
+ {
+  "id": "a2-t3-1",
+  "prompt": "L'Ajuntament informa els veïns que, a partir del dia 3 de març, ___ unes obres de millora al carrer Major.",
+  "answer": "començaran",
+  "distractors": [
+   "començarà",
+   "comensaran"
+  ],
+  "explanation": "El subjecte és «unes obres» (plural); començar amb ç davant a.",
+  "topic": "text",
+  "cloze": "t3",
+  "gap": 1
+ },
+ {
+  "id": "a2-t3-2",
+  "prompt": "Durant les obres, ___ aparcar al carrer.",
+  "answer": "no es podrà",
+  "distractors": [
+   "no se podrà",
+   "no podrà's"
+  ],
+  "explanation": "Pronom davant d'un verb que comença per consonant: es.",
+  "topic": "text",
+  "cloze": "t3",
+  "gap": 2
+ },
+ {
+  "id": "a2-t3-3",
+  "prompt": "Els veïns ___ tinguin plaça de garatge hi podran accedir de 8 a 20 h.",
+  "answer": "que",
+  "distractors": [
+   "qui",
+   "els quals"
+  ],
+  "explanation": "Relatiu especificatiu de subjecte: que.",
+  "topic": "text",
+  "cloze": "t3",
+  "gap": 3
+ },
+ {
+  "id": "a2-t3-4",
+  "prompt": "En cas de ___ dubte, poden adreçar-se a l'Oficina d'Atenció Ciutadana … trucar al 010.",
+  "answer": "qualsevol",
+  "distractors": [
+   "cualsevol",
+   "qualssevol"
+  ],
+  "explanation": "S'escriu amb qu: qualsevol.",
+  "topic": "text",
+  "cloze": "t3",
+  "gap": 4
+ },
+ {
+  "id": "a2-t3-5",
+  "prompt": "En cas de … dubte, poden adreçar-se a l'Oficina d'Atenció Ciutadana ___ trucar al 010.",
+  "answer": "o",
+  "distractors": [
+   "ó",
+   "u"
+  ],
+  "explanation": "La conjunció «o» no porta accent.",
+  "topic": "text",
+  "cloze": "t3",
+  "gap": 5
+ },
+ {
+  "id": "a2-t3-6",
+  "prompt": "L'Ajuntament demana disculpes per les molèsties i agraeix la ___ dels veïns.",
+  "answer": "comprensió",
+  "distractors": [
+   "comprenció",
+   "comprensio"
+  ],
+  "explanation": "Comprensió: essa i accent tancat a la o.",
+  "topic": "text",
+  "cloze": "t3",
+  "gap": 6
+ },
+ {
+  "id": "a2-t3-7",
+  "prompt": "Les obres, ___ és de 200.000 euros, … uns tres mesos.",
+  "answer": "el pressupost de les quals",
+  "distractors": [
+   "el pressupost del qual",
+   "el que el pressupost"
+  ],
+  "explanation": "Possessiu relatiu (cuyo): el pressupost de les quals (antecedent «obres», femení plural).",
+  "topic": "text",
+  "cloze": "t3",
+  "gap": 7
+ },
+ {
+  "id": "a2-t3-8",
+  "prompt": "Les obres, … és de 200.000 euros, ___ uns tres mesos.",
+  "answer": "duraran",
+  "distractors": [
+   "tardaran",
+   "duraràn"
+  ],
+  "explanation": "Durada: durar o trigar. «Tardar» en aquest sentit no és adequat.",
+  "topic": "text",
+  "cloze": "t3",
+  "gap": 8
+ },
+ {
+  "id": "a2-t3-9",
+  "prompt": "Es recomana ___ el transport públic … sigui possible.",
+  "answer": "utilitzar",
+  "distractors": [
+   "utilizar",
+   "utilitçar"
+  ],
+  "explanation": "Verbs en -itzar: utilitzar.",
+  "topic": "text",
+  "cloze": "t3",
+  "gap": 9
+ },
+ {
+  "id": "a2-t3-10",
+  "prompt": "Es recomana … el transport públic ___ sigui possible.",
+  "answer": "sempre que",
+  "distractors": [
+   "sempre i quan",
+   "siempre que"
+  ],
+  "explanation": "Condició: sempre que. «Sempre i quan» és un calc.",
+  "topic": "text",
+  "cloze": "t3",
+  "gap": 10
  }
 ]

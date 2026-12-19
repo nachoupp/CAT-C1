@@ -37,7 +37,14 @@ export interface AppState {
 }
 
 export interface Milestone { date: string; title: string; detail: string; kind: "registration" | "exam" | "admin" }
-export interface BankItem { id: string; prompt: string; answer: string; distractors: string[]; explanation: string }
+export interface BankItem {
+  id: string; prompt: string; answer: string; distractors: string[]; explanation: string;
+  /** Fenomen avaluat (com a l'Àrea 2 del GOIB). */
+  topic?: string;
+  /** Si és un buit d'un text (ítems 21-30 de l'examen): id del text i número del buit. */
+  cloze?: string; gap?: number;
+}
+export interface ClozeText { id: string; title: string; text: string }
 export interface Idiom { expr: string; meaning: string }
 export interface Barbarism { form: string; correct: boolean; fix: string }
 export interface Connector { term: string; use: string; example: string; cat?: string; reg?: "F" | "N" | "O"; blank?: string; note?: string }
