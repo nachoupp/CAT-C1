@@ -62,7 +62,7 @@ export default async function handler(req, res) {
   if (req.query.wake) {
     if (!list.includes("space")) return res.status(200).json({ ok: false, reason: "sense Space" });
     const t0 = Date.now();
-    try { await ainaSpace(env, "Bon dia.", "olga", 50000); return res.status(200).json({ ok: true, ms: Date.now() - t0 }); }
+    try { await ainaSpace(env, "Bon dia.", String(req.query.v || "olga"), 50000); return res.status(200).json({ ok: true, ms: Date.now() - t0 }); }
     catch (e) { return res.status(200).json({ ok: false, ms: Date.now() - t0, error: String(e.message || e) }); }
   }
   const text = spellNumbers(String(req.query.t || "").slice(0, 2500)).trim();

@@ -1,7 +1,7 @@
 /** Estat dels serveis del servidor (/api/status): quins proveïdors estan configurats. */
 import { useEffect, useState } from "react";
 
-export interface ServerStatus { ai: "gemini" | "claude" | null; tts: "aina" | "azure" | "elevenlabs" | null; stt: boolean; auth: boolean; loginRequired: boolean }
+export interface ServerStatus { ai: "gemini" | "claude" | null; tts: "aina-space" | "aina" | "azure" | "elevenlabs" | null; stt: boolean; auth: boolean; loginRequired: boolean }
 let cache: Promise<ServerStatus | null> | null = null;
 
 export function fetchStatus(force = false): Promise<ServerStatus | null> {

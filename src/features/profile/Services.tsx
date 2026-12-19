@@ -3,6 +3,8 @@ import { Card, Btn } from "../../components/ui";
 import { useStatus } from "../../lib/status";
 import { askAI, AiError } from "../../lib/ai";
 import { playText } from "../../lib/audio";
+import { accessToken } from "../../lib/supabase";
+import { getState } from "../../lib/store";
 
 const AI_NAME = { gemini: "Gemini (Google)", claude: "Claude (Anthropic)" } as const;
 const TTS_NAME = { "aina-space": "Projecte Aina (Space de Hugging Face, amb reserva)", aina: "Projecte Aina", azure: "Azure", elevenlabs: "ElevenLabs" } as const;
@@ -32,6 +34,18 @@ export function ServicesCard() {
     } finally { setBusy(false); }
   }
 
+  async function probeAina() {
+    setBusy(true); setTest(null);
+    try {
+      const token = await accessToken();
+      const v = getState().settings.voice ?? "olga";
+      const r = await fetch(`/api/tts?wake=1&v=${["eleven", "device", ""].includes(v) ? "olga" : v}`, { headers: token ? { Authorization: `Bearer ${token}` } : {} });
+      const j = (await r.json()) as { ok?: boolean; ms?: number; error?: string };
+      setTest(j.ok ? `✓ Aina respon (${Math.round((j.ms ?? 0) / 1000)} s).` : `✗ Aina no respon: ${j.error ?? r.status}`);
+    } catch { setTest("✗ No s'ha pogut contactar amb el servidor."); }
+    finally { setBusy(false); }
+  }
+
   if (s === undefined) return <Card className="p-4 text-[14px] text-muted">Comprovant els serveis…</Card>;
   if (s === null) return <Card className="p-4 text-[14px] text-muted">No s'ha pogut contactar amb el servidor (en local o sense connexió). Les funcions sense IA funcionen igualment.</Card>;
   return (
@@ -46,6 +60,7 @@ export function ServicesCard() {
         <Btn variant="soft" disabled={!s.ai || busy} onClick={() => void probe()}>{busy ? "Provant…" : "Prova el profe IA"}</Btn>
         <Btn variant="soft" onClick={() => void playText("Bon dia! Aquesta és la veu de l'aplicació.")}>Prova la veu</Btn>
       </div>
+      {s.tts === "aina-space" && <Btn variant="soft" block disabled={busy} onClick={() => void probeAina()}>{busy ? "Provant…" : "Prova Aina (Space de Hugging Face)"}</Btn>}
       {test && <div className={`rounded-xl p-3 text-[14px] ${test.startsWith("✓") ? "bg-good/10" : "bg-bad/10 text-bad"}`}>{test}</div>}
     </Card>
   );

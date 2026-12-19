@@ -120,3 +120,7 @@ Metodologia completa: document «Método Parla C1 · Metodología y hoja de ruta
 
 ## v6.31 — Tria de veu amb prova
 - Perfil → Veu: totes les veus d'Aina (balear, central, nord-occidental, valencià), ElevenLabs i la veu del dispositiu, cadascuna amb ▶ per escoltar una frase difícil sense canviar la veu triada.
+
+## v6.32 — Aina per HTTP directe
+- El Space d'Aina es crida amb l'API HTTP de Gradio (POST + resultat SSE) en lloc de `@gradio/client`, que a Vercel no responia i feia que totes les veus sonessin amb ElevenLabs.
+- Perfil → Serveis: botó «Prova Aina» que mostra si respon i, si no, l'error exacte.
