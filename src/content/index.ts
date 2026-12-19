@@ -10,12 +10,20 @@ import examsJson from "./exams.json";
 import lessonsJson from "./lessons.json";
 import promptsJson from "./writing-prompts.json";
 import textsJson from "./area2-texts.json";
+import keysJson from "./official-keys.json";
 import roleplaysJson from "./roleplays.json";
 import diagJson from "./diagnostic.json";
 
 export const MILESTONES = (milestonesJson as Milestone[]).slice().sort((a, b) => a.date.localeCompare(b.date));
 export const BANK = bankJson as BankItem[];
 export const AREA2_TEXTS = textsJson as ClozeText[];
+/** Claus oficials de les Àrees 1 i 2 (solucionaris del GOIB); «b/c» = s'accepten totes dues. Gener 2022 no en té. */
+export const OFFICIAL_KEYS = keysJson as Record<string, Record<string, string>>;
+/** Simulacres sencers amb exàmens oficials abans de la convocatòria de març de 2027. */
+export const OFFICIAL_MOCKS: { n: number; examId: string; sid: string; date: string; title: string }[] = [
+  { n: 1, examId: "e8", sid: "maig24", date: "2027-01-31", title: "Simulacre 1 · diagnòstic" },
+  { n: 2, examId: "e7", sid: "gen24", date: "2027-02-21", title: "Simulacre 2 · assaig general" }
+];
 /** Fenòmens de l'Àrea 2, en l'ordre de pes a l'examen real (2020-2026). */
 export const AREA2_TOPICS: { id: string; label: string }[] = [
   { id: "ortografia", label: "Ortografia" }, { id: "lexic", label: "Lèxic i barbarismes" }, { id: "verbs", label: "Verbs" },

@@ -6,7 +6,7 @@ import { FloatingDictionary } from "./components/FloatingDictionary";
 import Route from "./features/route/Route";
 import { UnitHome, UnitStep } from "./features/route/Unit";
 import Checkpoint from "./features/route/Checkpoint";
-import Exams, { MockRunner, OfficialExam } from "./features/exams/Exams";
+import Exams, { MockRunner, OfficialExam, OfficialMock } from "./features/exams/Exams";
 import Notebook, { Review } from "./features/notebook/Notebook";
 import Profile from "./features/profile/Profile";
 import CalendarView from "./features/calendar/Calendar";
@@ -63,6 +63,7 @@ function screen(route: string): ReactNode {
   if ((m = route.match(/^checkpoint-(\w+)$/))) return <Checkpoint id={m[1]} />;
   if ((m = route.match(/^exam-(\w+)$/))) return <MockRunner id={m[1]} />;
   if ((m = route.match(/^official-(\w+)$/))) return <OfficialExam id={m[1]} />;
+  if ((m = route.match(/^osim-(\w+)$/))) return <OfficialMock id={m[1]} />;
   if ((m = route.match(/^parla-unit-(u\d+)$/))) return <UnitSpeak unitId={m[1]} />;
   if (route.startsWith("lesson-")) return <LessonView id={route.slice(7)} />;
   if (route.startsWith("audio-")) return <ListeningRun id={route.slice(6)} />;

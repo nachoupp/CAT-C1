@@ -18,6 +18,12 @@
     "kind": "admin"
   },
   {
+    "date": "2027-01-31",
+    "kind": "admin",
+    "title": "Simulacre 1 a casa · examen oficial de maig 2024",
+    "detail": "Àrees 1-3 al matí (80 + 40 + 100 min); l'oral, un altre dia · Exàmens → Simulacres de març"
+  },
+  {
     "date": "2027-02-10",
     "kind": "admin",
     "title": "Llistes definitives d'admesos GOIB",
@@ -28,6 +34,12 @@
     "title": "Assignació de centre i torn",
     "detail": "Mira on et toca a Eivissa",
     "kind": "admin"
+  },
+  {
+    "date": "2027-02-21",
+    "kind": "admin",
+    "title": "Simulacre 2 a casa · examen oficial de gener 2024",
+    "detail": "Assaig general, dues setmanes abans de l'escrit del 6 de març"
   },
   {
     "date": "2027-03-06",

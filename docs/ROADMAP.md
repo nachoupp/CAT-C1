@@ -100,3 +100,9 @@ Metodologia completa: document «Método Parla C1 · Metodología y hoja de ruta
 - Repàs espaiat: es pot filtrar per tema.
 
 ## v6.27 — Llistes d'àudio completes: F1 (0–1.000.000, 37 entrades) i F2 (ordinals, 7 dies, 12 mesos, 4 estacions i hores)
+
+## v6.27 — Simulacres de març amb exàmens oficials
+- Claus oficials de les Àrees 1 i 2 de 12 convocatòries (totes menys gener 2022) carregades: la correcció dels exàmens oficials ja no demana copiar el solucionari. Accepta els ítems amb dues respostes vàlides.
+- «Simulacre oficial» sencer: Àrea 1 amb àudios de dues audicions i full V/F i a/b/c, Àrea 2 amb full de 30, Àrea 3 amb les dues consignes de la convocatòria i correcció amb la rúbrica, Àrea 4 guiada. Informe amb nota per àrea i ítems fallats.
+- Simulacre 1 (diagnòstic): maig 2024, 31 de gener. Simulacre 2 (assaig general): gener 2024, 21 de febrer. Totes dues dates al calendari.
+- Conversa: errors del micròfon visibles i detector de pauses arreglat als mòbils.

@@ -4,7 +4,7 @@ import { ItemQuiz, ResultsList, type ItemResult } from "../../components/ItemQui
 import { LiveEditor } from "../../components/LiveEditor";
 import { MOCKS, STRATEGY, type MockExam } from "../../content/mocks";
 import { ALL_RULES } from "../../content/rules";
-import { EXAMS, LINKS } from "../../content";
+import { EXAMS, LINKS, WRITING_PROMPTS, OFFICIAL_KEYS, OFFICIAL_MOCKS } from "../../content";
 import { examSet } from "../practice/items";
 import type { ChoiceItem } from "../../content/units";
 import { useStore, setState, award } from "../../lib/store";
@@ -41,6 +41,17 @@ export default function Exams() {
           })}
         </List>
       </Section>
+      <Section title="Simulacres de març (examen oficial sencer)">
+        <List>
+          {OFFICIAL_MOCKS.map((o) => {
+            const e = EXAMS.find((x) => x.id === o.examId)!;
+            const last = mocks.filter((x) => x.examId === `oficial-${o.examId}`).at(-1);
+            return <Row key={o.examId} left={<Icon tone="bad">{o.n}</Icon>} title={`${o.title} · ${e.label}`}
+              detail={last ? `Fet el ${new Date(last.at).toLocaleDateString("ca-ES")}` : `${new Date(o.date + "T12:00").toLocaleDateString("ca-ES", { weekday: "long", day: "numeric", month: "long" })} · 4 àrees amb el temps real`} to={`osim-${o.examId}`} />;
+          })}
+        </List>
+        <Note>Àrees 1, 2 i 3 seguides (com el dia de l'escrit: 80 + 40 + 100 min) i l'Àrea 4 un altre dia. Correcció automàtica amb la clau oficial.</Note>
+      </Section>
       <Section title="Simulacre ràpid">
         <List>
           <Row left={<Icon tone="bad">⏱</Icon>} title="Simulacre de l'Àrea 2" detail="15 o 30 preguntes de gramàtica amb rellotge, com a l'examen" to="simulacre" />
@@ -51,7 +62,7 @@ export default function Exams() {
           {EXAMS.map((e) => {
             const locked = e.reserved && today < "2027-09-01";
             return <Row key={e.id} left={<Icon tone={locked ? "fg" : "comp"}>{e.label.slice(-2)}</Icon>} title={e.label}
-              detail={locked ? "Reservat per als simulacres de setembre" : keys[e.id] ? "Clau introduïda · correcció automàtica" : "Àudio, rellotge i full de respostes"}
+              detail={locked ? "Reservat per als simulacres de setembre" : keys[e.id] || OFFICIAL_KEYS[e.id] ? "Àudio, rellotge i correcció amb la clau oficial" : "Àudio, rellotge i full de respostes (sense solucionari)"}
               right={locked ? <Pill tone="muted">Setembre</Pill> : undefined} onClick={locked ? undefined : () => go(`official-${e.id}`)} chevron={!locked} />;
           })}
         </List>
@@ -102,8 +113,8 @@ export function MockRunner({ id }: { id: string }) {
         <AreaTimer minutes={a.minutes} />
         {area === "comprensio" && <Comprehension m={m} live={mode === "live"} onDone={(o) => finishArea("comprensio", o)} />}
         {area === "sistema" && <SystemArea live={mode === "live"} onDone={(o) => finishArea("sistema", o)} />}
-        {area === "escrita" && <WritingArea m={m} onDone={(o) => finishArea("escrita", o)} />}
-        {area === "oral" && <OralArea m={m} onDone={(o) => finishArea("oral", o)} />}
+        {area === "escrita" && <WritingArea writing={m.writing} onDone={(o) => finishArea("escrita", o)} />}
+        {area === "oral" && <OralArea oral={m.oral} onDone={(o) => finishArea("oral", o)} />}
       </Page>
     );
   }
@@ -222,7 +233,7 @@ function SystemArea({ live, onDone }: { live: boolean; onDone: (o: AreaOutcome) 
   );
 }
 
-function WritingArea({ m, onDone }: { m: MockExam; onDone: (o: AreaOutcome) => void }) {
+function WritingArea({ writing, onDone }: { writing: MockExam["writing"]; onDone: (o: AreaOutcome) => void }) {
   const drafts = useStore((s) => s.drafts);
   const [res, setRes] = useState<Record<string, Correction>>({});
   const [busy, setBusy] = useState<string | null>(null);
@@ -239,11 +250,11 @@ function WritingArea({ m, onDone }: { m: MockExam; onDone: (o: AreaOutcome) => v
     } catch (e) { toast(e instanceof AiError ? e.message : "No s'ha pogut corregir."); }
     finally { setBusy(null); }
   };
-  const all = m.writing.every((w) => res[w.id]);
-  const score = Math.round(m.writing.reduce((a, w) => a + (res[w.id]?.nota ?? 0) * w.weight, 0) / 100);
+  const all = writing.every((w) => res[w.id]);
+  const score = Math.round(writing.reduce((a, w) => a + (res[w.id]?.nota ?? 0) * w.weight, 0) / 100);
   return (
     <>
-      {m.writing.map((w, i) => (
+      {writing.map((w, i) => (
         <Section key={w.id} title={`Exercici ${i + 1} · ${w.words} paraules · ${w.weight} punts`}>
           <Card className="space-y-3 p-4">
             <p>{w.brief}</p>
@@ -259,18 +270,18 @@ function WritingArea({ m, onDone }: { m: MockExam; onDone: (o: AreaOutcome) => v
 }
 
 const ORAL_CRITERIA = ["He llegit amb bona pronúncia i sense entrebancs", "He interactuat: he proposat, he respost i he arribat a un acord", "La meva exposició tenia introducció, arguments i conclusió", "He fet servir connectors i lèxic variat", "He parlat amb fluïdesa, sense pauses llargues"];
-function OralArea({ m, onDone }: { m: MockExam; onDone: (o: AreaOutcome) => void }) {
+function OralArea({ oral, official = false, onDone }: { oral: MockExam["oral"]; official?: boolean; onDone: (o: AreaOutcome) => void }) {
   const [checks, setChecks] = useState(ORAL_CRITERIA.map(() => false));
   return (
     <>
       <Section title="Exercici 1 · Lectura en veu alta (20 punts)">
-        <Card className="space-y-3 p-4"><p className="text-[17px] leading-relaxed">{m.oral.reading}</p><AudioPlayer text={m.oral.reading} label="Model (escolta'l després de llegir)" /></Card>
+        <Card className="space-y-3 p-4"><p className={official ? "" : "text-[17px] leading-relaxed"}>{oral.reading}</p>{!official && <AudioPlayer text={oral.reading} label="Model (escolta'l després de llegir)" />}</Card>
       </Section>
       <Section title="Exercici 2 · Interacció (30 punts)">
-        <Card className="space-y-3 p-4"><p>{m.oral.interaction}</p><Btn variant="soft" onClick={() => go("parla")}>Fes-la amb l'interlocutor virtual</Btn></Card>
+        <Card className="space-y-3 p-4"><p>{oral.interaction}</p><Btn variant="soft" onClick={() => go("parla")}>Fes-la amb l'interlocutor virtual</Btn></Card>
       </Section>
       <Section title="Exercici 3 · Intervenció individual (50 punts)">
-        <Card className="space-y-3 p-4"><p className="text-[18px] font-semibold">{m.oral.talk}</p><p className="text-[14px] text-muted">Prepara un esquema 5 minuts i parla entre 3 i 5 minuts. Grava't amb el mòbil.</p><Btn variant="soft" onClick={() => go("oral")}>Obre el rellotge d'exposició</Btn></Card>
+        <Card className="space-y-3 p-4"><p className={official ? "" : "text-[18px] font-semibold"}>{oral.talk}</p><p className="text-[14px] text-muted">Prepara un esquema 5 minuts i parla entre 3 i 5 minuts. Grava't amb el mòbil.</p><Btn variant="soft" onClick={() => go("oral")}>Obre el rellotge d'exposició</Btn></Card>
       </Section>
       <Section title="Autoavaluació">
         <Card className="space-y-2.5 p-4">
@@ -290,7 +301,7 @@ export function OfficialExam({ id }: { id: string }) {
   const [mode, setMode] = useState<"answer" | "key">("answer");
   const [per, setPer] = useState(5);
   const [ans, setAns] = useState<Record<string, string>>({});
-  const [key, setKey] = useState<Record<string, string>>(savedKey ?? {});
+  const [key, setKey] = useState<Record<string, string>>(savedKey ?? OFFICIAL_KEYS[id] ?? {});
   const [checked, setChecked] = useState(false);
   if (!e) return <Page title="No trobat" back={{ to: "examens", label: "Exàmens" }}><Note>Aquest examen no existeix.</Note></Page>;
   const ids = [...A1_GROUPS.flatMap((_, g) => Array.from({ length: per }, (_, i) => `a1-${g + 1}-${i + 1}`)), ...Array.from({ length: 30 }, (_, i) => `a2-${i + 1}`)];
@@ -298,11 +309,11 @@ export function OfficialExam({ id }: { id: string }) {
   const set = (k: string, v: string) => (mode === "answer" ? setAns : setKey)((x) => ({ ...x, [k]: v.trim().toLowerCase().slice(0, 12) }));
   const score = (prefix: string) => {
     const xs = ids.filter((k) => k.startsWith(prefix) && key[k]);
-    return xs.length ? Math.round((xs.filter((k) => (ans[k] ?? "") === key[k]).length / xs.length) * 100) : null;
+    return xs.length ? Math.round((xs.filter((k) => isRight(ans[k], key[k])).length / xs.length) * 100) : null;
   };
   const input = (k: string, label: string) => {
-    const wrong = checked && key[k] && ans[k] !== key[k];
-    const right = checked && key[k] && ans[k] === key[k];
+    const wrong = checked && key[k] && !isRight(ans[k], key[k]);
+    const right = checked && key[k] && isRight(ans[k], key[k]);
     return (
       <label key={k} className="flex flex-col items-center gap-0.5">
         <span className="text-[11px] text-muted tabular">{label}</span>
@@ -323,6 +334,7 @@ export function OfficialExam({ id }: { id: string }) {
           <AudioPlayer src={e.audio2} label="Exercici 2" />
         </div>
       </Card>
+      {OFFICIAL_MOCKS.some((x) => x.examId === id) && <Card className="mb-3 p-4"><Btn block onClick={() => go(`osim-${id}`)}>Fes-lo com a simulacre sencer (4 àrees)</Btn></Card>}
       <AreaTimer minutes={80} />
       <Card className="space-y-3 p-4">
         <Segmented value={mode} onChange={(v) => { setMode(v); setChecked(false); }} options={[{ value: "answer", label: "Les meves respostes" }, { value: "key", label: "Clau del solucionari" }]} />
@@ -354,6 +366,165 @@ export function OfficialExam({ id }: { id: string }) {
           <div className="mt-2"><Btn variant="soft" onClick={() => go("escriu")}>Corregeix les redaccions</Btn></div>
         </Section>
       )}
+    </Page>
+  );
+}
+
+/* ---------- Simulacre oficial sencer (examen GOIB amb clau) ---------- */
+const OFFICIAL_AREAS: { key: AreaKey; label: string; minutes: number }[] = [
+  { key: "comprensio", label: "Àrea 1 · Comprensió oral i lectora", minutes: 80 },
+  { key: "sistema", label: "Àrea 2 · Domini del sistema lingüístic", minutes: 40 },
+  { key: "escrita", label: "Àrea 3 · Expressió escrita", minutes: 100 },
+  { key: "oral", label: "Àrea 4 · Expressió oral (un altre dia)", minutes: 20 }
+];
+/** Accepta les claus amb dues respostes vàlides («b/c»). */
+const isRight = (given: string | undefined, key: string | undefined) => !!given && !!key && key.split("/").includes(given);
+
+function AnswerSheet({ ids, labels, options, value, onChange, keyMap, checked }: {
+  ids: string[]; labels: string[]; options: string[]; value: Record<string, string>; onChange: (id: string, v: string) => void;
+  keyMap: Record<string, string>; checked: boolean;
+}) {
+  const vf = options.length === 2;
+  return (
+    <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+      {ids.map((id, i) => {
+        const k = keyMap[id] ?? "";
+        return (
+          <div key={id} className="flex items-center gap-2 rounded-xl bg-bg px-2.5 py-1.5">
+            <span className="w-7 text-right text-[13px] text-muted tabular">{labels[i]}</span>
+            {options.map((o) => {
+              const on = value[id] === o;
+              const tone = checked ? (k.split("/").includes(o) ? "bg-good/20 text-good" : on ? "bg-bad/15 text-bad" : "bg-card") : on ? "bg-accent text-white" : "bg-card";
+              return <button key={o} disabled={checked} onClick={() => onChange(id, o)} aria-pressed={on} aria-label={`${labels[i]}: ${vf ? (o === "a" ? "vertader" : "fals") : o}`}
+                className={`min-w-10 rounded-lg px-2.5 py-1.5 text-[14px] font-semibold ${tone}`}>{vf ? (o === "a" ? "V" : "F") : o}</button>;
+            })}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+const A1_IDS = [1, 2, 3, 4].flatMap((g) => [1, 2, 3, 4, 5].map((i) => `a1-${g}-${i}`));
+const A2_IDS = Array.from({ length: 30 }, (_, i) => `a2-${i + 1}`);
+const itemLabel = (i: string) => (i.startsWith("a1-") ? `Àrea 1 · ítem ${(+i.split("-")[1] - 1) * 5 + +i.split("-")[2]}` : `Àrea 2 · ítem ${i.split("-")[1]}`);
+
+export function OfficialMock({ id }: { id: string }) {
+  const e = EXAMS.find((x) => x.id === id);
+  const o = OFFICIAL_MOCKS.find((x) => x.examId === id);
+  const saved = useStore((s) => s.officialKeys[id]);
+  const keyMap = saved ?? OFFICIAL_KEYS[id];
+  const [area, setArea] = useState<AreaKey | null>(null);
+  const [out, setOut] = useState<Partial<Record<AreaKey, AreaOutcome>>>({});
+  const [ans, setAns] = useState<Record<string, string>>({});
+  const [checked, setChecked] = useState<Partial<Record<AreaKey, boolean>>>({});
+  const [report, setReport] = useState(false);
+  const back = { to: "examens", label: "Exàmens" };
+  if (!e || !keyMap) return <Page title="No disponible" back={back}><Note>Aquest examen no té clau oficial per corregir-lo automàticament.</Note></Page>;
+  const writing: MockExam["writing"] = [1, 2]
+    .map((n) => WRITING_PROMPTS.find((w) => w.id === `g-${o?.sid ?? ""}-${n}`))
+    .filter((w): w is NonNullable<typeof w> => !!w)
+    .map((w) => ({ id: `osim-${w.id}`, brief: w.brief, words: w.words === 170 ? 170 : 250, weight: w.words === 170 ? 40 : 60 }));
+  const outcome = (ids: string[], per: number): AreaOutcome => {
+    const wrong = ids.filter((i) => !isRight(ans[i], keyMap[i]));
+    return { score: Math.round(Math.min(100, (ids.length - wrong.length) * per)), wrong: [], notes: wrong.map((i) => `${itemLabel(i)}: ${ans[i] ? `has marcat ${ans[i]}` : "en blanc"} · correcta ${keyMap[i]}`) };
+  };
+  const setAnswer = (k: string, v: string) => setAns((p) => ({ ...p, [k]: v }));
+
+  if (area) {
+    const a = OFFICIAL_AREAS.find((x) => x.key === area)!;
+    const close = (k: AreaKey, ids: string[], per: number) => {
+      if (!checked[k]) { setChecked((c) => ({ ...c, [k]: true })); window.scrollTo({ top: 0 }); return; }
+      setOut((p) => ({ ...p, [k]: outcome(ids, per) })); setArea(null); window.scrollTo({ top: 0 });
+    };
+    const finish = (k: AreaKey, x: AreaOutcome) => { setOut((p) => ({ ...p, [k]: x })); setArea(null); window.scrollTo({ top: 0 }); };
+    return (
+      <Page title={a.label} subtitle={`${o?.title ?? "Simulacre"} · ${e.label}`} back={{ to: `osim-${id}`, label: e.label, onClick: () => { stopAll(); setArea(null); } }}>
+        <AreaTimer minutes={a.minutes} />
+        <Card className="mb-3 p-4"><ExtLink href={e.pdf}>Obre l'enunciat oficial (PDF)</ExtLink></Card>
+        {area === "comprensio" && (
+          <>
+            <Card className="mb-3 space-y-2 p-4">
+              <p className="text-[14px] text-muted">Com a l'examen: cada àudio s'escolta dues vegades. Llegeix abans les preguntes al PDF.</p>
+              <AudioPlayer src={e.audio1} label="Exercici 1 (ítems 1-5)" maxPlays={2} />
+              <AudioPlayer src={e.audio2} label="Exercici 2 (ítems 6-10)" maxPlays={2} />
+            </Card>
+            {checked.comprensio && <Card className="mb-3 p-4 font-semibold">{outcome(A1_IDS, 5).score} / 100 · en verd, la resposta correcta</Card>}
+            {[1, 2, 3, 4].map((g) => (
+              <Section key={g} title={`Exercici ${g} · ${g % 2 ? "vertader o fals" : "tria a, b o c"}`}>
+                <AnswerSheet ids={A1_IDS.filter((x) => x.startsWith(`a1-${g}-`))} labels={[1, 2, 3, 4, 5].map((i) => String((g - 1) * 5 + i))}
+                  options={g % 2 ? ["a", "b"] : ["a", "b", "c"]} value={ans} onChange={setAnswer} keyMap={keyMap} checked={!!checked.comprensio} />
+              </Section>
+            ))}
+            <div className="mt-5"><Btn block onClick={() => close("comprensio", A1_IDS, 5)}>{checked.comprensio ? "Tanca l'àrea i continua" : "Lliura i corregeix"}</Btn></div>
+          </>
+        )}
+        {area === "sistema" && (
+          <>
+            {checked.sistema && <Card className="mb-3 p-4 font-semibold">{outcome(A2_IDS, 100 / 30).score} / 100 · cal un 60 (18 encerts)</Card>}
+            <Section title="30 ítems"><AnswerSheet ids={A2_IDS} labels={A2_IDS.map((x) => x.split("-")[1])} options={["a", "b", "c"]} value={ans} onChange={setAnswer} keyMap={keyMap} checked={!!checked.sistema} /></Section>
+            <div className="mt-5"><Btn block onClick={() => close("sistema", A2_IDS, 100 / 30)}>{checked.sistema ? "Tanca l'àrea i continua" : "Lliura i corregeix"}</Btn></div>
+          </>
+        )}
+        {area === "escrita" && (writing.length === 2
+          ? <><Note>Consignes resumides: les imatges i els titulars originals són al PDF. Per sota de 155 / 235 paraules, l'exercici val 0.</Note><WritingArea writing={writing} onDone={(x) => finish("escrita", x)} /></>
+          : <Note>No hi ha consignes d'aquesta convocatòria a l'app.</Note>)}
+        {area === "oral" && <OralArea official onDone={(x) => finish("oral", x)} oral={{
+          reading: "Tria un dels supòsits del PDF i llegeix-ne el text en veu alta (exercici 1). Grava't per escoltar-te després.",
+          interaction: "Exercici 2 del mateix supòsit: defensa la postura A o B amb l'interlocutor virtual. Explica-li el tema del debat i quina postura defensa ell.",
+          talk: "Exercici 3: prepara la intervenció individual en 5 minuts amb un esquema i parla entre 3 i 5 minuts."
+        }} />}
+      </Page>
+    );
+  }
+
+  if (report) {
+    const low = OFFICIAL_AREAS.filter((a) => out[a.key] && out[a.key]!.score < 60);
+    return (
+      <Page title="Informe del simulacre" subtitle={`${o?.title ?? ""} · ${e.label}`} back={back}>
+        <Card className="space-y-3 p-4">
+          {OFFICIAL_AREAS.map((a) => (
+            <div key={a.key} className="flex items-center justify-between gap-2">
+              <span className="font-medium">{a.label.split(" · ")[1].replace(" (un altre dia)", "")}</span>
+              {out[a.key] ? <Pill tone={out[a.key]!.score >= 60 ? "good" : "warn"}>{out[a.key]!.score} / 100</Pill> : <Pill tone="muted">No feta</Pill>}
+            </div>
+          ))}
+          <p className="text-[13.5px] text-muted">Cal un 60 a cada àrea; no es compensen entre elles.</p>
+        </Card>
+        {low.length > 0 && (
+          <Section title="On posar-hi feina">
+            <Card className="space-y-3 p-4 text-[15px]">
+              {low.map((a) => <div key={a.key}><b>{a.label.split(" · ")[1]}:</b> {STRATEGY[a.key === "comprensio" ? "listening" : a.key === "sistema" ? "system" : a.key === "escrita" ? "writing" : "oral"]}</div>)}
+            </Card>
+          </Section>
+        )}
+        {OFFICIAL_AREAS.map((a) => (out[a.key]?.notes?.length ? (
+          <Section key={a.key} title={`Fallades · ${a.label.split(" · ")[1]}`}><Card className="space-y-1 p-4 text-[14px] tabular">{out[a.key]!.notes!.map((n) => <div key={n}>{n}</div>)}</Card></Section>
+        ) : null))}
+      </Page>
+    );
+  }
+
+  const n = OFFICIAL_AREAS.filter((a) => out[a.key]).length;
+  return (
+    <Page title={`${o?.title ?? "Simulacre"} · ${e.label}`} subtitle="Examen oficial sencer, amb el temps i la correcció reals." back={back}>
+      <Card className="space-y-2 p-4 text-[14.5px]">
+        <p><b>Com el dia de l'examen:</b> fes les àrees 1, 2 i 3 seguides (80 + 40 + 100 minuts, amb pauses curtes) i l'àrea 4 un altre dia. Inicia el rellotge de cada àrea.</p>
+        <p className="text-muted">Tingues el PDF oficial obert (millor imprès) i auriculars. Les respostes es marquen aquí, com al full òptic.</p>
+      </Card>
+      <Section title="Àrees">
+        <List>
+          {OFFICIAL_AREAS.map((a) => (
+            <Row key={a.key} left={<Icon tone={out[a.key] ? "good" : "comp"}>{out[a.key] ? "✓" : a.label[5]}</Icon>} title={a.label} detail={`${a.minutes} min`}
+              right={out[a.key] ? <Pill tone={out[a.key]!.score >= 60 ? "good" : "warn"}>{out[a.key]!.score}</Pill> : undefined} onClick={() => setArea(a.key)} />
+          ))}
+        </List>
+      </Section>
+      <div className="mt-5"><Btn block disabled={n === 0} onClick={() => {
+        setState((s) => ({ ...s, mocks: [...s.mocks, { at: Date.now(), examId: `oficial-${id}`, areas: Object.fromEntries(Object.entries(out).map(([k, v]) => [k, v!.score])) }] }));
+        if (n === 4) award("mock", "simulacre");
+        setReport(true);
+      }}>Veure l'informe ({n}/4 àrees)</Btn></div>
     </Page>
   );
 }
