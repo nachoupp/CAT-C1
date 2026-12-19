@@ -29,11 +29,16 @@ export const BASICS: Basic[] = [
       { title: "Centenars i milers", html: "<p>cent · cent u · <b>dos-cents</b> (masculí) / <b>dues-centes</b> (femení) · tres-cents · cinc-cents · mil (mai «un mil») · dos mil · un milió.</p><p>Concorden amb el nom: <b>dues-centes persones</b>, <b>dos-cents euros</b>.</p>" }
     ],
     vocab: [
-      { ca: "u, un, una", es: "uno, un, una" }, { ca: "dos, dues", es: "dos (m./f.)" }, { ca: "quatre", es: "cuatro" }, { ca: "cinc", es: "cinco" },
-      { ca: "set", es: "siete" }, { ca: "vuit", es: "ocho" }, { ca: "nou", es: "nueve" }, { ca: "quinze", es: "quince" },
-      { ca: "disset", es: "diecisiete", note: "balear: desset" }, { ca: "divuit", es: "dieciocho", note: "balear: devuit" }, { ca: "dinou", es: "diecinueve", note: "balear: denou" },
-      { ca: "vint-i-tres", es: "veintitrés" }, { ca: "trenta-quatre", es: "treinta y cuatro" }, { ca: "seixanta", es: "sesenta" }, { ca: "noranta", es: "noventa" },
-      { ca: "dos-cents, dues-centes", es: "doscientos, doscientas" }, { ca: "cinc-cents", es: "quinientos" }, { ca: "mil", es: "mil" }, { ca: "un milió", es: "un millón" }
+      { ca: "u, un, una", es: "uno, un, una" }, { ca: "dos, dues", es: "dos (m./f.)" }, { ca: "tres", es: "tres" }, { ca: "quatre", es: "cuatro" },
+      { ca: "cinc", es: "cinco" }, { ca: "sis", es: "seis" }, { ca: "set", es: "siete" }, { ca: "vuit", es: "ocho" },
+      { ca: "nou", es: "nueve" }, { ca: "deu", es: "diez" }, { ca: "onze", es: "once" }, { ca: "dotze", es: "doce" },
+      { ca: "tretze", es: "trece" }, { ca: "catorze", es: "catorce" }, { ca: "quinze", es: "quince" }, { ca: "setze", es: "dieciséis" },
+      { ca: "disset", es: "diecisiete", note: "balear: desset" }, { ca: "divuit", es: "dieciocho", note: "balear: devuit" }, { ca: "dinou", es: "diecinueve", note: "balear: denou" }, { ca: "vint", es: "veinte" },
+      { ca: "vint-i-un", es: "veintiuno" }, { ca: "vint-i-tres", es: "veintitrés" }, { ca: "trenta", es: "treinta" }, { ca: "trenta-quatre", es: "treinta y cuatro" },
+      { ca: "quaranta", es: "cuarenta" }, { ca: "cinquanta", es: "cincuenta" }, { ca: "seixanta", es: "sesenta" }, { ca: "setanta", es: "setenta" },
+      { ca: "vuitanta", es: "ochenta" }, { ca: "noranta", es: "noventa" }, { ca: "cent", es: "cien" }, { ca: "dos-cents, dues-centes", es: "doscientos, doscientas" },
+      { ca: "tres-cents", es: "trescientos" }, { ca: "cinc-cents", es: "quinientos" }, { ca: "set-cents", es: "setecientos" }, { ca: "mil", es: "mil" },
+      { ca: "dos mil", es: "dos mil" }, { ca: "un milió", es: "un millón" }
     ],
     items: [
       { type: "choice", q: "Com s'escriu 17?", options: ["disset", "dicisset", "dieciset"], answer: "disset", e: "Disset (a les Balears, desset)." },
@@ -64,11 +69,16 @@ export const BASICS: Basic[] = [
       { title: "L'hora", html: "<p><b>És la una</b> · <b>Són les dues</b>, les tres… · Són les cinc <b>i quart</b> · les cinc <b>i mitja</b> · <b>tres quarts de</b> sis (5.45).</p><p>Tradicional: <b>un quart de</b> sis (5.15), <b>dos quarts de</b> sis (5.30).</p>" }
     ],
     vocab: [
-      { ca: "primer, primera", es: "primero, primera" }, { ca: "segon, segona", es: "segundo, segunda" }, { ca: "tercer, tercera", es: "tercero, tercera" },
-      { ca: "quart, quarta", es: "cuarto, cuarta" }, { ca: "cinquè, cinquena", es: "quinto, quinta" }, { ca: "desè, desena", es: "décimo, décima" },
-      { ca: "dilluns", es: "lunes" }, { ca: "dimecres", es: "miércoles" }, { ca: "dijous", es: "jueves" }, { ca: "diumenge", es: "domingo" },
-      { ca: "gener", es: "enero" }, { ca: "març", es: "marzo" }, { ca: "maig", es: "mayo" }, { ca: "juliol", es: "julio" }, { ca: "agost", es: "agosto" },
-      { ca: "la tardor", es: "el otoño" }, { ca: "l'hivern", es: "el invierno" }, { ca: "És la una i mitja.", es: "Es la una y media." }, { ca: "Són les set i quart.", es: "Son las siete y cuarto." }
+      { ca: "primer, primera", es: "primero, primera" }, { ca: "segon, segona", es: "segundo, segunda" }, { ca: "tercer, tercera", es: "tercero, tercera" }, { ca: "quart, quarta", es: "cuarto, cuarta" },
+      { ca: "cinquè, cinquena", es: "quinto, quinta" }, { ca: "sisè", es: "sexto" }, { ca: "setè", es: "séptimo" }, { ca: "vuitè", es: "octavo" },
+      { ca: "novè", es: "noveno" }, { ca: "desè, desena", es: "décimo, décima" }, { ca: "dilluns", es: "lunes" }, { ca: "dimarts", es: "martes" },
+      { ca: "dimecres", es: "miércoles" }, { ca: "dijous", es: "jueves" }, { ca: "divendres", es: "viernes" }, { ca: "dissabte", es: "sábado" },
+      { ca: "diumenge", es: "domingo" }, { ca: "gener", es: "enero" }, { ca: "febrer", es: "febrero" }, { ca: "març", es: "marzo" },
+      { ca: "abril", es: "abril" }, { ca: "maig", es: "mayo" }, { ca: "juny", es: "junio" }, { ca: "juliol", es: "julio" },
+      { ca: "agost", es: "agosto" }, { ca: "setembre", es: "septiembre" }, { ca: "octubre", es: "octubre" }, { ca: "novembre", es: "noviembre" },
+      { ca: "desembre", es: "diciembre" }, { ca: "la primavera", es: "la primavera" }, { ca: "l'estiu", es: "el verano" }, { ca: "la tardor", es: "el otoño" },
+      { ca: "l'hivern", es: "el invierno" }, { ca: "És la una i mitja.", es: "Es la una y media." }, { ca: "Són les set i quart.", es: "Son las siete y cuarto." }, { ca: "Són les cinc en punt.", es: "Son las cinco en punto." },
+      { ca: "Són tres quarts de sis.", es: "Son las seis menos cuarto." }
     ],
     items: [
       { type: "choice", q: "el 5è pis", options: ["cinquè", "quint", "cinqué"], answer: "cinquè", e: "Cinquè, amb accent obert." },

@@ -98,3 +98,5 @@ Metodologia completa: document «Método Parla C1 · Metodología y hoja de ruta
 - 3 textos amb 10 buits cadascun, com els ítems 21-30 de l'examen.
 - Simulacre Àrea 2 (i Àrea 2 de l'Examen Parla): 20 frases amb el repartiment real (5 d'ortografia, 5 de lèxic, 3 de verbs…) + un text de 10 buits, que es veu sencer mentre respons.
 - Repàs espaiat: es pot filtrar per tema.
+
+## v6.27 — Llistes d'àudio completes: F1 (0–1.000.000, 37 entrades) i F2 (ordinals, 7 dies, 12 mesos, 4 estacions i hores)
